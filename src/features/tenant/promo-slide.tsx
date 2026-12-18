@@ -67,7 +67,7 @@ export function PromoSlide({
       className="relative flex min-h-56 flex-col justify-end overflow-hidden rounded-2xl p-6 text-white sm:min-h-64 sm:p-10"
       style={{
         ...(!imageUrl
-          ? { background: 'linear-gradient(135deg, var(--primary), var(--accent))' }
+          ? { background: 'linear-gradient(135deg, var(--promo-gradient-start, var(--primary)), var(--promo-gradient-end, var(--accent)))' }
           : { background: backgroundColor }),
         ...(showBorder ? { borderStyle: 'solid', borderWidth, borderColor } : {}),
       }}

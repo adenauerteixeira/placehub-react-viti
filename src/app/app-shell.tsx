@@ -306,6 +306,8 @@ function TenantHomeRoute({ slug }: { slug: string }) {
     )
   }
 
+  if (import.meta.env.DEV && tenant.public_home_variant === 'premium' && new URLSearchParams(location.search).get('preview') === 'home-legacy-colors') return <PremiumTenantHomePage slug={slug} colorPreview />
+
   if (import.meta.env.DEV && new URLSearchParams(location.search).get('preview') === 'home-premium') return <HomePreviewPage slug={slug} />
 
   if (tenant.public_home_variant === 'animated') return <AnimatedTenantHomePage tenant={tenant} />

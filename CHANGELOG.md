@@ -5,6 +5,11 @@ formato AAAA-MM-DD.
 
 ## [Não lançado]
 
+### Prévia local (Paleta do portal, 2026-12-18)
+
+- Adicionada prévia azul-marinho e dourada ao layout Premium existente, disponível em desenvolvimento com ?preview=home-legacy-colors. A configuração da imobiliária permanece inalterada.
+
+
 ### Prévia local (Portal imobiliário, 2026-12-18)
 
 - Criada prévia responsiva do portal com busca, catálogo, favoritos e publicidade identificada. Disponível somente em desenvolvimento com ?preview=home-premium; a página atual permanece ativa por padrão.

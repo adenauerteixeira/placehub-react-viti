@@ -19,10 +19,12 @@ export function PremiumHeader({
   tenant,
   dark,
   transparentOverHero,
+  colorPreview = false,
 }: {
   tenant: Tenant
   dark: boolean
   transparentOverHero: boolean
+  colorPreview?: boolean
 }) {
   const [scrolled, setScrolled] = useState(false)
   const { scrollY } = useScroll()
@@ -32,6 +34,7 @@ export function PremiumHeader({
 
   return (
     <header
+      style={colorPreview && isTransparent ? { backgroundColor: 'rgba(23,40,63,.76)', color: '#f4f1e9' } : undefined}
       className={cn(
         'fixed inset-x-0 top-0 z-40 h-16 transition-colors duration-300',
         isTransparent
