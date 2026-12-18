@@ -5,6 +5,11 @@ formato AAAA-MM-DD.
 
 ## [Não lançado]
 
+### Alterado (Dashboard comercial, 2026-12-18)
+
+- Adicionados gráfico de evolução de vendas em seis meses, funil responsivo e comparações dos indicadores com o período anterior. Os dados respeitam as permissões e políticas de acesso existentes.
+- Corrigido o uso de datas locais nos filtros de vendas e no ranking.
+
 ### Adicionado (Console da plataforma, domínios e perfil, 2026-09-12)
 
 - **Domínios próprios autogerenciados** — cadastro e edição de imobiliárias agora orientam a

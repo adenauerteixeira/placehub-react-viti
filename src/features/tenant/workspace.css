@@ -129,3 +129,28 @@
 
 .ws-sidebar-avatar { width: 38px; height: 38px; border: 1px solid #d5b67866; }
 .ws-sidebar-avatar [data-slot="avatar-fallback"] { background: #30445e; color: #d5b678; font-weight: 700; }
+
+/* Indicadores comerciais */
+.ws-insights-grid { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(260px, 1fr); gap: 16px; align-items: stretch; }
+.ws-insights-grid.ws-insights-single, .ws-insights-grid:has(> :only-child) { grid-template-columns: minmax(0, 1fr); }
+.ws-insights-grid > * { min-width: 0; }
+.ws-insight-caption, .ws-insight-empty { color: var(--ws-muted); font-size: 12px; line-height: 1.5; }
+.ws-insight-empty { padding: 24px 0; }
+.ws-insight-empty button { color: var(--ws-ink); text-decoration: underline; }
+.ws-chart-legend { display: flex; flex-wrap: wrap; gap: 14px; margin: 2px 0 8px; color: var(--ws-muted); font-size: 12px; }
+.ws-chart-legend span { display: flex; align-items: center; gap: 6px; }
+.ws-chart-legend i { width: 17px; height: 3px; border-radius: 3px; background: #557aa8; }
+.ws-chart-legend span:nth-child(2) i { background: #b99550; }
+.ws-trend-chart { height: 235px; width: 100%; min-width: 0; }
+.ws-funnel { display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+.ws-funnel-stage > div:first-child { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; margin-bottom: 6px; }
+.ws-funnel-stage strong { font-variant-numeric: tabular-nums; }
+.ws-funnel-track { height: 8px; border-radius: 8px; overflow: hidden; background: #8b9bb526; }
+.ws-funnel-track span { display: block; height: 100%; border-radius: inherit; background: #557aa8; }
+.ws-funnel-stage:nth-child(2) .ws-funnel-track span, .ws-funnel-stage:nth-child(4) .ws-funnel-track span { background: #b99550; }
+.ws-comparison { display: flex; flex-wrap: wrap; gap: 4px; align-items: baseline; }
+.ws-comparison-positive b { color: #208052; }
+.ws-comparison-negative b { color: #c04d4d; }
+.ws-comparison-neutral b { color: var(--ws-muted); }
+@media (max-width: 1100px) { .ws-insights-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) { .ws-trend-chart { height: 200px; } .ws-insights-grid { gap: 12px; } }

@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { supabase } from '@/lib/supabase'
+import { localDate } from './dashboard-insights-math'
 
 export type PeriodKey = 'current_month' | 'previous_month' | 'current_year' | 'custom'
 
@@ -70,8 +71,8 @@ export type CommercialMetrics = {
 export function useDashboardCommercialMetrics(tenantId: string | null | undefined, period: Period) {
   const startIso = period.start.toISOString()
   const endIso = period.end.toISOString()
-  const startDate = period.start.toISOString().slice(0, 10)
-  const endDate = period.end.toISOString().slice(0, 10)
+  const startDate = localDate(period.start)
+  const endDate = localDate(period.end)
 
   return useQuery({
     queryKey: ['dashboard-commercial', tenantId, startIso, endIso],
@@ -247,8 +248,8 @@ export type BrokerRankingRow = {
 }
 
 export function useBrokerRanking(tenantId: string | null | undefined, period: Period) {
-  const startDate = period.start.toISOString().slice(0, 10)
-  const endDate = period.end.toISOString().slice(0, 10)
+  const startDate = localDate(period.start)
+  const endDate = localDate(period.end)
 
   return useQuery({
     queryKey: ['dashboard-broker-ranking', tenantId, startDate, endDate],

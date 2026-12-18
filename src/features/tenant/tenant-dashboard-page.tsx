@@ -4,7 +4,6 @@ import {
   Bar,
   BarChart,
   CartesianGrid,
-  Cell,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -28,6 +27,8 @@ import { Input } from '@/components/ui/input'
 import { Skeleton } from '@/components/ui/skeleton'
 import { PremiumStatTile as StatTile } from './premium-stat-tile'
 import { DailyMessage } from './daily-message'
+import { CommercialInsights } from './dashboard-insights'
+import { comparison, previousPeriod } from './dashboard-insights-math'
 import { useAnnouncements } from '@/features/announcements/api'
 import { hasPermission, type Profile } from '@/features/auth/use-profile'
 import { useDevelopments } from '@/features/developments/api'
@@ -43,6 +44,7 @@ import {
   useUpcomingContacts,
   type CommercialMetrics,
   type PeriodKey,
+  type Period,
 } from './dashboard-api'
 
 function formatPrice(value: number) {
@@ -60,7 +62,6 @@ const PERIOD_OPTIONS: { key: PeriodKey; label: string }[] = [
   { key: 'custom', label: 'Personalizado' },
 ]
 
-const FUNNEL_STAGE_COLORS = ['var(--color-chart-1)', 'var(--color-chart-2)', 'var(--color-chart-3)', 'var(--color-chart-4)']
 
 export function TenantDashboardPage() {
   const { tenant, profile } = useTenantOutletContext()
@@ -71,7 +72,8 @@ export function TenantDashboardPage() {
   const [customTo, setCustomTo] = useState('')
   const period = resolvePeriod(periodKey, customFrom, customTo)
 
-  const { data: metrics, isLoading: metricsLoading } = useDashboardCommercialMetrics(tenant.id, period)
+  const { data: metrics, isLoading: metricsLoading, isError: metricsError } = useDashboardCommercialMetrics(tenant.id, period)
+  const { data: previous } = useDashboardCommercialMetrics(tenant.id, previousPeriod(period))
   const { data: contacts } = useUpcomingContacts(tenant.id)
   const { data: activities } = useRecentActivity(tenant.id)
   const { data: ranking } = useBrokerRanking(tenant.id, period)
@@ -115,7 +117,8 @@ export function TenantDashboardPage() {
         </div>
       )}
 
-      {metrics && (isBroker ? <BrokerOverview metrics={metrics} /> : <ManagementOverview metrics={metrics} tenantId={tenant.id} profile={profile} />)}
+      {metricsError && <Card><CardContent><p className="text-muted-foreground text-sm">Não foi possível carregar os indicadores comerciais.</p></CardContent></Card>}
+      {metrics && (isBroker ? <BrokerOverview metrics={metrics} previous={previous} tenantId={tenant.id} profile={profile} period={period} /> : <ManagementOverview metrics={metrics} previous={previous} tenantId={tenant.id} profile={profile} period={period} />)}
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Card className="h-full">
@@ -205,10 +208,11 @@ export function TenantDashboardPage() {
   )
 }
 
-function BrokerOverview({ metrics }: { metrics: CommercialMetrics }) {
+function BrokerOverview({ metrics, previous, tenantId, profile, period }: { metrics: CommercialMetrics; previous?: CommercialMetrics; tenantId: string; profile: Profile; period: Period }) {
   return (
+    <>
     <div className="ws-stats-grid">
-      <StatTile label="Leads" value={metrics.totalLeads} icon={Users} accent="chart-1" hint={`${metrics.leadConversion}% convertidos`} />
+      <StatTile label="Leads" value={metrics.totalLeads} icon={Users} accent="chart-1" hint={`${metrics.leadConversion}% convertidos`} comparison={previous && comparison(metrics.totalLeads, previous.totalLeads)} />
       <StatTile label="Negociações ativas" value={metrics.activeNegotiations} icon={Handshake} accent="chart-2" />
       <StatTile
         label="Propostas"
@@ -217,20 +221,26 @@ function BrokerOverview({ metrics }: { metrics: CommercialMetrics }) {
         accent="chart-3"
         hint={`${metrics.proposalConversion}% aceitas`}
       />
-      <StatTile label="Vendas" value={metrics.salesCount} icon={Building2} accent="chart-4" hint={formatPrice(metrics.salesAmount)} />
-      <StatTile label="Sua comissão" value={metrics.commissionBroker} format="money" icon={Coins} accent="chart-5" />
+      <StatTile label="Vendas" value={metrics.salesCount} icon={Building2} accent="chart-4" hint={formatPrice(metrics.salesAmount)} comparison={previous && comparison(metrics.salesCount, previous.salesCount)} />
+      <StatTile label="Sua comissão" value={metrics.commissionBroker} format="money" icon={Coins} accent="chart-5" comparison={previous && comparison(metrics.commissionBroker, previous.commissionBroker)} />
     </div>
+    <CommercialInsights tenantId={tenantId} profile={profile} period={period} metrics={metrics} />
+    </>
   )
 }
 
 function ManagementOverview({
   metrics,
+  previous,
   tenantId,
   profile,
+  period,
 }: {
   metrics: CommercialMetrics
+  previous?: CommercialMetrics
   tenantId: string
   profile: Profile
+  period: Period
 }) {
   const { data: announcements } = useAnnouncements(hasPermission(profile, 'announcements') ? tenantId : null)
   const { data: developments } = useDevelopments(hasPermission(profile, 'developments') ? tenantId : null)
@@ -238,14 +248,6 @@ function ManagementOverview({
   const { data: users } = useTenantUsers(hasPermission(profile, 'users') ? tenantId : null)
 
   const ticketMedio = metrics.salesCount > 0 ? metrics.salesAmount / metrics.salesCount : 0
-
-  const funnelData = [
-    { stage: 'Leads', count: metrics.totalLeads },
-    { stage: 'Negociações', count: metrics.totalNegotiations },
-    { stage: 'Propostas', count: metrics.totalProposals },
-    { stage: 'Vendas', count: metrics.salesCount },
-  ]
-  const hasFunnelData = funnelData.some((s) => s.count > 0)
 
   const catalogTiles = [
     hasPermission(profile, 'announcements') && { title: 'Anúncios', count: announcements?.length, to: '/announcements', icon: Building2 },
@@ -262,38 +264,13 @@ function ManagementOverview({
   return (
     <>
       <div className="ws-stats-grid">
-        <StatTile label="Receita do período" value={metrics.salesAmount} format="money" icon={Banknote} accent="chart-1" />
-        <StatTile label="Comissão total" value={metrics.commissionGross} format="money" icon={Coins} accent="chart-2" />
-        <StatTile label="Ticket médio" value={ticketMedio} format="money" icon={ReceiptText} accent="chart-3" />
-        <StatTile label="Taxa de conversão" value={`${metrics.leadConversion}%`} icon={Percent} accent="chart-4" hint="lead → venda" />
+        <StatTile label="Volume vendido" value={metrics.salesAmount} format="money" icon={Banknote} accent="chart-1" comparison={previous && comparison(metrics.salesAmount, previous.salesAmount)} />
+        <StatTile label="Comissão total" value={metrics.commissionGross} format="money" icon={Coins} accent="chart-2" comparison={previous && comparison(metrics.commissionGross, previous.commissionGross)} />
+        <StatTile label="Ticket médio" value={ticketMedio} format="money" icon={ReceiptText} accent="chart-3" comparison={previous && comparison(ticketMedio, previous.salesCount ? previous.salesAmount / previous.salesCount : 0)} />
+        <StatTile label="Taxa de conversão" value={`${metrics.leadConversion}%`} icon={Percent} accent="chart-4" hint="lead → venda" comparison={previous && comparison(metrics.leadConversion, previous.leadConversion, true)} />
       </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base">Funil comercial</CardTitle>
-        </CardHeader>
-        <CardContent>
-          {!hasFunnelData ? (
-            <p className="text-muted-foreground text-sm">Nenhum movimento no funil no período.</p>
-          ) : (
-            <div className="h-52 w-full">
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={funnelData} layout="vertical" margin={{ left: 8 }}>
-                  <CartesianGrid strokeDasharray="3 3" horizontal={false} />
-                  <XAxis type="number" allowDecimals={false} fontSize={12} />
-                  <YAxis type="category" dataKey="stage" width={90} fontSize={12} />
-                  <Tooltip formatter={(value) => [value, 'Quantidade']} cursor={{ fill: 'var(--muted)' }} />
-                  <Bar dataKey="count" radius={4}>
-                    {funnelData.map((entry, idx) => (
-                      <Cell key={entry.stage} fill={FUNNEL_STAGE_COLORS[idx]} />
-                    ))}
-                  </Bar>
-                </BarChart>
-              </ResponsiveContainer>
-            </div>
-          )}
-        </CardContent>
-      </Card>
+      <CommercialInsights tenantId={tenantId} profile={profile} period={period} metrics={metrics} />
 
       {catalogTiles.length > 0 && (
         <div className="ws-catalog-grid">
