@@ -1,15 +1,11 @@
 import { useState } from 'react'
-import { Camera, LogOut } from 'lucide-react'
+import { Camera, ChevronDown, LogOut } from 'lucide-react'
 import { useQueryClient } from '@tanstack/react-query'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
+  DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel,
+  DropdownMenuSeparator, DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { supabase } from '@/lib/supabase'
 import { useProfile } from './use-profile'
@@ -17,60 +13,64 @@ import { useProfileAvatarUrl } from './profile-avatar'
 import { ProfileAvatarDialog } from './profile-avatar-dialog'
 
 function initials(name: string | null, email: string | undefined): string {
-  const source = name?.trim() || email || '?'
-  return source
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase())
-    .join('')
+  return (name?.trim() || email || '?').split(/\s+/).slice(0, 2)
+    .map((part) => part[0]?.toUpperCase()).join('')
 }
 
-export function UserMenu({ name, email }: { name: string | null; email: string | undefined }) {
+export function UserMenu({ name, email, workspace = false }: {
+  name: string | null; email: string | undefined; workspace?: boolean
+}) {
   const queryClient = useQueryClient()
   const { data: profile } = useProfile()
   const [avatarDialogOpen, setAvatarDialogOpen] = useState(false)
   const { data: avatarUrl } = useProfileAvatarUrl(profile?.avatar_path ?? null, profile?.updated_at ?? null)
+  const role = profile ? {
+    tenant_admin: 'Administrador', manager: 'Gestor', broker: 'Corretor', super_admin: 'Superadministrador',
+  }[profile.role] : 'Usuário'
 
   async function handleLogout() {
     await supabase.auth.signOut()
     queryClient.clear()
   }
 
-  return (
-    <>
-      <DropdownMenu>
+  const avatar = <Avatar className={workspace ? 'account-avatar' : 'size-8'}>
+    <AvatarImage src={avatarUrl ?? undefined} />
+    <AvatarFallback>{initials(name, email)}</AvatarFallback>
+  </Avatar>
+
+  return <>
+    <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon" className="rounded-full" aria-label="Menu do usuário">
-          <Avatar className="size-8">
-            <AvatarImage src={avatarUrl ?? undefined} />
-            <AvatarFallback>{initials(name, email)}</AvatarFallback>
-          </Avatar>
-        </Button>
+        {workspace ? <button type="button" className="account-trigger" aria-label="Menu do usuário">
+          {avatar}
+          <span className="account-trigger-text"><strong>{name || 'Usuário'}</strong><small>{role}</small></span>
+          <ChevronDown className="account-chevron" size={16} />
+        </button> : <Button variant="ghost" size="icon" className="rounded-full" aria-label="Menu do usuário">{avatar}</Button>}
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
-        <DropdownMenuLabel className="flex flex-col">
-          <span className="font-medium">{name || 'Sem nome'}</span>
-          <span className="text-muted-foreground text-xs font-normal">{email}</span>
-        </DropdownMenuLabel>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem disabled className="cursor-default opacity-100">
-          <span className="text-muted-foreground text-xs">Versão v{__APP_VERSION__}</span>
+      <DropdownMenuContent align="end" sideOffset={8} className={workspace ? 'account-menu' : undefined}>
+        {workspace ? <>
+          <DropdownMenuLabel className="account-menu-identity">
+            {avatar}
+            <span className="account-identity-text"><strong>{name || 'Usuário'}</strong><small>{email}</small><em>{role}</em></span>
+          </DropdownMenuLabel>
+          <DropdownMenuSeparator />
+        </> : <>
+          <DropdownMenuLabel className="flex flex-col">
+            <span className="font-medium">{name || 'Sem nome'}</span>
+            <span className="text-muted-foreground text-xs font-normal">{email}</span>
+          </DropdownMenuLabel>
+          <DropdownMenuSeparator />
+        </>}
+        {profile && <DropdownMenuItem onClick={() => setAvatarDialogOpen(true)}>
+          <Camera className="size-4" /> Alterar foto
+        </DropdownMenuItem>}
+        <DropdownMenuItem onClick={handleLogout} variant={workspace ? 'destructive' : 'default'}>
+          <LogOut className="size-4" /> Sair da conta
         </DropdownMenuItem>
-        {profile && (
-          <>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem onClick={() => setAvatarDialogOpen(true)}>
-              <Camera className="size-4" /> Alterar foto
-            </DropdownMenuItem>
-          </>
-        )}
         <DropdownMenuSeparator />
-        <DropdownMenuItem onClick={handleLogout}>
-          <LogOut className="size-4" /> Sair
-        </DropdownMenuItem>
+        <div className={workspace ? 'account-menu-version' : 'text-muted-foreground px-2 py-1 text-xs'}>Versão v{__APP_VERSION__}</div>
       </DropdownMenuContent>
-      </DropdownMenu>
-      {profile && <ProfileAvatarDialog open={avatarDialogOpen} onOpenChange={setAvatarDialogOpen} profile={profile} />}
-    </>
-  )
+    </DropdownMenu>
+    {profile && <ProfileAvatarDialog open={avatarDialogOpen} onOpenChange={setAvatarDialogOpen} profile={profile} />}
+  </>
 }

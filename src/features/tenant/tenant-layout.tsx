@@ -125,7 +125,7 @@ export function TenantLayout({ tenant, profile }: { tenant: Tenant; profile: Pro
             </button>
             <div className="ws-breadcrumb"><span>Workspace</span><span aria-hidden="true">/</span><strong>{current?.label || 'Gestão'}</strong></div>
           </div>
-          <div className="ws-topbar-actions"><ThemeToggle /><UserMenu name={profile.full_name} email={user?.email} /></div>
+          <div className="ws-topbar-actions"><ThemeToggle /><UserMenu name={profile.full_name} email={user?.email} workspace /></div>
         </header>
         <main className="ws-main">
           <div className="ws-page">

@@ -1330,3 +1330,5 @@ funcionando de ponta a ponta contra o Supabase real.
 - Painel com indicadores reorganizados e mensagem bíblica diária via endpoint local/Vercel, com cache e reflexão de contingência.
 - Prévia local em http://casah.localhost:5174/dashboard. Nenhuma publicação realizada.
 - Build TypeScript/Vite e testes unitários aprovados. A prévia usa o Supabase configurado no ambiente local.
+
+- Refinado o menu da conta no workspace, com identificação do perfil, largura adaptável e ações acessíveis.
