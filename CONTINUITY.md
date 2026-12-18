@@ -945,3 +945,10 @@ registros "QA Comissao" criados testando comissões na Fase 4).
   `c:\Desenv\VSCode\ProjetosLaravel\placehub` (fora do repo novo, só para consulta pontual ao
   domínio de negócio original — controllers relevantes já lidos: `CommissionController`,
   `SaleController`, `DashboardController`, `ReportController`).
+
+## Workspace premium — prévia local
+
+- Branch `codex/premium-workspace-local` com navegação e painel atualizados.
+- Vite local na porta 5174. Acessar http://casah.localhost:5174/dashboard.
+- Build e testes unitários validados. Publicação pendente de autorização.
+- A interface pública e o console da plataforma mantêm seus layouts próprios.

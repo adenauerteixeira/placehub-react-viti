@@ -1323,3 +1323,10 @@ funcionando de ponta a ponta contra o Supabase real.
 - Conteúdo das páginas ficava alinhado à esquerda em telas largas (`max-w-*` sem `mx-auto`, sem
   wrapper centralizando o `<main>`) — corrigido centralizando via `AppShell` (ver seção
   "Adicionado" acima) e adicionando `mx-auto` nos cartões estreitos que ainda não usavam.
+
+## Prévia local — Workspace premium
+
+- Layout interno React com navegação lateral recolhível, trilho para tablets e menu móvel.
+- Painel com indicadores reorganizados e mensagem bíblica diária via endpoint local/Vercel, com cache e reflexão de contingência.
+- Prévia local em http://casah.localhost:5174/dashboard. Nenhuma publicação realizada.
+- Build TypeScript/Vite e testes unitários aprovados. A prévia usa o Supabase configurado no ambiente local.

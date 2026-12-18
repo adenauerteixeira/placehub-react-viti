@@ -1,164 +1,141 @@
+import { useEffect, useState } from 'react'
 import { NavLink, Outlet, useLocation, useOutletContext } from 'react-router-dom'
-import { cn } from '@/lib/utils'
+import {
+  BarChart3, BookOpen, Building2, ChevronLeft, ClipboardList,
+  Handshake, LayoutDashboard, Menu, Palette, Settings2, ShieldCheck, Users, UserRound, Wallet,
+  Bookmark, Megaphone, Target, RotateCcw, ScrollText, type LucideIcon,
+} from 'lucide-react'
+import { ThemeScopeProvider } from '@/lib/theme-scope'
 import { useTheme } from '@/lib/theme-provider'
-import { AppFooter, AppShell } from '@/components/app-shell'
-import { MobileNav, type MobileNavEntry } from '@/components/mobile-nav'
-import { NavGroup } from '@/components/nav-group'
 import { ThemeToggle } from '@/components/theme-toggle'
 import { UserMenu } from '@/features/auth/user-menu'
 import { useAuth } from '@/features/auth/auth-context'
 import { hasPermission, type Profile } from '@/features/auth/use-profile'
 import { tenantThemeVars } from '@/features/tenant-branding/apply-tenant-theme'
-import { TenantBrand } from '@/features/tenant-branding/tenant-brand'
+import { useTenantLogo } from '@/features/tenant-branding/tenant-brand'
 import { useTenantFavicon } from '@/features/tenant-branding/use-tenant-favicon'
 import { useTenantTitle } from '@/features/tenant-branding/use-tenant-title'
+import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import type { Tenant } from '@/features/tenants/api'
+import './workspace.css'
 
 export type TenantOutletContext = { tenant: Tenant; profile: Profile }
+export function useTenantOutletContext() { return useOutletContext<TenantOutletContext>() }
 
-const TENANT_PAGE_TITLES = [
-  { path: '/leads', title: 'Leads', section: 'Comercial' },
-  { path: '/reservations', title: 'Reservas', section: 'Comercial' },
-  { path: '/negotiations', title: 'Negociações', section: 'Comercial' },
-  { path: '/sales', title: 'Vendas', section: 'Comercial' },
-  { path: '/commissions', title: 'Comissões', section: 'Comercial' },
-  { path: '/reports', title: 'Relatórios', section: 'Comercial' },
-  { path: '/developments', title: 'Empreendimentos', section: 'Administração' },
-  { path: '/partners', title: 'Parceiros', section: 'Administração' },
-  { path: '/brokers', title: 'Corretores', section: 'Administração' },
-  { path: '/owners', title: 'Proprietários', section: 'Administração' },
-  { path: '/users', title: 'Usuários', section: 'Administração' },
-  { path: '/branding', title: 'Identidade visual', section: 'Administração' },
-  { path: '/backup', title: 'Backup e restauração', section: 'Administração' },
-  { path: '/resetar-dados', title: 'Resetar dados', section: 'Administração' },
-  { path: '/changelog', title: 'Changelog', section: 'Administração' },
-] as const
-
-export function useTenantOutletContext() {
-  return useOutletContext<TenantOutletContext>()
-}
+type Entry = { to: string; label: string; icon: LucideIcon; permission?: string; admin?: boolean; training?: boolean }
+const groups: { label: string; entries: Entry[] }[] = [
+  { label: 'Visão geral', entries: [
+    { to: '/dashboard', label: 'Painel', icon: LayoutDashboard },
+  ] },
+  { label: 'Imóveis', entries: [
+    { to: '/announcements', label: 'Anúncios', icon: Megaphone, permission: 'announcements' },
+    { to: '/developments', label: 'Empreendimentos', icon: Building2, permission: 'developments' },
+    { to: '/owners', label: 'Proprietários', icon: UserRound, permission: 'owners' },
+  ] },
+  { label: 'Comercial', entries: [
+    { to: '/leads', label: 'Leads', icon: Target, permission: 'leads' },
+    { to: '/reservations', label: 'Reservas', icon: Bookmark, permission: 'reservations' },
+    { to: '/negotiations', label: 'Negociações', icon: Handshake, permission: 'negotiations' },
+    { to: '/sales', label: 'Vendas', icon: BarChart3, permission: 'sales' },
+    { to: '/commissions', label: 'Comissões', icon: Wallet, permission: 'commissions' },
+    { to: '/reports', label: 'Relatórios', icon: ClipboardList, permission: 'reports' },
+  ] },
+  { label: 'Gestão', entries: [
+    { to: '/brokers', label: 'Corretores', icon: Users, permission: 'brokers' },
+    { to: '/partners', label: 'Parceiros', icon: Handshake, permission: 'partners' },
+    { to: '/users', label: 'Usuários', icon: UserRound, admin: true },
+    { to: '/treinamento', label: 'Treinamento', icon: BookOpen, training: true },
+  ] },
+  { label: 'Configurações', entries: [
+    { to: '/branding', label: 'Identidade visual', icon: Palette, admin: true },
+    { to: '/backup', label: 'Backup e restauração', icon: ShieldCheck, admin: true },
+    { to: '/resetar-dados', label: 'Resetar dados', icon: RotateCcw, admin: true },
+    { to: '/changelog', label: 'Changelog', icon: ScrollText, admin: true },
+  ] },
+]
 
 export function TenantLayout({ tenant, profile }: { tenant: Tenant; profile: Profile }) {
   const { user } = useAuth()
   const { resolvedTheme } = useTheme()
-  const dark = resolvedTheme === 'dark'
+  const { logoUrl, logoBackground } = useTenantLogo(tenant, resolvedTheme === 'dark')
   const location = useLocation()
-
+  const [scope, setScope] = useState<HTMLDivElement | null>(null)
+  const [collapsed, setCollapsed] = useState(() => localStorage.getItem('workspace-collapsed') === 'true')
+  const [mobileOpen, setMobileOpen] = useState(false)
   useTenantFavicon(tenant.favicon_path, tenant.updated_at)
   useTenantTitle(tenant.name)
 
-  const isAdmin = profile.role === 'tenant_admin'
-  const page = TENANT_PAGE_TITLES.find(
-    (item) => location.pathname === item.path || location.pathname.startsWith(`${item.path}/`),
+  useEffect(() => { localStorage.setItem('workspace-collapsed', String(collapsed)) }, [collapsed])
+  const visible = groups.map((group) => ({
+    ...group,
+    entries: group.entries.filter((entry) =>
+      (!entry.permission || hasPermission(profile, entry.permission)) &&
+      (!entry.admin || profile.role === 'tenant_admin') &&
+      (!entry.training || tenant.training_enabled)
+    ),
+  })).filter((group) => group.entries.length)
+  const current = visible.flatMap((group) => group.entries).find((entry) =>
+    location.pathname === entry.to || location.pathname.startsWith(entry.to + '/')
   )
+  const role = { tenant_admin: 'Administrador', manager: 'Gestor', broker: 'Corretor', super_admin: 'Superadministrador' }[profile.role]
 
-  const commercialItems = [
-    hasPermission(profile, 'leads') && { to: '/leads', label: 'Leads' },
-    hasPermission(profile, 'reservations') && { to: '/reservations', label: 'Reservas' },
-    hasPermission(profile, 'negotiations') && { to: '/negotiations', label: 'Negociações' },
-    hasPermission(profile, 'sales') && { to: '/sales', label: 'Vendas' },
-    hasPermission(profile, 'commissions') && { to: '/commissions', label: 'Comissões' },
-    hasPermission(profile, 'reports') && { to: '/reports', label: 'Relatórios' },
-  ].filter((item): item is { to: string; label: string } => !!item)
-
-  const adminItems = [
-    hasPermission(profile, 'developments') && { to: '/developments', label: 'Empreendimentos' },
-    hasPermission(profile, 'partners') && { to: '/partners', label: 'Parceiros' },
-    hasPermission(profile, 'brokers') && { to: '/brokers', label: 'Corretores' },
-    hasPermission(profile, 'owners') && { to: '/owners', label: 'Proprietários' },
-    isAdmin && { to: '/users', label: 'Usuários' },
-    isAdmin && { to: '/branding', label: 'Identidade visual' },
-    isAdmin && { to: '/backup', label: 'Backup e restauração' },
-    isAdmin && { to: '/resetar-dados', label: 'Resetar dados' },
-    isAdmin && { to: '/changelog', label: 'Changelog' },
-  ].filter((item): item is { to: string; label: string } => !!item)
-
-  const mobileEntries: MobileNavEntry[] = [
-    { type: 'link', to: '/dashboard', label: 'Painel' },
-    hasPermission(profile, 'announcements') && {
-      type: 'link' as const,
-      to: '/announcements',
-      label: 'Anúncios',
-    },
-    commercialItems.length > 0 && { type: 'group' as const, label: 'Comercial', items: commercialItems },
-    adminItems.length > 0 && { type: 'group' as const, label: 'Administração', items: adminItems },
-    tenant.training_enabled && { type: 'link' as const, to: '/treinamento', label: 'Treinamento' },
-  ].filter((entry): entry is MobileNavEntry => !!entry)
-
-  return (
-    <AppShell
-      style={tenantThemeVars(tenant, resolvedTheme)}
-      header={
-        <>
-          <div className="flex items-center gap-6">
-            <MobileNav entries={mobileEntries} title={tenant.name} />
-            <TenantBrand tenant={tenant} dark={dark} />
-            <nav className="hidden items-center gap-4 text-sm md:flex">
-              <TenantNavLink to="/dashboard">Painel</TenantNavLink>
-              {hasPermission(profile, 'announcements') && (
-                <TenantNavLink to="/announcements">Anúncios</TenantNavLink>
-              )}
-              <NavGroup
-                label="Comercial"
-                items={commercialItems}
-                active={commercialItems.some((item) => location.pathname.startsWith(item.to))}
-              />
-              <NavGroup
-                label="Administração"
-                items={adminItems}
-                active={adminItems.some((item) => location.pathname.startsWith(item.to))}
-              />
-              {tenant.training_enabled && (
-                <TenantNavLink to="/treinamento">Treinamento</TenantNavLink>
-              )}
-            </nav>
-          </div>
-          <div className="flex items-center gap-2">
-            <ThemeToggle />
-            <UserMenu name={profile.full_name} email={user?.email} />
-          </div>
-        </>
-      }
-      footer={
-        <AppFooter>
-          <span className="hidden sm:inline">
-            © {new Date().getFullYear()} {tenant.name} — Conectando imóveis, corretores e
-            oportunidades.
-          </span>
-          <span className="flex flex-col text-[11px] leading-tight sm:hidden">
-            <span>
-              © {new Date().getFullYear()} Place Hub — {tenant.name}
-            </span>
-            <span>Conectando imóveis, corretores e oportunidades.</span>
-          </span>
-        </AppFooter>
-      }
-    >
-      <div className="flex min-w-0 flex-col gap-6">
-        {page && (
-          <div className="mx-auto w-full max-w-6xl">
-            <p className="text-primary text-xs font-bold tracking-[0.16em] uppercase">{page.section}</p>
-            <h1 className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">{page.title}</h1>
-          </div>
-        )}
-        <Outlet context={{ tenant, profile } satisfies TenantOutletContext} />
+  function Sidebar({ mobile = false }: { mobile?: boolean }) {
+    const compact = collapsed && !mobile
+    return <div className={'ws-sidebar-inner' + (compact ? ' ws-compact' : '')}>
+      <div className="ws-brand">
+        {logoUrl ? <span className="ws-brand-logo" style={{ background: logoBackground }}><img src={logoUrl} alt="" /></span>
+          : <span className="ws-brand-logo ws-brand-fallback"><Building2 size={23} /></span>}
+        {!compact && <div className="ws-brand-name"><strong>{tenant.name}</strong><small>Workspace imobiliário</small></div>}
       </div>
-    </AppShell>
-  )
-}
+      <nav className="ws-nav" aria-label="Navegação principal">
+        {visible.map((group) => <div className="ws-nav-group" key={group.label}>
+          {!compact && <div className="ws-group-label">{group.label}</div>}
+          {group.entries.map(({ to, label, icon: Icon }) =>
+            <NavLink key={to} to={to} title={label} aria-label={label}
+              onClick={() => mobile && setMobileOpen(false)}
+              className={({ isActive }) => 'ws-nav-link' + (isActive ? ' ws-active' : '')}>
+              <Icon size={19} strokeWidth={1.7} />{!compact && <span>{label}</span>}
+            </NavLink>
+          )}
+        </div>)}
+      </nav>
+      <div className="ws-sidebar-profile"><span className="ws-initial">{(profile.full_name || profile.email || '?')[0].toUpperCase()}</span>
+        {!compact && <div><strong>{profile.full_name || profile.email}</strong><small>{role}</small></div>}
+      </div>
+    </div>
+  }
 
-function TenantNavLink({ to, children }: { to: string; children: React.ReactNode }) {
-  return (
-    <NavLink
-      to={to}
-      className={({ isActive }) =>
-        cn(
-          'text-muted-foreground hover:text-foreground transition-colors',
-          isActive && 'text-foreground font-medium',
-        )
-      }
-    >
-      {children}
-    </NavLink>
-  )
+  return <ThemeScopeProvider value={scope}>
+    <div ref={setScope} className={'tenant-workspace' + (collapsed ? ' ws-collapsed' : '')} style={tenantThemeVars(tenant, resolvedTheme)}>
+      <aside className="ws-sidebar"><Sidebar /></aside>
+      <div className="ws-body">
+        <header className="ws-topbar">
+          <div className="ws-topbar-start">
+            <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
+              <SheetTrigger asChild><button className="ws-mobile-button" aria-label="Abrir menu"><Menu size={21} /></button></SheetTrigger>
+              <SheetContent side="left" showCloseButton={false} className="ws-mobile-sheet">
+                <SheetTitle className="sr-only">Menu do workspace</SheetTitle>
+                <SheetDescription className="sr-only">Navegação da imobiliária</SheetDescription>
+                <button className="ws-sheet-close" onClick={() => setMobileOpen(false)} aria-label="Fechar menu"><ChevronLeft size={20} /></button>
+                <Sidebar mobile />
+              </SheetContent>
+            </Sheet>
+            <button className="ws-collapse-button" onClick={() => setCollapsed(!collapsed)} aria-label={collapsed ? 'Expandir menu' : 'Recolher menu'} aria-expanded={!collapsed}>
+              {collapsed ? <Menu size={19} /> : <Settings2 size={19} />}
+            </button>
+            <div className="ws-breadcrumb"><span>Workspace</span><span aria-hidden="true">/</span><strong>{current?.label || 'Gestão'}</strong></div>
+          </div>
+          <div className="ws-topbar-actions"><ThemeToggle /><UserMenu name={profile.full_name} email={user?.email} /></div>
+        </header>
+        <main className="ws-main">
+          <div className="ws-page">
+            {current && current.to !== '/dashboard' && <div className="ws-page-heading">
+              <p>{visible.find((group) => group.entries.includes(current))?.label}</p><h1>{current.label}</h1>
+            </div>}
+            <Outlet context={{ tenant, profile } satisfies TenantOutletContext} />
+          </div>
+        </main>
+      </div>
+    </div>
+  </ThemeScopeProvider>
 }

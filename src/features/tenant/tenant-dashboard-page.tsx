@@ -18,17 +18,16 @@ import {
   Handshake,
   Percent,
   ReceiptText,
-  Sparkles,
   Target,
   UserCheck,
   Users,
 } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Skeleton } from '@/components/ui/skeleton'
-import { StatTile } from '@/components/stat-tile'
+import { PremiumStatTile as StatTile } from './premium-stat-tile'
+import { DailyMessage } from './daily-message'
 import { useAnnouncements } from '@/features/announcements/api'
 import { hasPermission, type Profile } from '@/features/auth/use-profile'
 import { useDevelopments } from '@/features/developments/api'
@@ -81,46 +80,27 @@ export function TenantDashboardPage() {
   const leadName = (id: string) => leads?.find((l) => l.id === id)?.name ?? 'Lead'
 
   return (
-    <div className="mx-auto flex max-w-6xl flex-col gap-6">
-      <section className="relative overflow-hidden rounded-2xl border border-border/70 bg-card px-5 py-5 shadow-sm sm:px-6">
-        <div className="pointer-events-none absolute -top-20 -right-16 size-52 rounded-full bg-primary/10 blur-3xl" />
-        <div className="relative flex flex-col gap-5 xl:flex-row xl:items-end xl:justify-between">
-          <div>
-            <p className="text-primary mb-1 flex items-center gap-1.5 text-xs font-bold tracking-[0.16em] uppercase">
-              <Sparkles className="size-3.5" /> Visão geral
-            </p>
-            <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-              Olá{profile.full_name ? `, ${profile.full_name}` : ''}
-            </h1>
-            <p className="text-muted-foreground mt-1.5 text-sm">Acompanhe o ritmo comercial e as prioridades do seu time.</p>
-          </div>
-          <div className="flex flex-col gap-2 xl:items-end">
-            <div className="flex flex-wrap gap-1.5 rounded-xl border bg-background/65 p-1.5">
-              {PERIOD_OPTIONS.map((opt) => (
-                <Button
-                  key={opt.key}
-                  size="sm"
-                  variant={periodKey === opt.key ? 'default' : 'ghost'}
-                  onClick={() => setPeriodKey(opt.key)}
-                >
-                  {opt.label}
-                </Button>
-              ))}
-            </div>
-            {periodKey === 'custom' ? (
-              <div className="flex flex-wrap gap-2">
-                <Input aria-label="Data inicial" type="date" className="w-36 bg-background" value={customFrom} onChange={(e) => setCustomFrom(e.target.value)} />
-                <Input aria-label="Data final" type="date" className="w-36 bg-background" value={customTo} onChange={(e) => setCustomTo(e.target.value)} />
-              </div>
-            ) : (
-              <p className="text-muted-foreground flex items-center gap-1.5 text-xs"><CalendarDays className="size-3.5" /> {period.label}</p>
-            )}
-          </div>
+    <div className="ws-dashboard">
+      <section className="ws-dashboard-heading">
+        <div>
+          <div className="ws-eyebrow"><span /> Visão geral · {isBroker ? 'Corretor' : 'Gestão'}</div>
+          <h1>{isBroker ? 'Meu painel' : 'Visão geral'}</h1>
+          <p>{isBroker ? 'Acompanhe sua carteira e seus resultados comerciais.' : 'Acompanhe os resultados da operação imobiliária.'}</p>
+        </div>
+        <div className="ws-period">
+          <label htmlFor="workspace-period" className="sr-only">Período</label>
+          <select id="workspace-period" value={periodKey} onChange={(event) => setPeriodKey(event.target.value as PeriodKey)}>
+            {PERIOD_OPTIONS.map((option) => <option key={option.key} value={option.key}>{option.label}</option>)}
+          </select>
+          {periodKey === 'custom' ? <div className="ws-date-inputs">
+            <Input aria-label="Data inicial" type="date" value={customFrom} onChange={(e) => setCustomFrom(e.target.value)} />
+            <Input aria-label="Data final" type="date" value={customTo} onChange={(e) => setCustomTo(e.target.value)} />
+          </div> : <span><CalendarDays size={14} /> {period.label}</span>}
         </div>
       </section>
-
+      <DailyMessage />
       {metricsLoading && (
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+        <div className="ws-stats-grid">
           {Array.from({ length: 4 }).map((_, i) => (
             <Card key={i}>
               <CardContent className="flex items-center gap-3">
@@ -227,7 +207,7 @@ export function TenantDashboardPage() {
 
 function BrokerOverview({ metrics }: { metrics: CommercialMetrics }) {
   return (
-    <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+    <div className="ws-stats-grid">
       <StatTile label="Leads" value={metrics.totalLeads} icon={Users} accent="chart-1" hint={`${metrics.leadConversion}% convertidos`} />
       <StatTile label="Negociações ativas" value={metrics.activeNegotiations} icon={Handshake} accent="chart-2" />
       <StatTile
@@ -281,7 +261,7 @@ function ManagementOverview({
 
   return (
     <>
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+      <div className="ws-stats-grid">
         <StatTile label="Receita do período" value={metrics.salesAmount} format="money" icon={Banknote} accent="chart-1" />
         <StatTile label="Comissão total" value={metrics.commissionGross} format="money" icon={Coins} accent="chart-2" />
         <StatTile label="Ticket médio" value={ticketMedio} format="money" icon={ReceiptText} accent="chart-3" />
@@ -316,7 +296,7 @@ function ManagementOverview({
       </Card>
 
       {catalogTiles.length > 0 && (
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div className="ws-catalog-grid">
           {catalogTiles.map((tile) => (
             <StatTile key={tile.title} label={tile.title} value={tile.count ?? '—'} icon={tile.icon} accent="chart-5" to={tile.to} size="sm" />
           ))}
