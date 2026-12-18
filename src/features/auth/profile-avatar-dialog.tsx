@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { errorMessage } from '@/lib/errors'
 import type { Profile } from './use-profile'
+import { PROFILE_AVATAR_MAX_MB } from './profile-avatar-limits'
 import { useProfileAvatarUrl, useRemoveProfileAvatar, useUploadProfileAvatar } from './profile-avatar'
 
 function initials(profile: Profile): string {
@@ -43,7 +44,7 @@ export function ProfileAvatarDialog({ open, onOpenChange, profile }: { open: boo
       <DialogContent className="sm:max-w-sm">
         <DialogHeader>
           <DialogTitle>Foto do perfil</DialogTitle>
-          <DialogDescription>Use PNG, JPEG ou WebP de até 2 MB.</DialogDescription>
+          <DialogDescription>Use PNG, JPEG ou WebP de até {PROFILE_AVATAR_MAX_MB} MB.</DialogDescription>
         </DialogHeader>
         <div className="flex justify-center py-2">
           <Avatar size="lg"><AvatarImage src={avatarUrl ?? undefined} /><AvatarFallback>{initials(profile)}</AvatarFallback></Avatar>

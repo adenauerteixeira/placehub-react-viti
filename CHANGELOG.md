@@ -1332,3 +1332,5 @@ funcionando de ponta a ponta contra o Supabase real.
 - Build TypeScript/Vite e testes unitários aprovados. A prévia usa o Supabase configurado no ambiente local.
 
 - Refinado o menu da conta no workspace, com identificação do perfil, largura adaptável e ações acessíveis.
+
+- Limite de foto de perfil elevado para 5 MB no cliente. Migração local preparada para atualizar o bucket privado `user-avatars`; aplicação no Supabase depende de publicação autorizada.

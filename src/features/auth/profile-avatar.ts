@@ -1,9 +1,10 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { supabase } from '@/lib/supabase'
 import type { Profile } from './use-profile'
+import { isProfileAvatarSizeAllowed, PROFILE_AVATAR_MAX_MB } from './profile-avatar-limits'
 
 const BUCKET = 'user-avatars'
-const MAX_SIZE = 2 * 1024 * 1024
+
 const ALLOWED_TYPES = new Set(['image/png', 'image/jpeg', 'image/webp'])
 
 export function useProfileAvatarUrl(path: string | null, updatedAt: string | null) {
@@ -23,7 +24,7 @@ export function useUploadProfileAvatar() {
   return useMutation({
     mutationFn: async ({ profile, file }: { profile: Profile; file: File }) => {
       if (!ALLOWED_TYPES.has(file.type)) throw new Error('Envie uma imagem PNG, JPEG ou WebP.')
-      if (file.size > MAX_SIZE) throw new Error('A imagem deve ter no máximo 2 MB.')
+      if (!isProfileAvatarSizeAllowed(file.size)) throw new Error(`A imagem deve ter no máximo ${PROFILE_AVATAR_MAX_MB} MB.`)
 
       const path = `${profile.id}/avatar`
       const { error: uploadError } = await supabase.storage
