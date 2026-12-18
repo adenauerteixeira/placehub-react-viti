@@ -5,6 +5,10 @@ formato AAAA-MM-DD.
 
 ## [Não lançado]
 
+### Alterado (Acesso premium, 2026-12-18)
+
+- Reformulado o login com identidade azul-marinho e dourada, ilustração arquitetônica, formulário responsivo e suporte aos temas claro e escuro. Mantidos autenticação e acesso aos anúncios.
+
 ### Alterado (Dashboard comercial, 2026-12-18)
 
 - Adicionados gráfico de evolução de vendas em seis meses, funil responsivo e comparações dos indicadores com o período anterior. Os dados respeitam as permissões e políticas de acesso existentes.
