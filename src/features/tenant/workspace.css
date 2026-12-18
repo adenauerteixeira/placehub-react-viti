@@ -126,3 +126,6 @@
   .account-trigger-text, .account-chevron { display: none; }
   .account-trigger .account-avatar { width: 32px; height: 32px; }
 }
+
+.ws-sidebar-avatar { width: 38px; height: 38px; border: 1px solid #d5b67866; }
+.ws-sidebar-avatar [data-slot="avatar-fallback"] { background: #30445e; color: #d5b678; font-weight: 700; }

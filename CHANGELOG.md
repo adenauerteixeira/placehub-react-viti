@@ -1334,3 +1334,6 @@ funcionando de ponta a ponta contra o Supabase real.
 - Refinado o menu da conta no workspace, com identificação do perfil, largura adaptável e ações acessíveis.
 
 - Limite de foto de perfil elevado para 5 MB no cliente. Migração local preparada para atualizar o bucket privado `user-avatars`; aplicação no Supabase depende de publicação autorizada.
+
+- Notificações traduzem erros comuns dos serviços e usam mensagem em português para erros desconhecidos.
+- Foto de perfil sincronizada entre o menu da conta e a barra lateral, com caminho único por envio para evitar cache antigo.

@@ -30,7 +30,7 @@ export function CompleteFollowUpDialog({
   async function handleSubmit() {
     try {
       await complete.mutateAsync({ id: followUp.id, result })
-      toast.success('Follow-up concluído.')
+      toast.success('Acompanhamento concluído.')
       onOpenChange(false)
       setResult('')
     } catch (error) {

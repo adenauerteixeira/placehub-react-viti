@@ -1,3 +1,4 @@
+import { errorMessage } from '@/lib/errors'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -44,7 +45,7 @@ export function LoginPage({ tenantSlug }: { tenantSlug?: string }) {
     setSubmitting(false)
 
     if (error) {
-      toast.error('Não foi possível entrar', { description: error.message })
+      toast.error('Não foi possível entrar', { description: errorMessage(error) })
       return
     }
     // Sessão atualizada via onAuthStateChange — o app re-renderiza sozinho.

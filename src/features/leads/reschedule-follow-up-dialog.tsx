@@ -31,7 +31,7 @@ export function RescheduleFollowUpDialog({
     if (!scheduledAt) return
     try {
       await reschedule.mutateAsync({ id: followUp.id, scheduled_at: new Date(scheduledAt).toISOString() })
-      toast.success('Follow-up reagendado.')
+      toast.success('Acompanhamento reagendado.')
       onOpenChange(false)
     } catch (error) {
       toast.error('Não foi possível reagendar', { description: errorMessage(error) })

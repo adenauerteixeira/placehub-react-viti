@@ -1,3 +1,4 @@
+import { errorMessage } from '@/lib/errors'
 import { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -82,7 +83,7 @@ export function LinkAdminDialog({
       } catch {
         // resposta sem corpo JSON legível — mantém error.message
       }
-      toast.error('Não foi possível criar o administrador', { description: message })
+      toast.error('Não foi possível criar o administrador', { description: errorMessage(message) })
       return
     }
 

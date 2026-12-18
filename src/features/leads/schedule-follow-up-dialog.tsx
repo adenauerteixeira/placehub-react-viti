@@ -68,7 +68,7 @@ export function ScheduleFollowUpDialog({
         broker_id: values.broker_id === NONE ? '' : values.broker_id,
         notes: values.notes,
       })
-      toast.success('Follow-up agendado.')
+      toast.success('Acompanhamento agendado.')
       onOpenChange(false)
     } catch (error) {
       toast.error('Não foi possível agendar', { description: errorMessage(error) })

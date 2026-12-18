@@ -1,3 +1,5 @@
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
+import { useProfileAvatarUrl } from '@/features/auth/profile-avatar'
 import { useEffect, useState } from 'react'
 import { NavLink, Outlet, useLocation, useOutletContext } from 'react-router-dom'
 import {
@@ -59,6 +61,7 @@ export function TenantLayout({ tenant, profile }: { tenant: Tenant; profile: Pro
   const { resolvedTheme } = useTheme()
   const { logoUrl, logoBackground } = useTenantLogo(tenant, resolvedTheme === 'dark')
   const location = useLocation()
+  const { data: avatarUrl } = useProfileAvatarUrl(profile.avatar_path, profile.updated_at)
   const [scope, setScope] = useState<HTMLDivElement | null>(null)
   const [collapsed, setCollapsed] = useState(() => localStorage.getItem('workspace-collapsed') === 'true')
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -99,7 +102,7 @@ export function TenantLayout({ tenant, profile }: { tenant: Tenant; profile: Pro
           )}
         </div>)}
       </nav>
-      <div className="ws-sidebar-profile"><span className="ws-initial">{(profile.full_name || profile.email || '?')[0].toUpperCase()}</span>
+      <div className="ws-sidebar-profile"><Avatar className="ws-sidebar-avatar"><AvatarImage src={avatarUrl ?? undefined} /><AvatarFallback>{(profile.full_name || profile.email || '?')[0].toUpperCase()}</AvatarFallback></Avatar>
         {!compact && <div><strong>{profile.full_name || profile.email}</strong><small>{role}</small></div>}
       </div>
     </div>

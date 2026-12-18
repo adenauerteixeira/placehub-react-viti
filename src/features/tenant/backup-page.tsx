@@ -1,3 +1,4 @@
+import { errorMessage } from '@/lib/errors'
 import { useState } from 'react'
 import { Download, Loader2, Upload } from 'lucide-react'
 import { toast } from 'sonner'
@@ -40,7 +41,7 @@ export function BackupPage() {
 
     if (error) {
       const message = await readInvokeError(error)
-      toast.error('Não foi possível gerar o backup', { description: message })
+      toast.error('Não foi possível gerar o backup', { description: errorMessage(message) })
       return
     }
 
@@ -86,7 +87,7 @@ export function BackupPage() {
 
     if (error) {
       const message = await readInvokeError(error)
-      toast.error('Não foi possível restaurar o backup', { description: message })
+      toast.error('Não foi possível restaurar o backup', { description: errorMessage(message) })
       return
     }
 

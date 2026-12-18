@@ -1,3 +1,4 @@
+import { errorMessage } from '@/lib/errors'
 import { useState } from 'react'
 import { AlertTriangle, Loader2 } from 'lucide-react'
 import { toast } from 'sonner'
@@ -72,7 +73,7 @@ export function ResetDataPage() {
       } catch {
         // resposta sem corpo JSON legível — mantém error.message
       }
-      toast.error('Não foi possível resetar os dados', { description: message })
+      toast.error('Não foi possível resetar os dados', { description: errorMessage(message) })
       return
     }
 
