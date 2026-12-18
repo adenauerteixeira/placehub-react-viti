@@ -1,5 +1,5 @@
 import { lazy } from 'react'
-import { Navigate, Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { FullscreenMessage, FullscreenSpinner } from '@/components/fullscreen-state'
 import { NotFoundPage } from '@/components/not-found-page'
 import { useAuth } from '@/features/auth/auth-context'
@@ -43,6 +43,7 @@ const PublicBrokersListPage = lazy(async () => ({ default: (await import('@/feat
 const AnimatedTenantHomePage = lazy(async () => ({ default: (await import('@/features/tenant/animated-home/animated-home-page')).AnimatedTenantHomePage }))
 const PublicTenantHomePage = lazy(async () => ({ default: (await import('@/features/tenant/public-home-page')).PublicTenantHomePage }))
 const ShowcaseTenantHomePage = lazy(async () => ({ default: (await import('@/features/tenant/showcase-home/showcase-home-page')).ShowcaseTenantHomePage }))
+const HomePreviewPage = lazy(async () => ({ default: (await import('@/features/tenant/home-preview/home-preview-page')).HomePreviewPage }))
 const PremiumTenantHomePage = lazy(async () => ({ default: (await import('@/features/tenant/premium-home/premium-home-page')).PremiumTenantHomePage }))
 const PremiumAnnouncementDetailPage = lazy(async () => ({ default: (await import('@/features/tenant/premium-home/premium-announcement-detail-page')).PremiumAnnouncementDetailPage }))
 const PremiumBrokersListPage = lazy(async () => ({ default: (await import('@/features/tenant/premium-home/premium-brokers-list-page')).PremiumBrokersListPage }))
@@ -292,6 +293,7 @@ function TenantApp({ slug }: { slug: string }) {
 // `public_home_variant` — busca o tenant uma vez só aqui (mesma chave de
 // query que PublicTenantHomePage usa internamente, o react-query deduplica).
 function TenantHomeRoute({ slug }: { slug: string }) {
+  const location = useLocation()
   const { data: tenant, isLoading, isError } = usePublicTenant(slug)
 
   if (isLoading) return <FullscreenSpinner />
@@ -303,6 +305,8 @@ function TenantHomeRoute({ slug }: { slug: string }) {
       />
     )
   }
+
+  if (import.meta.env.DEV && new URLSearchParams(location.search).get('preview') === 'home-premium') return <HomePreviewPage slug={slug} />
 
   if (tenant.public_home_variant === 'animated') return <AnimatedTenantHomePage tenant={tenant} />
   if (tenant.public_home_variant === 'showcase') return <ShowcaseTenantHomePage slug={slug} />

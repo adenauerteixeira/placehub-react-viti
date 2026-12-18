@@ -5,6 +5,10 @@ formato AAAA-MM-DD.
 
 ## [Não lançado]
 
+### Prévia local (Portal imobiliário, 2026-12-18)
+
+- Criada prévia responsiva do portal com busca, catálogo, favoritos e publicidade identificada. Disponível somente em desenvolvimento com ?preview=home-premium; a página atual permanece ativa por padrão.
+
 ### Alterado (Marca PlaceHub, 2026-12-18)
 
 - Aplicada a marca vetorial PH com lotes e rua ao login e console da plataforma, com variantes para temas claro e escuro e novo favicon. A marca personalizada pode ser habilitada com VITE_PLATFORM_BRAND_MODE=custom.
