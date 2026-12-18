@@ -7,6 +7,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { errorMessage } from '@/lib/errors'
 import { platformBrandingAssetUrl, usePlatformSettings, useUpdatePlatformBackgroundBorder } from './api'
 import { PlatformUploadField } from './platform-upload-field'
+import { usesCustomPlatformBrand } from './brand-mode'
 
 export function PlatformBrandingPage() {
   const { data: settings, isLoading, isError, refetch } = usePlatformSettings()
@@ -31,6 +32,8 @@ export function PlatformBrandingPage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
+          {!usesCustomPlatformBrand && <p className="text-muted-foreground mb-4 text-sm">A marca padrão PlaceHub está ativa. Os arquivos personalizados de logo e favicon são usados quando VITE_PLATFORM_BRAND_MODE=custom.</p>}
+
           {isLoading && <Skeleton className="h-40 w-full" />}
 
           {isError && (

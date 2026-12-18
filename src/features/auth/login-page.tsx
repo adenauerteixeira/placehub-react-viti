@@ -3,7 +3,7 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Building2, Eye, EyeOff, Loader2, ShieldCheck } from 'lucide-react'
+import { ArrowRight, Eye, EyeOff, Loader2, ShieldCheck } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Field } from '@/components/field'
@@ -15,7 +15,7 @@ import { supabase } from '@/lib/supabase'
 import { errorMessage } from '@/lib/errors'
 import { TenantBrand } from '@/features/tenant-branding/tenant-brand'
 import { usePublicTenant } from '@/features/tenants/api'
-import { usePlatformLogoUrl } from '@/features/platform-branding/use-platform-brand-assets'
+import { PlaceHubBrand } from '@/features/platform-branding/placehub-brand'
 import './premium-login.css'
 
 const loginSchema = z.object({
@@ -62,7 +62,6 @@ export function LoginPage({ tenantSlug }: { tenantSlug?: string }) {
   const { resolvedTheme } = useTheme()
   const { data: tenant } = usePublicTenant(tenantSlug ?? null)
   const dark = resolvedTheme === 'dark'
-  const platformLogoUrl = usePlatformLogoUrl(dark)
   const isTenantLogin = !!tenantSlug
   const { register, handleSubmit, formState: { errors } } = useForm<LoginForm>({ resolver: zodResolver(loginSchema) })
 
@@ -83,10 +82,7 @@ export function LoginPage({ tenantSlug }: { tenantSlug?: string }) {
       <header className="login-header">
         <div className="login-header-inner">
           <div className="login-brand">
-            {tenant ? <TenantBrand tenant={tenant} dark={dark} /> : <>
-              {platformLogoUrl ? <img src={platformLogoUrl} alt="" /> : <span className="login-brand-icon"><Building2 size={22} /></span>}
-              <strong>PlaceHub</strong>
-            </>}
+            {tenant ? <TenantBrand tenant={tenant} dark={dark} /> : <PlaceHubBrand />}
           </div>
           <nav aria-label="Navegação de acesso" className="login-header-actions">
             {isTenantLogin && <Button asChild variant="ghost"><Link to="/">Anúncios</Link></Button>}

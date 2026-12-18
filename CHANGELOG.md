@@ -5,6 +5,11 @@ formato AAAA-MM-DD.
 
 ## [Não lançado]
 
+### Alterado (Marca PlaceHub, 2026-12-18)
+
+- Aplicada a marca vetorial PH com lotes e rua ao login e console da plataforma, com variantes para temas claro e escuro e novo favicon. A marca personalizada pode ser habilitada com VITE_PLATFORM_BRAND_MODE=custom.
+
+
 ### Alterado (Acesso premium, 2026-12-18)
 
 - Reformulado o login com identidade azul-marinho e dourada, ilustração arquitetônica, formulário responsivo e suporte aos temas claro e escuro. Mantidos autenticação e acesso aos anúncios.

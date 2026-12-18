@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { platformBrandingAssetUrl } from './api'
+import { usesCustomPlatformBrand } from './brand-mode'
 
 const DEFAULT_HREF = '/favicon.svg'
 const DEFAULT_TYPE = 'image/svg+xml'
@@ -19,6 +20,11 @@ export function usePlatformFavicon(faviconPath: string | null, updatedAt: string
     // updatedAt vazio = configurações ainda carregando — index.html já tem o
     // favicon padrão, não precisa reatribuir (evita um 2º fetch redundante
     // do mesmo /favicon.svg assim que a query resolve, que o browser aborta).
+    if (!usesCustomPlatformBrand) {
+      const link = document.querySelector<HTMLLinkElement>('link#favicon')
+      if (link) { link.href = DEFAULT_HREF; link.type = DEFAULT_TYPE }
+      return
+    }
     if (!updatedAt) return
 
     const link = document.querySelector<HTMLLinkElement>('link#favicon')

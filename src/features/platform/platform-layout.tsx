@@ -8,13 +8,10 @@ import { ThemeToggle } from '@/components/theme-toggle'
 import { UserMenu } from '@/features/auth/user-menu'
 import { useAuth } from '@/features/auth/auth-context'
 import type { Profile } from '@/features/auth/use-profile'
-import { useTheme } from '@/lib/theme-provider'
-import { usePlatformLogoUrl } from '@/features/platform-branding/use-platform-brand-assets'
+import { PlaceHubBrand } from '@/features/platform-branding/placehub-brand'
 
 export function PlatformLayout({ profile }: { profile: Profile }) {
   const { user } = useAuth()
-  const { resolvedTheme } = useTheme()
-  const logoUrl = usePlatformLogoUrl(resolvedTheme === 'dark')
   const location = useLocation()
   const isSecondaryPage = location.pathname !== '/tenants'
   const adminItems = [
@@ -35,11 +32,7 @@ export function PlatformLayout({ profile }: { profile: Profile }) {
           <div className="flex items-center gap-5">
             <MobileNav entries={mobileEntries} title="PlaceHub" />
             <div className="flex items-center gap-2.5">
-              {logoUrl ? (
-                <img src={logoUrl} alt="PlaceHub" className="h-7 max-w-32 object-contain" />
-              ) : (
-                <span className="font-semibold">PlaceHub</span>
-              )}
+              <PlaceHubBrand />
               <span className="text-muted-foreground border-l pl-2.5 text-sm">Console</span>
             </div>
             <nav className="hidden items-center gap-4 text-sm md:flex">
