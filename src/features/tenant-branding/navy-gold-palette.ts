@@ -1,8 +1,8 @@
 import type { BannerAd } from '@/features/tenant-banner-ads/api'
 import type { Tenant } from '@/features/tenants/api'
 
-/** Paleta aplicada somente à cópia em memória usada pela prévia local. */
-export function withNavyGoldPreview(tenant: Tenant): Tenant {
+/** Paleta institucional da página pública da CASAH. */
+export function withNavyGoldPalette(tenant: Tenant): Tenant {
   return {
     ...tenant,
     primary_color: '#17283f',
@@ -31,8 +31,8 @@ export function withNavyGoldPreview(tenant: Tenant): Tenant {
   }
 }
 
-/** Mantém a imagem e a identificação do patrocinador na prévia. */
-export function withNavyGoldAdPreview(ad: BannerAd): BannerAd {
+/** Mantém a imagem e a identificação do patrocinador com a paleta do portal. */
+export function withNavyGoldAdPalette(ad: BannerAd): BannerAd {
   const light = !ad.image_path || ad.image_fit === 'contain'
   return {
     ...ad,

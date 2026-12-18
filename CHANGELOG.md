@@ -5,6 +5,11 @@ formato AAAA-MM-DD.
 
 ## [Não lançado]
 
+### Alterado (Paleta pública CASAH, 2026-12-18)
+
+- Aplicada a paleta azul-marinho e dourada à página inicial Premium da CASAH. O cabeçalho permanece transparente sobre o banner e mantém a transição ao rolar. As demais imobiliárias preservam suas paletas.
+
+
 ### Prévia local (Paleta do portal, 2026-12-18)
 
 - Adicionada prévia azul-marinho e dourada ao layout Premium existente, disponível em desenvolvimento com ?preview=home-legacy-colors. A configuração da imobiliária permanece inalterada.

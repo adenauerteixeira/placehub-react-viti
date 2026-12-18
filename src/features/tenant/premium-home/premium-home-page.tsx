@@ -9,7 +9,7 @@ import { usePublicAnnouncementCovers, usePublicAnnouncements } from '@/features/
 import { groupAnnouncementsByType } from '@/features/announcements/labels'
 import { brandingAssetUrl } from '@/features/tenant-branding/api'
 import { tenantThemeVars } from '@/features/tenant-branding/apply-tenant-theme'
-import { withNavyGoldPreview, withNavyGoldAdPreview } from '@/features/tenant-branding/navy-gold-preview'
+import { withNavyGoldPalette, withNavyGoldAdPalette } from '@/features/tenant-branding/navy-gold-palette'
 import { useTenantFavicon } from '@/features/tenant-branding/use-tenant-favicon'
 import { useTenantTitle } from '@/features/tenant-branding/use-tenant-title'
 import { usePublicBannerAds } from '@/features/tenant-banner-ads/api'
@@ -26,15 +26,16 @@ import { PremiumWhatsappFab } from './premium-whatsapp-fab'
 import { DEFAULT_PREMIUM_FILTERS, type PremiumFilters } from './premium-search-bar'
 import { usePremiumFavorites } from './use-premium-favorites'
 
-export function PremiumTenantHomePage({ slug, colorPreview = false }: { slug: string; colorPreview?: boolean }) {
+export function PremiumTenantHomePage({ slug }: { slug: string }) {
+  const useCasahPalette = slug.toLowerCase() === 'casah'
   const { data: originalTenant, isLoading, isError } = usePublicTenant(slug)
-  const tenant = useMemo(() => originalTenant && colorPreview ? withNavyGoldPreview(originalTenant) : originalTenant, [originalTenant, colorPreview])
+  const tenant = useMemo(() => originalTenant && useCasahPalette ? withNavyGoldPalette(originalTenant) : originalTenant, [originalTenant, useCasahPalette])
   const { resolvedTheme } = useTheme()
   const { data: announcements } = usePublicAnnouncements(tenant?.id)
   const announcementIds = useMemo(() => announcements?.map((a) => a.id) ?? [], [announcements])
   const { data: covers } = usePublicAnnouncementCovers(announcementIds)
   const { data: originalAds } = usePublicBannerAds(tenant?.id)
-  const ads = useMemo(() => colorPreview ? originalAds?.map(withNavyGoldAdPreview) : originalAds, [originalAds, colorPreview])
+  const ads = useMemo(() => useCasahPalette ? originalAds?.map(withNavyGoldAdPalette) : originalAds, [originalAds, useCasahPalette])
   const { favorites, isFavorite, toggle: toggleFavorite } = usePremiumFavorites(tenant?.id)
   const [scopeEl, setScopeEl] = useState<HTMLDivElement | null>(null)
   const [filters, setFilters] = useState<PremiumFilters>(DEFAULT_PREMIUM_FILTERS)
@@ -114,9 +115,9 @@ export function PremiumTenantHomePage({ slug, colorPreview = false }: { slug: st
         <div
           ref={setScopeEl}
           className="bg-background text-foreground min-h-svh"
-          style={{ ...tenantThemeVars(tenant, resolvedTheme), ...(colorPreview ? { '--promo-gradient-start': '#17283f', '--promo-gradient-end': '#304762', ...(resolvedTheme === 'light' ? { '--primary-foreground': '#e0c387' } : {}) } : {}) }}
+          style={{ ...tenantThemeVars(tenant, resolvedTheme), ...(useCasahPalette ? { '--promo-gradient-start': '#17283f', '--promo-gradient-end': '#304762', ...(resolvedTheme === 'light' ? { '--primary-foreground': '#e0c387' } : {}) } : {}) }}
         >
-          <PremiumHeader tenant={tenant} dark={dark} transparentOverHero={tenant.public_hero_enabled} colorPreview={colorPreview} />
+          <PremiumHeader tenant={tenant} dark={dark} transparentOverHero={tenant.public_hero_enabled} navyGold={useCasahPalette} />
 
           <main className={cn('flex flex-col gap-12 pb-16', !tenant.public_hero_enabled && 'pt-16')}>
             {/* Hero + grade de categorias + selo de rolar, todos dentro do
