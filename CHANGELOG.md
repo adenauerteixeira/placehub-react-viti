@@ -5,6 +5,10 @@ formato AAAA-MM-DD.
 
 ## [Não lançado]
 
+### Alterado (Cards e indicador da vitrine)
+
+- Reutilizado o selo de quantidade nos cards de categoria. A primeira dobra reserva espaço para a faixa fixa e mantém o indicador de rolagem visível.
+
 ### Alterado (Contador de categoria)
 
 - O total de imóveis aparece em um selo compacto com destaque para o número e detalhes na cor primária.

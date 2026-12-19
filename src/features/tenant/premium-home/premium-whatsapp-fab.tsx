@@ -34,7 +34,7 @@ export function PremiumWhatsappFab({ tenant, visible = true }: { tenant: Tenant;
       tabIndex={visible ? undefined : -1}
       className={cn(
         'fixed right-5 bottom-5 z-40 flex size-14 items-center justify-center transition-opacity duration-700 ease-out',
-        tenant.slug.toLowerCase() === 'casah' && 'bottom-[calc(3.5rem+env(safe-area-inset-bottom))]',
+        tenant.slug.toLowerCase() === 'casah' && 'bottom-[calc(4.75rem+env(safe-area-inset-bottom))] sm:bottom-[calc(3.5rem+env(safe-area-inset-bottom))]',
         visible ? 'opacity-100' : 'pointer-events-none opacity-0',
       )}
     >

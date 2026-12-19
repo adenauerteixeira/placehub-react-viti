@@ -11,7 +11,8 @@ import { cn } from '@/lib/utils'
 export function PremiumFooter({ tenant }: { tenant: Tenant }) {
   const fixedCopyright = tenant.slug.toLowerCase() === 'casah'
   const copyright = `© ${new Date().getFullYear()} ${tenant.name} — Conectando imóveis, corretores e oportunidades.`
-  const copyrightClass = 'border-t px-6 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] text-center text-xs text-muted-foreground'
+  const copyrightClass = 'border-t px-6 text-center text-xs text-muted-foreground'
+  const copyrightHeight = 'flex h-[calc(3.5rem+env(safe-area-inset-bottom))] items-center justify-center sm:h-[calc(2.25rem+env(safe-area-inset-bottom))]'
   const addressLines = [
     tenant.address,
     [tenant.neighborhood, [tenant.city, tenant.state].filter(Boolean).join(' - ')]
@@ -66,8 +67,8 @@ export function PremiumFooter({ tenant }: { tenant: Tenant }) {
         </div>
       </div>
 
-      {fixedCopyright && <div aria-hidden className={cn(copyrightClass, 'invisible')}>{copyright}</div>}
-      <div className={cn(copyrightClass, fixedCopyright && 'bg-background fixed inset-x-0 bottom-0 z-30')}>
+      {fixedCopyright && <div aria-hidden className={cn(copyrightClass, copyrightHeight, 'invisible')}>{copyright}</div>}
+      <div className={cn(copyrightClass, fixedCopyright ? copyrightHeight + ' bg-background fixed inset-x-0 bottom-0 z-30' : 'py-4')}>
         {copyright}
       </div>
     </footer>

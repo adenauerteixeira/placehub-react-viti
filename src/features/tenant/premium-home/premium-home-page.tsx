@@ -125,7 +125,7 @@ export function PremiumTenantHomePage({ slug }: { slug: string }) {
             {/* A primeira dobra reserva espaço para a intro e mantém o catálogo
                 abaixo dela. Na CASAH, os cards ficam junto à busca e o
                 indicador ocupa a base da dobra. */}
-            <div className={cn('flex flex-col', showCategoryIntro && (useCasahPalette ? 'min-h-svh' : 'min-h-screen'))}>
+            <div className={cn('flex flex-col', showCategoryIntro && (useCasahPalette ? 'min-h-svh pb-[calc(4.25rem+env(safe-area-inset-bottom))] sm:pb-[calc(3rem+env(safe-area-inset-bottom))]' : 'min-h-screen'))}>
               <PremiumHero
                 tenant={tenant}
                 ads={ads ?? []}

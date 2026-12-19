@@ -1,6 +1,7 @@
 import { cn } from '@/lib/utils'
 import { PROPERTY_TYPE_ICONS, type AnnouncementSection } from '@/features/announcements/labels'
 import { categorySectionId } from './premium-category-section'
+import { CategoryCount } from './premium-category-count'
 
 /** Grade de cards grandes (ícone + nome + quantidade — mesma informação das
  * pills), entre a busca e o selo "Role para explorar" (ver
@@ -33,16 +34,14 @@ export function PremiumCategoryIntro({ sections, compact = false }: { sections: 
               onClick={() =>
                 document.getElementById(categorySectionId(section.type))?.scrollIntoView({ behavior: 'smooth' })
               }
-              className="ring-border flex flex-col items-center gap-3 rounded-2xl bg-card p-6 shadow-sm ring-1 transition-transform duration-300 hover:-translate-y-1 hover:shadow-lg"
+              className={cn("ring-border flex flex-col items-center gap-3 rounded-2xl bg-card p-6 shadow-sm ring-1 transition-transform duration-300 hover:-translate-y-1 hover:shadow-lg", compact && "max-sm:gap-2 max-sm:p-4")}
             >
               <span className="bg-primary text-primary-foreground flex size-14 items-center justify-center rounded-full shadow-md">
                 <Icon className="size-7" />
               </span>
               <div className="text-center">
                 <p className="font-semibold whitespace-nowrap">{section.label}</p>
-                <p className="text-muted-foreground text-sm">
-                  {section.items.length} {section.items.length === 1 ? 'imóvel' : 'imóveis'}
-                </p>
+                <CategoryCount count={section.items.length} />
               </div>
             </button>
           )
