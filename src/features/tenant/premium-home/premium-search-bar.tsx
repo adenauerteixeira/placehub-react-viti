@@ -1,6 +1,7 @@
 import { Heart, Search, SlidersHorizontal, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { CategoryCount } from './premium-category-count'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { Slider } from '@/components/ui/slider'
@@ -218,9 +219,7 @@ export function PremiumSearchBar({
       </div>
 
       <div className="flex items-center justify-between gap-3 sm:hidden">
-        <span className="text-muted-foreground text-sm">
-          {resultCount} {resultCount === 1 ? 'imóvel' : 'imóveis'}
-        </span>
+        <CategoryCount count={resultCount} />
         <div className="flex items-center gap-2">
           {favoritesToggle}
           <Sheet>

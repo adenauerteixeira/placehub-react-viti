@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Mail, MapPin, Phone } from 'lucide-react'
+import { ChevronUp, Mail, MapPin, Phone } from 'lucide-react'
 import { formatPhoneDisplay } from '@/lib/phone'
 import { formatZipCode } from '@/lib/viacep'
 import type { Tenant } from '@/features/tenants/api'
@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils'
 /** Rodapé institucional da Premium — substitui o `AppFooter` fixo e estreito
  * do dashboard (não usado nessa variante) por um rodapé maior, em fluxo
  * normal de página, com colunas de contato e navegação. */
-export function PremiumFooter({ tenant }: { tenant: Tenant }) {
+export function PremiumFooter({ tenant, showBackToTop = false }: { tenant: Tenant; showBackToTop?: boolean }) {
   const fixedCopyright = tenant.slug.toLowerCase() === 'casah'
   const copyright = `© ${new Date().getFullYear()} ${tenant.name} — Conectando imóveis, corretores e oportunidades.`
   const copyrightClass = 'border-t px-6 text-center text-xs text-muted-foreground'
@@ -66,6 +66,19 @@ export function PremiumFooter({ tenant }: { tenant: Tenant }) {
           </Link>
         </div>
       </div>
+
+      {showBackToTop && (
+        <div className="mx-auto flex max-w-6xl justify-center px-6 pb-6 sm:justify-end">
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })}
+            className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-primary/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            <ChevronUp aria-hidden className="size-4" />
+            Voltar ao topo
+          </button>
+        </div>
+      )}
 
       {fixedCopyright && <div aria-hidden className={cn(copyrightClass, copyrightHeight, 'invisible')}>{copyright}</div>}
       <div className={cn(copyrightClass, fixedCopyright ? copyrightHeight + ' bg-background fixed inset-x-0 bottom-0 z-30' : 'py-4')}>

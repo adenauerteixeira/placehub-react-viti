@@ -5,6 +5,10 @@ formato AAAA-MM-DD.
 
 ## [Não lançado]
 
+### Adicionado (Navegação da vitrine)
+
+- Adicionado o botão Voltar ao topo ao fim da vitrine e aplicado o selo de quantidade ao total da busca móvel.
+
 ### Alterado (Cards e indicador da vitrine)
 
 - Reutilizado o selo de quantidade nos cards de categoria. A primeira dobra reserva espaço para a faixa fixa e mantém o indicador de rolagem visível.

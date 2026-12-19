@@ -206,7 +206,7 @@ export function PremiumTenantHomePage({ slug }: { slug: string }) {
             )}
           </main>
 
-          <PremiumFooter tenant={tenant} />
+          <PremiumFooter tenant={tenant} showBackToTop />
           <PremiumWhatsappFab tenant={tenant} visible={!introContentHidden} />
         </div>
       </ThemeScopeProvider>
