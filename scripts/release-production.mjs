@@ -51,3 +51,25 @@ run('npx', ['--yes', 'vercel@69.5.1', 'deploy', '--prod', '--yes',
   '--build-env', 'PLACEHUB_RELEASE_VERSION=' + next,
   '--build-env', 'PLACEHUB_PREVIOUS_VERSION=' + published,
   '--build-env', 'PLACEHUB_RELEASE_BOOTSTRAP=' + (bootstrap ? '1' : '0')])
+
+let confirmed = false
+for (let attempt = 0; attempt < 12; attempt++) {
+  try {
+    const response = await fetch('https://casah.imb.br/version.json?release=' + encodeURIComponent(next), {
+      cache: 'no-store', redirect: 'error',
+    })
+    if (response.ok && response.headers.get('content-type')?.includes('application/json')) {
+      const publishedVersion = (await response.json()).version
+      const localVersion = versionFromFile(readFileSync('VERSION.md', 'utf8'))
+      if (publishedVersion === next && localVersion === next) {
+        confirmed = true
+        break
+      }
+    }
+  } catch {
+    // O domínio pode levar alguns segundos para refletir a nova publicação.
+  }
+  await new Promise((resolve) => setTimeout(resolve, 5000))
+}
+if (!confirmed) throw new Error('Deploy enviado, mas a versão pública ainda não foi confirmada. Confira o domínio antes de repetir o release.')
+console.log('Versão local e produção confirmadas em v' + next)

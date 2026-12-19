@@ -7,7 +7,7 @@ import { getDailyMessage } from './server/daily-message.mjs'
 
 const versionFile = readFileSync(path.resolve(import.meta.dirname, 'VERSION.md'), 'utf8')
 const appVersion = /^version=(.+)$/m.exec(versionFile)?.[1]?.trim()
-if (!appVersion || !/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(appVersion)) throw new Error('VERSION.md deve conter uma versão SemVer válida')
+if (!appVersion || !/^(0|[1-9]\d*)\.[0-9]\.[0-9]$/.test(appVersion)) throw new Error('VERSION.md deve conter uma versão SemVer válida')
 
 const httpsDirectory = process.env.LOCALAPPDATA
   ? path.join(process.env.LOCALAPPDATA, 'PlaceHub', 'https')
@@ -31,11 +31,18 @@ export default defineConfig({
       },
     },
   },
-  define: { __APP_VERSION__: JSON.stringify(appVersion) },
   plugins: [
     react(), tailwindcss(),
     {
       name: 'placehub-version',
+      configureServer(server) {
+        server.middlewares.use('/version.json', (_request, response) => {
+          const current = /^version=(.+)$/m.exec(readFileSync(path.resolve(import.meta.dirname, 'VERSION.md'), 'utf8'))?.[1]?.trim()
+          response.setHeader('Content-Type', 'application/json; charset=utf-8')
+          response.setHeader('Cache-Control', 'no-store')
+          response.end(JSON.stringify({ version: current, scheme: 'semver' }))
+        })
+      },
       generateBundle() {
         this.emitFile({ type: 'asset', fileName: 'version.json', source: JSON.stringify({ version: appVersion, scheme: 'semver' }) })
       },

@@ -1,10 +1,7 @@
 export function parseVersion(value) {
-  if (typeof value !== 'string' || !/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(value)) {
-    throw new Error('Versão SemVer inválida: ' + value)
-  }
-  const parts = value.split('.').map(Number)
-  if (parts.some((part) => !Number.isSafeInteger(part))) throw new Error('Versão fora do intervalo seguro')
-  return parts
+  const match = typeof value === 'string' && /^(0|[1-9]\d*)\.([0-9])\.([0-9])$/.exec(value)
+  if (!match) throw new Error('Versão inválida: ' + value)
+  return [BigInt(match[1]), Number(match[2]), Number(match[3])]
 }
 
 export function compareVersions(left, right) {
@@ -18,9 +15,14 @@ export function compareVersions(left, right) {
 
 export function bumpVersion(version, level = 'patch') {
   const [major, minor, patch] = parseVersion(version)
-  if (level === 'major') return [major + 1, 0, 0].join('.')
-  if (level === 'minor') return [major, minor + 1, 0].join('.')
-  if (level === 'patch') return [major, minor, patch + 1].join('.')
+  if (level === 'major') return [major + 1n, 0, 0].join('.')
+  if (level === 'minor') return minor === 9
+    ? [major + 1n, 0, 0].join('.')
+    : [major, minor + 1, 0].join('.')
+  if (level === 'patch') {
+    if (patch < 9) return [major, minor, patch + 1].join('.')
+    return bumpVersion(version, 'minor')
+  }
   throw new Error('Use patch, minor ou major')
 }
 

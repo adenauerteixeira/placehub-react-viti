@@ -5,6 +5,16 @@ formato AAAA-MM-DD.
 
 ## [Não lançado]
 
+### Portal das imobiliárias
+
+- Adicionada a coluna Portal ao lado de Domínio próprio, com links em nova aba e tooltip do endereço, incluindo tenants sem domínio próprio.
+
+
+### Versionamento
+
+- Exibida a versão junto à marca nos cabeçalhos do console e do login. A progressão passa a transportar dígitos após 9 e o release confirma a versão local e pública.
+
+
 ### Versionamento
 
 - Padronizada a versão SemVer na conta e no login. O release de produção incrementa a versão antes da publicação.

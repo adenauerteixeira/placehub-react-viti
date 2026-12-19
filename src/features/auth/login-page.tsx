@@ -84,6 +84,7 @@ export function LoginPage({ tenantSlug }: { tenantSlug?: string }) {
         <div className="login-header-inner">
           <div className="login-brand">
             {tenant ? <TenantBrand tenant={tenant} dark={dark} /> : <PlaceHubBrand />}
+            <AppVersion />
           </div>
           <nav aria-label="Navegação de acesso" className="login-header-actions">
             {isTenantLogin && <Button asChild variant="ghost"><Link to="/">Anúncios</Link></Button>}

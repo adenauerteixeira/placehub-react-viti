@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Building2, CircleCheckBig, CircleX, Pencil, Plus, UserPlus, Layers3, Trash2, type LucideIcon } from 'lucide-react'
+import { Building2, CircleCheckBig, CircleX, Pencil, Plus, UserPlus, Layers3, Link2, Trash2, type LucideIcon } from 'lucide-react'
 import { toast } from 'sonner'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -7,7 +7,9 @@ import { Card, CardContent } from '@/components/ui/card'
 import { DataTable, type DataTableColumn } from '@/components/data-table'
 import { EmptyState, ErrorState } from '@/components/list-state'
 import { errorMessage } from '@/lib/errors'
+import { tenantPortalUrl } from '@/lib/subdomain'
 import { Switch } from '@/components/ui/switch'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { TableSkeleton } from '@/components/table-skeleton'
 import { LinkAdminDialog } from '@/features/tenants/link-admin-dialog'
 import { TenantFormDialog } from '@/features/tenants/tenant-form-dialog'
@@ -87,6 +89,28 @@ export function TenantsListPage() {
       accessorKey: 'custom_domain',
       header: 'Domínio próprio',
       cell: ({ row }) => <span className="text-muted-foreground">{row.original.custom_domain ?? '—'}</span>,
+    },
+    {
+      id: 'portal',
+      header: 'Portal',
+      enableSorting: false,
+      enableGlobalFilter: false,
+      cell: ({ row }) => {
+        const href = tenantPortalUrl(row.original)
+        return href ? (
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button asChild variant="ghost" size="icon">
+                <a href={href} target="_blank" rel="noopener noreferrer"
+                  aria-label={'Abrir portal de ' + row.original.name + ' em nova aba'}>
+                  <Link2 className="size-4" aria-hidden="true" />
+                </a>
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent sideOffset={6} className="max-w-sm break-all">{href}</TooltipContent>
+          </Tooltip>
+        ) : <span className="text-muted-foreground">—</span>
+      },
     },
     {
       id: 'admins',
@@ -191,7 +215,7 @@ export function TenantsListPage() {
               <h2>Diretório de imobiliárias</h2>
             </div>
           </div>
-          {isLoading && <TableSkeleton columns={7} />}
+          {isLoading && <TableSkeleton columns={8} />}
 
           {isError && (
             <ErrorState title="Não foi possível carregar as imobiliárias." onRetry={() => refetch()} />

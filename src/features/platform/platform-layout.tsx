@@ -9,6 +9,7 @@ import { UserMenu } from '@/features/auth/user-menu'
 import { useAuth } from '@/features/auth/auth-context'
 import type { Profile } from '@/features/auth/use-profile'
 import { PlaceHubBrand } from '@/features/platform-branding/placehub-brand'
+import { AppVersion } from '@/components/app-version'
 import './platform-menu.css'
 
 export function PlatformLayout({ profile }: { profile: Profile }) {
@@ -35,7 +36,7 @@ export function PlatformLayout({ profile }: { profile: Profile }) {
           <div className="flex items-center gap-5">
             <MobileNav entries={mobileEntries} title="Console PlaceHub" premium />
             <div className="flex items-center gap-2.5">
-              <PlaceHubBrand />
+              <span className="brand-version-lockup"><PlaceHubBrand /><AppVersion /></span>
               <span className="platform-console-label">Console</span>
             </div>
             <nav className="platform-console-nav" aria-label="Navegação do console">

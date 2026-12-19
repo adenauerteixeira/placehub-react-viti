@@ -1,5 +1,15 @@
 # Continuidade — onde paramos
 
+## Links dos portais
+
+- O diretório abre o portal de cada tenant em nova aba. No ambiente local, o link seleciona o tenant no servidor de desenvolvimento.
+
+
+## Versão nos cabeçalhos
+
+- O Vite acompanha VERSION.md durante o desenvolvimento. O release atualiza a versão local antes da publicação e confirma a versão pública depois do deploy.
+
+
 ## Versionamento
 
 - O processo de produção usa SemVer e o comando npm run release:production. Consulte RELEASES.md.

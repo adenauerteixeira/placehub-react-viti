@@ -22,6 +22,8 @@
   --console-gold-ink: #e0c387;
   --console-gold-soft: #39404a;
 }
+.brand-version-lockup { display: inline-flex; align-items: flex-end; gap: 5px; white-space: nowrap; }
+.brand-version-lockup .app-version { margin-left: 0; margin-bottom: 2px; }
 .platform-console-label {
   border-left: 1px solid var(--console-line);
   padding-left: .75rem;
@@ -160,5 +162,7 @@
 @media (max-width: 600px) {
   .platform-account-trigger { padding: .2rem; border-radius: 50%; }
   .platform-account-trigger > span:not([data-slot="avatar"]), .platform-account-trigger > svg { display: none; }
-  .platform-console-label { display: none; }
+  .brand-version-lockup { display: inline-flex; align-items: flex-end; gap: 5px; white-space: nowrap; }
+.brand-version-lockup .app-version { margin-left: 0; margin-bottom: 2px; }
+.platform-console-label { display: none; }
 }

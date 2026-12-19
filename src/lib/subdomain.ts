@@ -77,3 +77,21 @@ export function tenantUrl(slug: string, path = '/dashboard'): string {
   const root = rootDomain()
   return urlFor(root ? `${slug}.${root}` : 'localhost', path)
 }
+
+/** Endereço público do portal. No ambiente local, usa o mesmo servidor para testar o tenant. */
+export function tenantPortalUrl(tenant: {
+  slug: string
+  custom_domain: string | null
+  custom_domain_status: string
+}): string | null {
+  if (!/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(tenant.slug)) return null
+  const host = window.location.hostname
+  const local = import.meta.env.DEV && (isLocalNetworkHost(host) || host === 'localhost' || host.endsWith('.localhost'))
+  if (local) return tenantUrl(tenant.slug, '/')
+
+  const domain = tenant.custom_domain?.trim().toLowerCase()
+  const validDomain = domain && domain.length <= 253 && domain.split('.').length >= 2
+    && domain.split('.').every((label) => /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(label))
+  if (tenant.custom_domain_status === 'verified' && validDomain) return 'https://' + domain + '/'
+  return tenantUrl(tenant.slug, '/')
+}

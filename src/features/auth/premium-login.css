@@ -24,7 +24,8 @@
   max-width: 1440px; min-height: 72px; margin: 0 auto; padding: 10px clamp(18px, 4vw, 64px);
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
 }
-.login-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.login-brand { display: flex; align-items: center; gap: 5px; min-width: 0; }
+.login-brand .app-version { margin-left: 0; align-self: flex-end; margin-bottom: 2px; }
 .login-brand > img { height: 36px; max-width: 140px; object-fit: contain; }
 .login-brand strong { font-size: 20px; font-weight: 700; letter-spacing: -.035em; }
 .login-brand-icon, .login-form-icon {
