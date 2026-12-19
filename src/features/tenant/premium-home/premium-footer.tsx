@@ -3,11 +3,15 @@ import { Mail, MapPin, Phone } from 'lucide-react'
 import { formatPhoneDisplay } from '@/lib/phone'
 import { formatZipCode } from '@/lib/viacep'
 import type { Tenant } from '@/features/tenants/api'
+import { cn } from '@/lib/utils'
 
 /** Rodapé institucional da Premium — substitui o `AppFooter` fixo e estreito
  * do dashboard (não usado nessa variante) por um rodapé maior, em fluxo
  * normal de página, com colunas de contato e navegação. */
 export function PremiumFooter({ tenant }: { tenant: Tenant }) {
+  const fixedCopyright = tenant.slug.toLowerCase() === 'casah'
+  const copyright = `© ${new Date().getFullYear()} ${tenant.name} — Conectando imóveis, corretores e oportunidades.`
+  const copyrightClass = 'border-t px-6 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] text-center text-xs text-muted-foreground'
   const addressLines = [
     tenant.address,
     [tenant.neighborhood, [tenant.city, tenant.state].filter(Boolean).join(' - ')]
@@ -62,8 +66,9 @@ export function PremiumFooter({ tenant }: { tenant: Tenant }) {
         </div>
       </div>
 
-      <div className="text-muted-foreground border-t px-6 py-4 text-center text-xs">
-        © {new Date().getFullYear()} {tenant.name} — Conectando imóveis, corretores e oportunidades.
+      {fixedCopyright && <div aria-hidden className={cn(copyrightClass, 'invisible')}>{copyright}</div>}
+      <div className={cn(copyrightClass, fixedCopyright && 'bg-background fixed inset-x-0 bottom-0 z-30')}>
+        {copyright}
       </div>
     </footer>
   )

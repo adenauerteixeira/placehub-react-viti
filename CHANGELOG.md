@@ -5,6 +5,11 @@ formato AAAA-MM-DD.
 
 ## [Não lançado]
 
+### Corrigido (Títulos e identidade fixa da CASAH)
+
+- Os títulos de categoria permanecem legíveis durante a rolagem. A última seção reserva espaço para alcançar a posição de ancoragem.
+- A faixa de direitos autorais da CASAH permanece no fim da tela, com o WhatsApp posicionado acima dela.
+
 ### Corrigido (Abertura do portal CASAH)
 
 - Reservada a primeira dobra para a animação de abertura. Após a transição, os cards aparecem junto à busca e o indicador de rolagem fica na base da primeira dobra.

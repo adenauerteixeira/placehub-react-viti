@@ -196,6 +196,7 @@ export function PremiumTenantHomePage({ slug }: { slug: string }) {
                         isFavorite={isFavorite}
                         onToggleFavorite={toggleFavorite}
                         isFirst={index === 0}
+                        isLast={index === sections.length - 1}
                         hasCategoryNav={sections.length > 1}
                       />
                     ))

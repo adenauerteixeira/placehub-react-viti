@@ -52,26 +52,9 @@ function useElementTop() {
   return { ref, ...state }
 }
 
-/** Título "hero" de cada categoria, em fases conforme a página rola por
- * baixo do cabeçalho fixo — todos os limiares abaixo são medidos a partir da
- * posição real do título na tela (`top`, em px), não de um trecho arbitrário
- * de scroll:
- * 1. Nasce centralizado na largura da barra (≈ centro da tela) só com o
- *    nome a 3rem — sem ícone, contagem ou fundo — e ganha opacidade total
- *    assim que entra a 85% da altura da tela (contando de cima; é o mesmo
- *    que "15% de baixo pra cima").
- * 2. Segue parado, ainda centralizado, até chegar a 75% da altura da tela
- *    ("25% de baixo pra cima").
- * 3. Daí em diante encolhe e migra da centralização pro canto superior
- *    esquerdo (onde vai ficar ancorado — a posição vertical em si já vem de
- *    graça do scroll normal + do sticky, não precisa ser animada); só nos
- *    últimos 20px reais até a ancoragem é que ícone (sem círculo de fundo),
- *    contagem de imóveis e um fundo em gradiente (cor do tema à esquerda →
- *    transparente a partir da metade) vão aparecendo, terminando exatamente
- *    quando "pousa". Uma vez ancorado, fica sticky enquanto os cards dessa
- *    categoria passam por baixo — só desgruda quando a próxima categoria
- *    começa a sua. Some com `prefers-reduced-motion`, caindo direto no
- *    título já "pousado". */
+/** O título muda de tamanho e posição durante a rolagem. O texto, o ícone e
+ * a contagem permanecem legíveis em todas as posições. O título fica
+ * ancorado abaixo do cabeçalho e da navegação de categorias. */
 function CategoryHeroTitle({
   section,
   stickyBelowNav,
@@ -107,35 +90,27 @@ function CategoryHeroTitle({
     return (
       <div
         className="flex items-center gap-3 rounded-2xl p-4"
-        style={{ background: 'linear-gradient(to right, var(--primary), transparent 50%)' }}
+        style={{ background: 'linear-gradient(to right, color-mix(in srgb, var(--primary) 14%, var(--background)), transparent 65%)' }}
       >
-        <span className="text-primary-foreground flex size-11 shrink-0 items-center justify-center sm:size-12">
+        <span className="text-foreground flex size-11 shrink-0 items-center justify-center sm:size-12">
           <Icon className="size-6 sm:size-7" />
         </span>
         <div>
-          <h2 className="text-primary-foreground text-xl font-semibold tracking-tight whitespace-nowrap">
+          <h2 className="text-foreground text-xl font-semibold tracking-tight whitespace-nowrap">
             {section.label}
           </h2>
-          <p className="text-primary-foreground/80 text-sm">{countLabel}</p>
+          <p className="text-muted-foreground text-sm">{countLabel}</p>
         </div>
       </div>
     )
   }
 
   const anchorPx = stickyBelowNav ? 120 : 64
-  const nameOpacity = clampProgress(top, viewportHeight, viewportHeight * 0.85)
   const moveProgress = clampProgress(top, viewportHeight * 0.75, anchorPx)
   const revealOpacity = clampProgress(top, anchorPx + REVEAL_DISTANCE, anchorPx)
   const x = centerOffset * (1 - moveProgress)
   const fontSize = 3 - 1.75 * moveProgress
-  // O fundo em gradiente que aparece junto (abaixo) é bem forte na região
-  // onde o ícone/nome/contagem ficam — por isso a cor deles não pode ficar
-  // fixa em `text-foreground`/`text-muted-foreground` (sumiria de contraste
-  // ali) nem fixa na cor de contraste do fundo (ficaria errada antes do
-  // fundo aparecer). `color-mix` faz a transição acompanhar `revealOpacity`
-  // — a mesma proporção com que o fundo vai ficando opaco.
-  const nameColor = `color-mix(in oklch, var(--foreground), var(--primary-foreground) ${revealOpacity * 100}%)`
-  const countColor = `color-mix(in oklch, var(--muted-foreground), var(--primary-foreground) ${revealOpacity * 100}%)`
+  // O gradiente suave preserva o contraste do texto durante todo o movimento.
 
   return (
     <>
@@ -154,25 +129,25 @@ function CategoryHeroTitle({
           <div style={{ opacity: revealOpacity }} className="pointer-events-none absolute inset-0 -z-10">
             <div
               className="absolute inset-0"
-              style={{ background: 'linear-gradient(to right, var(--primary), transparent 50%)' }}
+              style={{ background: 'linear-gradient(to right, color-mix(in srgb, var(--primary) 14%, var(--background)), transparent 65%)' }}
             />
           </div>
 
           <div style={{ transform: `translateX(${x}px)` }} className="flex items-center gap-3 p-4">
             <span
-              style={{ opacity: revealOpacity, color: 'var(--primary-foreground)' }}
+              style={{ color: 'var(--foreground)' }}
               className="flex size-11 shrink-0 items-center justify-center sm:size-12"
             >
               <Icon className="size-6 sm:size-7" />
             </span>
             <div>
               <h2
-                style={{ opacity: nameOpacity, fontSize: `${fontSize}rem`, color: nameColor }}
+                style={{ fontSize: `${fontSize}rem`, color: 'var(--foreground)' }}
                 className="font-semibold tracking-tight whitespace-nowrap"
               >
                 {section.label}
               </h2>
-              <p style={{ opacity: revealOpacity, color: countColor }} className="text-sm">
+              <p style={{ color: 'var(--muted-foreground)' }} className="text-sm">
                 {countLabel}
               </p>
             </div>
@@ -191,6 +166,7 @@ export function PremiumCategorySection({
   onToggleFavorite,
   isFirst = false,
   hasCategoryNav,
+  isLast = false,
 }: {
   section: AnnouncementSection
   covers: Record<string, string> | undefined
@@ -199,9 +175,14 @@ export function PremiumCategorySection({
   onToggleFavorite: (announcementId: string) => void
   isFirst?: boolean
   hasCategoryNav: boolean
+  isLast?: boolean
 }) {
   return (
-    <section id={categorySectionId(section.type)} className="relative flex scroll-mt-32 flex-col gap-10">
+    <section id={categorySectionId(section.type)} className={cn(
+      "relative flex flex-col gap-10",
+      hasCategoryNav ? "scroll-mt-[120px]" : "scroll-mt-16",
+      isLast && (hasCategoryNav ? "min-h-[calc(100svh-120px)]" : "min-h-[calc(100svh-64px)]"),
+    )}>
       <CategoryHeroTitle section={section} stickyBelowNav={hasCategoryNav} />
 
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
