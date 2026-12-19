@@ -27,6 +27,8 @@ export function PlatformLayout({ profile }: { profile: Profile }) {
 
   return (
     <AppShell
+      headerClassName={!isSecondaryPage ? 'tenant-directory-header' : undefined}
+      mainClassName={!isSecondaryPage ? 'tenant-directory-main' : undefined}
       header={
         <>
           <div className="flex items-center gap-5">
@@ -51,7 +53,7 @@ export function PlatformLayout({ profile }: { profile: Profile }) {
           </div>
         </>
       }
-      footer={<AppFooter>PlaceHub</AppFooter>}
+      footer={<AppFooter className={!isSecondaryPage ? 'tenant-directory-footer' : undefined}>PlaceHub</AppFooter>}
     >
       <div className="flex flex-col gap-4">
         {isSecondaryPage && (

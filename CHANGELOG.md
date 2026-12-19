@@ -5,6 +5,10 @@ formato AAAA-MM-DD.
 
 ## [Não lançado]
 
+### Alterado (Console de imobiliárias)
+
+- A tela de imobiliárias recebe identidade azul-marinho e dourada, indicadores e diretório responsivo. As ações existentes são preservadas.
+
 ### Alterado (HTML público e SEO)
 
 - As páginas públicas passam a entregar HTML, metadados e status HTTP consistentes para visitantes e buscadores. O React mantém a interface interativa após o carregamento.

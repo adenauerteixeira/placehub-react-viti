@@ -1,0 +1,225 @@
+.tenant-directory {
+  --directory-ink: #17283f;
+  --directory-muted: #596779;
+  --directory-surface: #fff;
+  --directory-soft: #f3f3f0;
+  --directory-border: #d0d6de;
+  --directory-gold: #b99550;
+  --directory-gold-soft: #f5ecd9;
+  --directory-gold-text: #71551c;
+}
+
+.dark .tenant-directory {
+  --directory-ink: #f4f1e9;
+  --directory-muted: #bdc9d9;
+  --directory-surface: #203149;
+  --directory-soft: #17283f;
+  --directory-border: #394d65;
+  --directory-gold: #d5b678;
+  --directory-gold-soft: #39404a;
+  --directory-gold-text: #e0c387;
+}
+
+.tenant-directory-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border: 1px solid #526079;
+  border-radius: 1.5rem;
+  background: linear-gradient(115deg, #101e32 0%, #17283f 55%, #304762 100%);
+  color: #f4f1e9;
+  box-shadow: 0 10px 30px #101e321c;
+}
+
+.tenant-directory-hero::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 45%;
+  content: "";
+  opacity: .17;
+  background-image: linear-gradient(#d5b678 1px, transparent 1px), linear-gradient(90deg, #d5b678 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: linear-gradient(90deg, transparent, #000);
+  pointer-events: none;
+}
+
+.tenant-eyebrow, .tenant-section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  font-size: .69rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.tenant-eyebrow { color: #e0c387; }
+.tenant-directory-heading h1 {
+  margin-top: .65rem;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -.045em;
+}
+.tenant-directory-heading p { margin-top: .5rem; color: #c6d1df; font-size: .94rem; }
+.tenant-directory .tenant-create-button {
+  flex-shrink: 0;
+  min-height: 2.75rem;
+  padding-inline: 1.15rem;
+  border: 1px solid #e0c387;
+  border-radius: .8rem;
+  background: #d5b678;
+  color: #17283f;
+  font-weight: 700;
+  box-shadow: 0 4px 12px #0002;
+}
+.tenant-directory .tenant-create-button:hover { background: #e0c387; }
+.tenant-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .9rem;
+}
+.tenant-metric {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+  padding: 1.15rem 1.3rem;
+  border: 1px solid var(--directory-border);
+  border-radius: 1.1rem;
+  background: var(--directory-surface);
+  color: var(--directory-ink);
+  box-shadow: 0 3px 12px #101e3209;
+}
+.tenant-metric-icon, .tenant-name-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: var(--directory-gold-soft);
+  color: var(--directory-gold-text);
+  border: 1px solid color-mix(in srgb, var(--directory-gold) 35%, transparent);
+}
+.tenant-metric-icon { width: 2.8rem; height: 2.8rem; border-radius: .85rem; }
+.tenant-metric-value { font-size: 1.5rem; line-height: 1.15; font-weight: 700; letter-spacing: -.04em; }
+.tenant-metric-label { color: var(--directory-muted); font-size: .82rem; margin-top: .2rem; }
+.tenant-directory .tenant-directory-panel {
+  gap: 0;
+  border: 1px solid var(--directory-border);
+  border-radius: 1.35rem;
+  background: var(--directory-surface);
+  color: var(--directory-ink);
+  box-shadow: 0 4px 18px #101e3209;
+}
+.tenant-directory .tenant-directory-content { padding: clamp(1rem, 2.2vw, 1.75rem); }
+.tenant-panel-heading { margin-bottom: 1.1rem; }
+.tenant-section-label { color: var(--directory-gold-text); font-size: .65rem; }
+.tenant-panel-heading h2 { margin-top: .3rem; font-size: 1.35rem; font-weight: 700; letter-spacing: -.035em; }
+.tenant-name { display: inline-flex; align-items: center; gap: .65rem; }
+.tenant-name-icon { width: 2rem; height: 2rem; border-radius: .65rem; }
+.tenant-directory [data-slot="table-header"] { background: var(--directory-soft); }
+.tenant-directory [data-slot="table-head"] { color: var(--directory-muted); font-size: .77rem; }
+.tenant-directory [data-slot="table-cell"] { padding-block: .7rem; }
+.tenant-directory [data-slot="table-row"] { border-color: var(--directory-border); }
+.tenant-directory [data-slot="table-body"] [data-slot="table-row"]:hover { background: var(--directory-soft); }
+.tenant-directory [data-slot="table-container"] { border: 1px solid var(--directory-border); border-radius: .85rem; }
+.tenant-directory .tenant-status {
+  padding-inline: .55rem;
+  border-color: var(--directory-border);
+  background: var(--directory-soft);
+  color: var(--directory-muted);
+}
+.tenant-directory .tenant-status-active {
+  border-color: color-mix(in srgb, var(--directory-gold) 45%, transparent);
+  background: var(--directory-gold-soft);
+  color: var(--directory-gold-text);
+}
+.tenant-directory .tenant-switch[data-state="checked"] { background: #b99550; }
+.tenant-directory .tenant-switch[data-state="checked"] [data-slot="switch-thumb"] { background: #17283f; }
+.tenant-directory form[role="search"] input {
+  border-color: var(--directory-border);
+  background: var(--directory-soft);
+  border-radius: .75rem;
+}
+
+@media (max-width: 700px) {
+  .tenant-directory-hero { align-items: flex-start; flex-direction: column; border-radius: 1.15rem; }
+  .tenant-directory .tenant-create-button { width: 100%; }
+  .tenant-summary { gap: .55rem; }
+  .tenant-metric { flex-direction: column; align-items: flex-start; gap: .5rem; padding: .8rem .65rem; border-radius: .85rem; }
+  .tenant-metric-icon { width: 2.15rem; height: 2.15rem; border-radius: .6rem; }
+  .tenant-metric-icon svg { width: 1.1rem; height: 1.1rem; }
+  .tenant-metric-value { font-size: 1.25rem; }
+  .tenant-metric-label { font-size: .72rem; overflow-wrap: anywhere; }
+  .tenant-directory [data-slot="table-container"] { overflow: visible; border: 0; border-radius: 0; }
+  .tenant-directory [data-slot="table"] { display: block; }
+  .tenant-directory [data-slot="table-header"] { display: block; overflow-x: auto; border-radius: .65rem; }
+  .tenant-directory [data-slot="table-header"] tr { display: flex; border: 0; }
+  .tenant-directory [data-slot="table-head"] { display: block; height: auto; padding: .45rem .65rem; }
+  .tenant-directory [data-slot="table-body"] { display: grid; gap: .7rem; margin-top: .7rem; }
+  .tenant-directory [data-slot="table-body"] [data-slot="table-row"] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .5rem .65rem;
+    padding: .8rem;
+    border: 1px solid var(--directory-border);
+    border-radius: .85rem;
+    background: var(--directory-soft);
+  }
+  .tenant-directory [data-slot="table-body"] [data-slot="table-cell"] {
+    display: block;
+    min-width: 0;
+    padding: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: .8rem;
+  }
+  .tenant-directory [data-slot="table-body"] td:first-child,
+  .tenant-directory [data-slot="table-body"] td:last-child { grid-column: 1 / -1; }
+  .tenant-directory [data-slot="table-body"] td:nth-child(n+2):not(:last-child)::before {
+    display: block;
+    margin-bottom: .15rem;
+    color: var(--directory-muted);
+    font-size: .67rem;
+    font-weight: 600;
+  }
+  .tenant-directory td:nth-child(2)::before { content: "Subdomínio"; }
+  .tenant-directory td:nth-child(3)::before { content: "Domínio próprio"; }
+  .tenant-directory td:nth-child(4)::before { content: "Administrador"; }
+  .tenant-directory td:nth-child(5)::before { content: "Status"; }
+  .tenant-directory td:nth-child(6)::before { content: "Criada em"; }
+}
+
+.tenant-directory-main, .tenant-directory-footer {
+  background: #f3f3f0;
+  color: #17283f;
+}
+.tenant-directory-header {
+  background: #fff;
+  color: #17283f;
+  border-color: #d0d6de;
+}
+.dark .tenant-directory-main, .dark .tenant-directory-footer {
+  background: #101e32;
+  color: #bdc9d9;
+  border-color: #394d65;
+}
+.dark .tenant-directory-header {
+  background: #17283f;
+  color: #f4f1e9;
+  border-color: #394d65;
+}
+.tenant-directory-header nav a[aria-current="page"] {
+  background: #f5ecd9;
+  color: #71551c;
+}
+.dark .tenant-directory-header nav a[aria-current="page"] {
+  background: #39404a;
+  color: #e0c387;
+}
+.tenant-directory .text-muted-foreground { color: var(--directory-muted); }

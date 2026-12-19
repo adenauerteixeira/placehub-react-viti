@@ -1,10 +1,9 @@
 import { useMemo, useState } from 'react'
-import { Building2, CircleCheckBig, CircleX, Pencil, Plus, UserPlus } from 'lucide-react'
+import { Building2, CircleCheckBig, CircleX, Pencil, Plus, UserPlus, Layers3, type LucideIcon } from 'lucide-react'
 import { toast } from 'sonner'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
-import { CreateButton } from '@/components/create-button'
 import { DataTable, type DataTableColumn } from '@/components/data-table'
 import { EmptyState, ErrorState } from '@/components/list-state'
 import { errorMessage } from '@/lib/errors'
@@ -14,7 +13,7 @@ import { LinkAdminDialog } from '@/features/tenants/link-admin-dialog'
 import { TenantFormDialog } from '@/features/tenants/tenant-form-dialog'
 import { useTenantAdmins, useTenants, useToggleTenantActive, type Tenant } from '@/features/tenants/api'
 import { useConfirm } from '@/hooks/use-confirm'
-import { StatTile } from '@/components/stat-tile'
+import './tenants-list-page.css'
 
 export function TenantsListPage() {
   const { data: tenants, isLoading, isError, refetch } = useTenants()
@@ -72,7 +71,10 @@ export function TenantsListPage() {
     {
       accessorKey: 'name',
       header: 'Nome',
-      cell: ({ row }) => <span className="font-medium">{row.original.name}</span>,
+      cell: ({ row }) => <span className="tenant-name">
+        <span className="tenant-name-icon" aria-hidden="true"><Building2 size={17} /></span>
+        <span className="font-semibold">{row.original.name}</span>
+      </span>,
     },
     {
       accessorKey: 'slug',
@@ -99,12 +101,13 @@ export function TenantsListPage() {
         return (
           <div className="flex items-center gap-2">
             <Switch
+              className="tenant-switch"
               checked={tenant.active}
               onCheckedChange={(checked) => handleToggleActive(tenant, checked)}
               disabled={tenant._pending}
               aria-label={tenant.active ? 'Desativar imobiliária' : 'Ativar imobiliária'}
             />
-            <Badge variant={tenant.active ? 'default' : 'secondary'}>
+            <Badge variant="outline" className={tenant.active ? 'tenant-status tenant-status-active' : 'tenant-status tenant-status-inactive'}>
               {tenant.active ? 'Ativa' : 'Inativa'}
             </Badge>
           </div>
@@ -149,27 +152,32 @@ export function TenantsListPage() {
   ]
 
   return (
-    <div className="flex flex-col gap-6">
-      <section className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Imobiliárias</h1>
-          <p className="text-muted-foreground mt-1.5 text-sm">
-            Gerencie os ambientes e acessos da plataforma.
-          </p>
+    <div className="tenant-directory flex flex-col gap-6">
+      <section className="tenant-directory-hero">
+        <div className="tenant-directory-heading">
+          <span className="tenant-eyebrow"><Layers3 size={15} aria-hidden="true" /> Console da plataforma</span>
+          <h1>Imobiliárias</h1>
+          <p>Gerencie os ambientes e acessos da plataforma.</p>
         </div>
-        <CreateButton label="Nova imobiliária" size="default" onClick={() => setCreateOpen(true)}>
-          <Plus /> Nova imobiliária
-        </CreateButton>
+        <Button className="tenant-create-button" onClick={() => setCreateOpen(true)}>
+          <Plus size={18} /> Nova imobiliária
+        </Button>
       </section>
       {tenants && (
-        <section className="grid grid-cols-3 gap-2.5 sm:gap-3" aria-label="Resumo das imobiliárias">
-          <StatTile label="Imobiliárias" value={tenants.length} icon={Building2} accent="chart-1" size="sm" />
-          <StatTile label="Ativas" value={activeTenants} icon={CircleCheckBig} accent="chart-2" size="sm" />
-          <StatTile label="Inativas" value={inactiveTenants} icon={CircleX} accent="chart-4" size="sm" />
+        <section className="tenant-summary" aria-label="Resumo das imobiliárias">
+          <TenantMetric label="Imobiliárias" value={tenants.length} icon={Building2} />
+          <TenantMetric label="Ativas" value={activeTenants} icon={CircleCheckBig} />
+          <TenantMetric label="Inativas" value={inactiveTenants} icon={CircleX} />
         </section>
       )}
-      <Card>
-        <CardContent className="pt-4">
+      <Card className="tenant-directory-panel">
+        <CardContent className="tenant-directory-content">
+          <div className="tenant-panel-heading">
+            <div>
+              <span className="tenant-section-label">Gestão de ambientes</span>
+              <h2>Diretório de imobiliárias</h2>
+            </div>
+          </div>
           {isLoading && <TableSkeleton columns={7} />}
 
           {isError && (
@@ -185,6 +193,7 @@ export function TenantsListPage() {
               columns={columns}
               data={tenantsWithPending}
               searchPlaceholder="Buscar por nome, subdomínio..."
+              ariaLabel="Imobiliárias"
             />
           )}
         </CardContent>
@@ -203,6 +212,18 @@ export function TenantsListPage() {
           />
         )}
       </Card>
+    </div>
+  )
+}
+
+function TenantMetric({ label, value, icon: Icon }: { label: string; value: number; icon: LucideIcon }) {
+  return (
+    <div className="tenant-metric">
+      <span className="tenant-metric-icon" aria-hidden="true"><Icon size={21} strokeWidth={1.8} /></span>
+      <div>
+        <p className="tenant-metric-value">{value.toLocaleString('pt-BR')}</p>
+        <p className="tenant-metric-label">{label}</p>
+      </div>
     </div>
   )
 }
