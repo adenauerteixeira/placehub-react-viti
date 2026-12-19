@@ -52,6 +52,16 @@ function useElementTop() {
   return { ref, ...state }
 }
 
+function CategoryCount({ count }: { count: number }) {
+  return (
+    <p className="mt-1 inline-flex w-fit items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-2.5 py-0.5 text-xs leading-4 text-foreground">
+      <span aria-hidden className="size-1.5 rounded-full bg-primary" />
+      <span className="font-semibold tabular-nums">{count.toLocaleString('pt-BR')}</span>
+      <span>{count === 1 ? 'imóvel' : 'imóveis'}</span>
+    </p>
+  )
+}
+
 /** O título muda de tamanho e posição durante a rolagem. O texto, o ícone e
  * a contagem permanecem legíveis em todas as posições. O título fica
  * ancorado abaixo do cabeçalho e da navegação de categorias. */
@@ -68,7 +78,6 @@ function CategoryHeroTitle({
   const { ref: zoneRef, top, viewportHeight } = useElementTop()
   const Icon = PROPERTY_TYPE_ICONS[section.type]
   const reduceMotion = useReducedMotion()
-  const countLabel = `${section.items.length} ${section.items.length === 1 ? 'imóvel' : 'imóveis'}`
 
   const barRef = useRef<HTMLDivElement>(null)
   const measureRef = useRef<HTMLHeadingElement>(null)
@@ -99,7 +108,7 @@ function CategoryHeroTitle({
           <h2 className="text-foreground text-xl font-semibold tracking-tight whitespace-nowrap">
             {section.label}
           </h2>
-          <p className="text-muted-foreground text-sm">{countLabel}</p>
+          <CategoryCount count={section.items.length} />
         </div>
       </div>
     )
@@ -147,9 +156,7 @@ function CategoryHeroTitle({
               >
                 {section.label}
               </h2>
-              <p style={{ color: 'var(--muted-foreground)' }} className="text-sm">
-                {countLabel}
-              </p>
+              <CategoryCount count={section.items.length} />
             </div>
           </div>
         </div>

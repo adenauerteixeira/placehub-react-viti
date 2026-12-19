@@ -5,6 +5,10 @@ formato AAAA-MM-DD.
 
 ## [Não lançado]
 
+### Alterado (Contador de categoria)
+
+- O total de imóveis aparece em um selo compacto com destaque para o número e detalhes na cor primária.
+
 ### Corrigido (Títulos e identidade fixa da CASAH)
 
 - Os títulos de categoria permanecem legíveis durante a rolagem. A última seção reserva espaço para alcançar a posição de ancoragem.
