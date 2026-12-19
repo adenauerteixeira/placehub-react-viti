@@ -1,9 +1,9 @@
 {
-  "git": { "deploymentEnabled": { "trunk": false } },
+  "github": { "enabled": false },
   "headers": [
     {
       "source": "/(.*)",
-      "git": { "deploymentEnabled": { "trunk": false } },
+      "github": { "enabled": false },
   "headers": [
         {
           "key": "Content-Security-Policy",

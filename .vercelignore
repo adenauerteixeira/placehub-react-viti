@@ -1,0 +1,13 @@
+# Arquivos locais e resultados de testes
+.env*
+*.local
+.git/
+.vercel/
+.claude/
+.sf/
+supabase/.temp/
+supabase/.branches/
+test-results/
+playwright-report/
+blob-report/
+dist/
