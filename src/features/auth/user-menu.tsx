@@ -11,6 +11,7 @@ import { supabase } from '@/lib/supabase'
 import { useProfile } from './use-profile'
 import { useProfileAvatarUrl } from './profile-avatar'
 import { ProfileAvatarDialog } from './profile-avatar-dialog'
+import { AppVersion } from '@/components/app-version'
 
 function initials(name: string | null, email: string | undefined): string {
   return (name?.trim() || email || '?').split(/\s+/).slice(0, 2)
@@ -52,18 +53,19 @@ export function UserMenu({ name, email, workspace = false, platform = false }: {
       <DropdownMenuContent align="end" sideOffset={8} className={platform ? 'platform-menu platform-account-menu' : workspace ? 'account-menu' : undefined}>
         {platform ? <>
           <DropdownMenuLabel className="platform-account-identity">
-            {avatar}<span className="platform-menu-copy"><strong>{name || 'Usuário'}</strong><small>{email}</small><em>{role}</em></span>
+            {avatar}<span className="platform-menu-copy"><strong>{name || 'Usuário'}</strong><small>{email}</small><span className="account-role-line flex w-full items-baseline justify-between gap-2"><em>{role}</em><AppVersion /></span></span>
           </DropdownMenuLabel><DropdownMenuSeparator />
         </> : workspace ? <>
           <DropdownMenuLabel className="account-menu-identity">
             {avatar}
-            <span className="account-identity-text"><strong>{name || 'Usuário'}</strong><small>{email}</small><em>{role}</em></span>
+            <span className="account-identity-text"><strong>{name || 'Usuário'}</strong><small>{email}</small><span className="account-role-line flex w-full items-baseline justify-between gap-2"><em>{role}</em><AppVersion /></span></span>
           </DropdownMenuLabel>
           <DropdownMenuSeparator />
         </> : <>
           <DropdownMenuLabel className="flex flex-col">
             <span className="font-medium">{name || 'Sem nome'}</span>
             <span className="text-muted-foreground text-xs font-normal">{email}</span>
+            <span className="account-role-line flex w-full items-baseline justify-between gap-2"><span>{role}</span><AppVersion /></span>
           </DropdownMenuLabel>
           <DropdownMenuSeparator />
         </>}
@@ -73,8 +75,6 @@ export function UserMenu({ name, email, workspace = false, platform = false }: {
         <DropdownMenuItem onClick={handleLogout} variant={workspace || platform ? 'destructive' : 'default'}>
           <LogOut className="size-4" /> Sair da conta
         </DropdownMenuItem>
-        <DropdownMenuSeparator />
-        <div className={workspace ? 'account-menu-version' : 'text-muted-foreground px-2 py-1 text-xs'}>Versão v{__APP_VERSION__}</div>
       </DropdownMenuContent>
     </DropdownMenu>
     {profile && <ProfileAvatarDialog open={avatarDialogOpen} onOpenChange={setAvatarDialogOpen} profile={profile} />}

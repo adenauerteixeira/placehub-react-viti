@@ -1,5 +1,10 @@
 # Continuidade — onde paramos
 
+## Versionamento
+
+- O processo de produção usa SemVer e o comando npm run release:production. Consulte RELEASES.md.
+
+
 ## Exclusão de imobiliárias
 
 - O diretório /tenants oferece lixeira com confirmação do subdomínio. A função delete_tenant exige superadministrador ativo e reutiliza a limpeza comercial transacional.

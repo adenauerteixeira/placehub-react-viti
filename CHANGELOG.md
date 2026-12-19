@@ -5,6 +5,11 @@ formato AAAA-MM-DD.
 
 ## [Não lançado]
 
+### Versionamento
+
+- Padronizada a versão SemVer na conta e no login. O release de produção incrementa a versão antes da publicação.
+
+
 ### Adicionado (Exclusão de imobiliárias)
 
 - A coluna Ação do diretório exibe a lixeira. A exclusão exige confirmação do subdomínio e autorização de superadministrador.

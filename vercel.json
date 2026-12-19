@@ -1,8 +1,10 @@
 {
+  "git": { "deploymentEnabled": { "trunk": false } },
   "headers": [
     {
       "source": "/(.*)",
-      "headers": [
+      "git": { "deploymentEnabled": { "trunk": false } },
+  "headers": [
         {
           "key": "Content-Security-Policy",
           "value": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.supabase.co; font-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://viacep.com.br; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com; worker-src 'self' blob:"
@@ -57,5 +59,5 @@
     }
   ],
   "outputDirectory": "dist",
-  "buildCommand": "npm run build && node scripts/prepare-vercel-shell.mjs"
+  "buildCommand": "node scripts/check-production-release.mjs && npm run build && node scripts/prepare-vercel-shell.mjs"
 }

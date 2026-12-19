@@ -7,7 +7,7 @@ import { getDailyMessage } from './server/daily-message.mjs'
 
 const versionFile = readFileSync(path.resolve(import.meta.dirname, 'VERSION.md'), 'utf8')
 const appVersion = /^version=(.+)$/m.exec(versionFile)?.[1]?.trim()
-if (!appVersion) throw new Error('VERSION.md deve conter uma linha version=0.0.01')
+if (!appVersion || !/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(appVersion)) throw new Error('VERSION.md deve conter uma versão SemVer válida')
 
 const httpsDirectory = process.env.LOCALAPPDATA
   ? path.join(process.env.LOCALAPPDATA, 'PlaceHub', 'https')
@@ -34,6 +34,12 @@ export default defineConfig({
   define: { __APP_VERSION__: JSON.stringify(appVersion) },
   plugins: [
     react(), tailwindcss(),
+    {
+      name: 'placehub-version',
+      generateBundle() {
+        this.emitFile({ type: 'asset', fileName: 'version.json', source: JSON.stringify({ version: appVersion, scheme: 'semver' }) })
+      },
+    },
     {
       name: 'local-daily-message',
       configureServer(server) {

@@ -16,6 +16,7 @@ import { errorMessage } from '@/lib/errors'
 import { TenantBrand } from '@/features/tenant-branding/tenant-brand'
 import { usePublicTenant } from '@/features/tenants/api'
 import { PlaceHubBrand } from '@/features/platform-branding/placehub-brand'
+import { AppVersion } from '@/components/app-version'
 import './premium-login.css'
 
 const loginSchema = z.object({
@@ -94,7 +95,7 @@ export function LoginPage({ tenantSlug }: { tenantSlug?: string }) {
         <div className="login-panel">
           <section className="login-intro" aria-labelledby="login-intro-title">
             <div className="login-intro-copy">
-              <div className="login-kicker"><span />{isTenantLogin ? 'Área de gestão' : 'Console da plataforma'}</div>
+              <div className="login-kicker"><span className="login-kicker-rule" />{isTenantLogin ? 'Área de gestão' : 'Console da plataforma'}<AppVersion /></div>
               <h1 id="login-intro-title">{isTenantLogin ? 'Gestão imobiliária com visão estratégica.' : 'Sua plataforma em uma visão completa.'}</h1>
               <p>{isTenantLogin ? 'Conecte oportunidades, pessoas e resultados em um único ambiente.' : 'Gerencie imobiliárias, identidades e acessos em um só ambiente.'}</p>
             </div>

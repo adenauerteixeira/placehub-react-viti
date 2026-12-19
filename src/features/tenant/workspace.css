@@ -120,7 +120,7 @@
 .account-menu-identity em { font-size: 10px; font-style: normal; color: #967538; font-weight: 700; margin-top: 3px; }
 .account-menu [data-slot="dropdown-menu-item"] { min-height: 39px; gap: 10px; padding: 8px 10px; border-radius: 8px; font-weight: 550; }
 .account-menu [data-slot="dropdown-menu-separator"] { margin: 5px 0; }
-.account-menu-version { padding: 4px 10px 6px; font-size: 11px; color: var(--muted-foreground); }
+.account-identity-text { flex: 1; }
 @media (max-width: 600px) {
   .account-trigger { padding: 3px; border-radius: 50%; }
   .account-trigger-text, .account-chevron { display: none; }

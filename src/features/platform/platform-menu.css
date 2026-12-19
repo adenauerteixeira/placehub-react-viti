@@ -145,6 +145,8 @@
 .platform-menu-arrow { margin-left: auto; color: var(--menu-muted); }
 .platform-account-identity { display: flex; align-items: center; gap: .7rem; padding: .7rem; }
 .platform-account-identity [data-slot="avatar"] { width: 2.65rem; height: 2.65rem; flex-shrink: 0; }
+.account-role-line { display: flex; align-items: baseline; justify-content: space-between; gap: .4rem; width: 100%; }
+.account-role-line .app-version { margin-left: auto; color: var(--menu-muted, var(--muted-foreground)); font-size: 10px; font-weight: 500; white-space: nowrap; }
 .platform-menu [data-slot="dropdown-menu-separator"] { background: var(--menu-line); margin: .35rem 0; }
 .platform-mobile-sheet[data-slot="sheet-content"] {
   background: #f3f3f0;
