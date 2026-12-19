@@ -5,6 +5,10 @@
 > o histórico da conversa. Histórico detalhado do que foi feito fica no
 > [CHANGELOG.md](./CHANGELOG.md) — aqui é só o estado atual e os próximos passos.
 
+## Acesso local por IP
+
+O console abre por IPv4 privado durante o desenvolvimento. O login foi verificado no navegador em http://192.168.1.2:5174/login no computador servidor. O Wi-Fi está público e a regra 5174 é privada. O acesso a partir de outro dispositivo depende da rede e permanece sem validação.
+
 ## Centralização local
 
 O repositório React é a referência de desenvolvimento. O inicializador executa Vite em 0.0.0.0:5174 e o inicializador Laravel encaminha para ele. A regra privada TCP 5174 foi criada no Windows. O Wi-Fi estava classificado como público durante a verificação. O mapa funcional e as validações pendentes estão em [CONSOLIDACAO.md](./CONSOLIDACAO.md). Nenhum banco foi migrado.

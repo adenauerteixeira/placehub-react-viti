@@ -5,6 +5,10 @@ formato AAAA-MM-DD.
 
 ## [Não lançado]
 
+### Corrigido (Console por IP local)
+
+- No Vite de desenvolvimento, IPs privados abrem o console da plataforma. O comportamento de domínios em produção permanece inalterado.
+
 ### Alterado (Desenvolvimento local)
 
 - Centralizado o inicializador no repositório React. O inicializador legado encaminha para o projeto oficial. O mapa de módulos e a configuração de rede estão documentados.

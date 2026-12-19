@@ -30,3 +30,9 @@ New-NetFirewallRule -DisplayName "Vite 5174" -Direction Inbound -LocalPort 5174 
 Confira a regra com `netsh advfirewall firewall show rule name="Vite 5174" verbose` e o perfil com `Get-NetConnectionProfile`.
 
 Em redes públicas a regra privada não se aplica. A classificação da rede deve refletir sua confiança nela. Para acesso por outro dispositivo, também é necessário resolver o hostname usado pelo aplicativo para o IP deste computador. O endereço `*.localhost` aponta para o próprio dispositivo.
+
+### Console pelo IP
+
+Em desenvolvimento, um endereço IPv4 privado abre o console da plataforma, por exemplo `http://192.168.1.2:5174/login`. Use o IP atual do computador servidor. Subdomínios como `app.192.168.1.2` não são endereços válidos para esse acesso. Para acessar tenants por nome a partir de outro dispositivo, configure a resolução DNS local dos nomes correspondentes.
+
+O teste no próprio computador não confirma a conectividade de outro dispositivo. Confira o perfil de rede, a regra de firewall e o isolamento entre clientes do Wi-Fi.

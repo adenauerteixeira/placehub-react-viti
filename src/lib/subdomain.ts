@@ -1,7 +1,7 @@
 // Contexto de subdomínio (plataforma vs tenant) e construção de URLs entre
 // subdomínios. Ver ARCHITECTURE.md — "Multi-tenancy / roteamento".
 
-import { rootDomain, subdomainLabel } from './hostname'
+import { isLocalNetworkHost, rootDomain, subdomainLabel } from './hostname'
 
 const PLATFORM_LABEL = 'app'
 const PLATFORM_ROOT_DOMAIN = 'placehubapp.com.br'
@@ -15,6 +15,7 @@ export type SubdomainContext =
 export function resolveSubdomainContext(
   hostname: string = window.location.hostname,
 ): SubdomainContext {
+  if (import.meta.env.DEV && isLocalNetworkHost(hostname)) return { kind: 'platform' }
   // A confirmação de que o hostname pertence a um tenant vem da consulta
   // pública por `custom_domain`, não de uma lista hardcoded de domínios.
   const isPlatformHost =
@@ -37,6 +38,9 @@ function urlFor(host: string, path: string): string {
 }
 
 export function platformUrl(path = '/'): string {
+  if (import.meta.env.DEV && isLocalNetworkHost(window.location.hostname)) {
+    return urlFor(window.location.hostname, path)
+  }
   const root = rootDomain()
   return urlFor(root ? `${PLATFORM_LABEL}.${root}` : 'localhost', path)
 }

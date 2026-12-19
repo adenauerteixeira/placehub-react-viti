@@ -45,3 +45,13 @@ export function subdomainLabel(hostname: string = window.location.hostname): str
   const rootParts = root.split('.').length
   return hostParts.length > rootParts ? hostParts[0] : null
 }
+
+// IPs locais servem o console durante o desenvolvimento em rede.
+export function isLocalNetworkHost(hostname: string): boolean {
+  if (!/^\d{1,3}(\.\d{1,3}){3}$/.test(hostname)) return false
+  const octets = hostname.split('.').map(Number)
+  if (octets.some((part) => part > 255)) return false
+  const [first, second] = octets
+  return first === 127 || first === 10 || (first === 192 && second === 168)
+    || (first === 172 && second >= 16 && second <= 31)
+}
