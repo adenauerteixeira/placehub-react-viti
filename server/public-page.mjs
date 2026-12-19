@@ -42,6 +42,20 @@ export function mergePublicHtml(shell, document) {
     .replace('<div id="root"></div>', () => `<div id="root"><div class="public-page-preview">${body}</div></div>`)
 }
 
+// A Vercel pode expor a URL original ou a URL de destino da reescrita.
+export function publicSeoRequest(request) {
+  const url = new URL(request.url)
+  if (url.searchParams.has('route') && url.pathname.startsWith('/api/')) return request
+  const path = url.pathname.replace(/\/$/, '') || '/'
+  const announcement = /^\/anuncios\/([^/]+)$/.exec(path)
+  const broker = /^\/corretores\/([^/]+)$/.exec(path)
+  const route = path === '/' ? 'home' : path === '/corretores' ? 'brokers'
+    : announcement ? 'announcement' : broker ? 'broker' : null
+  url.searchParams.set('route', route ?? 'unknown')
+  if (announcement || broker) url.searchParams.set('slug', decodeURIComponent((announcement ?? broker)[1]))
+  return new Request(url, { headers: request.headers })
+}
+
 export async function renderPublicPage(request, { loadShell = readAppShell, renderSeo = renderPublicSeo } = {}) {
   try {
     const url = new URL(request.url)
@@ -49,7 +63,7 @@ export async function renderPublicPage(request, { loadShell = readAppShell, rend
     if (isPlatformShellHost(url.hostname)) {
       return new Response(shell, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } })
     }
-    const seo = await renderSeo(request)
+    const seo = await renderSeo(publicSeoRequest(request))
     if (seo.status !== 200 && seo.status !== 404) return seo
     const html = mergePublicHtml(shell, await seo.text())
     return new Response(html, {

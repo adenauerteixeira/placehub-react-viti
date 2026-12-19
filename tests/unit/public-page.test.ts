@@ -1,10 +1,18 @@
 import { describe, expect, it, vi } from 'vitest'
-import { isPlatformShellHost, mergePublicHtml, renderPublicPage } from '../../server/public-page.mjs'
+import { isPlatformShellHost, mergePublicHtml, publicSeoRequest, renderPublicPage } from '../../server/public-page.mjs'
 
 const shell = '<!doctype html><html><head><meta charset="UTF-8"><title>PlaceHub</title><script type="module" src="/assets/app.js"></script></head><body><div id="root"></div></body></html>'
 const seo = '<!doctype html><html><head><title>Casa | CASAH</title><link rel="canonical" href="https://casah.imb.br/anuncios/casa"></head><body><main><h1>Casa</h1></main></body></html>'
 
 describe('páginas públicas para todos os visitantes', () => {
+  it('resolve rotas públicas mesmo quando a URL original é preservada', () => {
+    const url = new URL(publicSeoRequest(new Request('https://casah.imb.br/anuncios/casa-azul')).url)
+    expect(url.searchParams.get('route')).toBe('announcement')
+    expect(url.searchParams.get('slug')).toBe('casa-azul')
+    const rewritten = publicSeoRequest(new Request('https://casah.imb.br/api/public-page?route=broker&slug=ana'))
+    expect(new URL(rewritten.url).searchParams.get('slug')).toBe('ana')
+  })
+
   it('preserva o aplicativo e insere o conteúdo e metadados públicos', () => {
     const html = mergePublicHtml(shell, seo)
     expect(html).toContain('<title>Casa | CASAH</title>')
