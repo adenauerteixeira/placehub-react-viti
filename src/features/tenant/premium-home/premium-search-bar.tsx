@@ -1,5 +1,6 @@
-import { Heart, SlidersHorizontal } from 'lucide-react'
+import { Heart, Search, SlidersHorizontal, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { Slider } from '@/components/ui/slider'
@@ -16,6 +17,7 @@ export const SORT_LABELS: Record<PremiumSortBy, string> = {
 }
 
 export type PremiumFilters = {
+  query: string
   transactionType: TransactionType | 'all'
   propertyType: PropertyType | 'all'
   city: string
@@ -26,6 +28,7 @@ export type PremiumFilters = {
 }
 
 export const DEFAULT_PREMIUM_FILTERS: PremiumFilters = {
+  query: '',
   transactionType: 'all',
   propertyType: 'all',
   city: 'all',
@@ -36,6 +39,7 @@ export const DEFAULT_PREMIUM_FILTERS: PremiumFilters = {
 
 export function isPremiumFiltersActive(filters: PremiumFilters): boolean {
   return (
+    filters.query.trim() !== '' ||
     filters.transactionType !== 'all' ||
     filters.propertyType !== 'all' ||
     filters.city !== 'all' ||
@@ -174,6 +178,7 @@ export function PremiumSearchBar({
   priceBounds,
   resultCount,
   favoritesCount,
+  enableTextSearch = false,
 }: {
   filters: PremiumFilters
   onChange: (next: PremiumFilters) => void
@@ -181,6 +186,7 @@ export function PremiumSearchBar({
   priceBounds: [number, number]
   resultCount: number
   favoritesCount: number
+  enableTextSearch?: boolean
 }) {
   const isFiltered = isPremiumFiltersActive(filters)
 
@@ -198,7 +204,15 @@ export function PremiumSearchBar({
   )
 
   return (
-    <div className="bg-card ring-border relative z-10 flex flex-col gap-3 rounded-2xl p-4 shadow-xl ring-1 sm:flex-row sm:items-end sm:gap-4 sm:p-5">
+    <div className={cn("bg-card ring-border relative z-10 flex flex-col gap-3 rounded-2xl p-4 shadow-xl ring-1 sm:flex-row sm:items-end sm:gap-4 sm:p-5", enableTextSearch && "sm:flex-wrap")}>
+      {enableTextSearch && <div className="flex w-full flex-col gap-1.5 sm:basis-full">
+        <label htmlFor="premium-property-search" className="text-muted-foreground text-xs font-medium">Buscar imóvel</label>
+        <div className="relative">
+          <Search className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2" />
+          <Input id="premium-property-search" value={filters.query} onChange={(e) => onChange({ ...filters, query: e.target.value })} placeholder="Cidade, bairro, nome ou código do imóvel" className="h-10 pr-10 pl-9" onKeyDown={(e) => { if (e.key === "Enter") document.getElementById("catalogo-imoveis")?.scrollIntoView({ behavior: "smooth" }) }} />
+          {filters.query && <button type="button" aria-label="Limpar busca" onClick={() => onChange({ ...filters, query: "" })} className="absolute top-1/2 right-2 grid size-7 -translate-y-1/2 place-items-center rounded-md"><X className="size-4" /></button>}
+        </div>
+      </div>}
       <div className="hidden flex-1 sm:flex sm:items-end sm:gap-3">
         <FilterFields filters={filters} onChange={onChange} cities={cities} priceBounds={priceBounds} />
       </div>
@@ -222,6 +236,7 @@ export function PremiumSearchBar({
               </SheetHeader>
               <div className="flex flex-col gap-4 p-4 pt-0">
                 <FilterFields filters={filters} onChange={onChange} cities={cities} priceBounds={priceBounds} />
+                <Button type="button" variant="outline" onClick={() => onChange(DEFAULT_PREMIUM_FILTERS)}>Limpar filtros</Button>
               </div>
             </SheetContent>
           </Sheet>

@@ -23,6 +23,7 @@ import { PremiumFooter } from './premium-footer'
 import { PremiumHomeIntroOverlay, usePremiumHomeIntroPhase } from './premium-home-intro'
 import { PremiumScrollCue } from './premium-scroll-cue'
 import { PremiumWhatsappFab } from './premium-whatsapp-fab'
+import { matchesPropertySearch } from './property-search'
 import { DEFAULT_PREMIUM_FILTERS, type PremiumFilters } from './premium-search-bar'
 import { usePremiumFavorites } from './use-premium-favorites'
 
@@ -59,6 +60,7 @@ export function PremiumTenantHomePage({ slug }: { slug: string }) {
   const filteredAnnouncements = useMemo(() => {
     if (!announcements) return []
     const filtered = announcements.filter((a) => {
+      if (!matchesPropertySearch(a, filters.query)) return false
       if (filters.transactionType !== 'all' && a.transaction_type !== filters.transactionType) return false
       if (filters.propertyType !== 'all' && a.property_type !== filters.propertyType) return false
       if (filters.city !== 'all' && a.city !== filters.city) return false
@@ -127,7 +129,7 @@ export function PremiumTenantHomePage({ slug }: { slug: string }) {
                 dessa tela cheia — não importa quanto espaço o hero/busca
                 ocupem ali em cima (varia por tenant e por largura), nem
                 quantas categorias existam. */}
-            <div className={cn('flex flex-col', showCategoryIntro && 'min-h-screen')}>
+            <div className={cn('flex flex-col', showCategoryIntro && !useCasahPalette && 'min-h-screen')}>
               <PremiumHero
                 tenant={tenant}
                 ads={ads ?? []}
@@ -138,6 +140,7 @@ export function PremiumTenantHomePage({ slug }: { slug: string }) {
                 priceBounds={priceBounds}
                 resultCount={filteredAnnouncements.length}
                 favoritesCount={favorites.length}
+                enableTextSearch={useCasahPalette}
               />
               {showCategoryIntro && (
                 <div className="relative flex min-h-0 flex-1 flex-col">
@@ -155,8 +158,8 @@ export function PremiumTenantHomePage({ slug }: { slug: string }) {
                       introContentHidden ? 'opacity-0 duration-0' : 'opacity-100 transition-opacity duration-700',
                     )}
                   >
-                    <PremiumCategoryIntro sections={sections} />
-                    <PremiumScrollCue />
+                    <PremiumCategoryIntro sections={sections} compact={useCasahPalette} />
+                    <PremiumScrollCue compact={useCasahPalette} />
                   </div>
                 </div>
               )}
@@ -181,7 +184,7 @@ export function PremiumTenantHomePage({ slug }: { slug: string }) {
               <>
                 <PremiumCategoryNav sections={sections} />
 
-                <div className="mx-auto flex w-full max-w-6xl flex-col gap-12 px-6">
+                <div id="catalogo-imoveis" className="mx-auto flex w-full max-w-6xl scroll-mt-24 flex-col gap-12 px-6">
                   {sections.length === 0 ? (
                     <p className="text-muted-foreground py-12 text-center">
                       Nenhum imóvel encontrado com esses filtros.

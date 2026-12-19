@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { motion } from 'motion/react'
+import { motion, useReducedMotion } from 'motion/react'
 import { Bath, BedDouble, Heart, Ruler, Sparkles, Tag } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { cn } from '@/lib/utils'
@@ -35,6 +35,7 @@ export function PremiumAnnouncementCard({
    * demais já ficam fora da tela e entram sozinhas ao rolar). */
   revealDelay?: number
 }) {
+  const reduceMotion = useReducedMotion()
   const hasPromo = announcement.promotion && announcement.promotional_price != null
   const details = [
     announcement.bedrooms != null && { icon: BedDouble, label: `${announcement.bedrooms}` },
@@ -44,19 +45,22 @@ export function PremiumAnnouncementCard({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      className="relative"
+      initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+      whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.3, margin: '0px 0px -40px 0px' }}
-      transition={{ duration: 0.4, delay: revealDelay, ease: 'easeOut' }}
+      transition={{ duration: 0.28, delay: Math.min(revealDelay, 0.12), ease: 'easeOut' }}
     >
       <Link to={`/anuncios/${announcement.slug}`} className="group block h-full">
-        <div className="ring-border hover:ring-primary h-full overflow-hidden rounded-2xl bg-card shadow-sm ring-1 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_0_18px_var(--primary)]">
+        <div className="ring-border hover:ring-primary h-full overflow-hidden rounded-2xl bg-card shadow-sm ring-1 transition-all duration-300 motion-safe:hover:-translate-y-1 hover:shadow-lg">
           <div className="bg-muted relative aspect-[4/3] w-full overflow-hidden">
             {coverUrl ? (
               <img
                 src={coverUrl}
                 alt={announcement.title}
-                className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
+                loading="lazy"
+                decoding="async"
+                className="size-full object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.03]"
               />
             ) : placeholderUrl ? (
               <img src={placeholderUrl} alt="" className="size-full object-cover" />
@@ -66,23 +70,9 @@ export function PremiumAnnouncementCard({
               </div>
             )}
 
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/0 to-black/0" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/15 to-black/0" />
 
-            {onToggleFavorite && (
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.preventDefault()
-                  e.stopPropagation()
-                  onToggleFavorite()
-                }}
-                aria-label={isFavorite ? 'Remover dos favoritos' : 'Salvar nos favoritos'}
-                aria-pressed={isFavorite}
-                className="absolute top-3 right-3 flex size-8 items-center justify-center rounded-full bg-black/40 text-white backdrop-blur-sm transition-colors hover:bg-black/60"
-              >
-                <Heart className={cn('size-4', isFavorite && 'fill-current text-red-500')} />
-              </button>
-            )}
+
 
             <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
               {announcement.featured && (
@@ -103,10 +93,10 @@ export function PremiumAnnouncementCard({
               {hasPromo ? (
                 <div className="flex items-baseline gap-2">
                   <span className="text-sm text-white/70 line-through">{formatPrice(announcement.price)}</span>
-                  <span className="text-lg font-semibold">{formatPrice(announcement.promotional_price!)}</span>
+                  <span className="text-xl font-bold">{formatPrice(announcement.promotional_price!)}</span>
                 </div>
               ) : (
-                <span className="text-lg font-semibold">{formatPrice(announcement.price)}</span>
+                <span className="text-xl font-bold">{formatPrice(announcement.price)}</span>
               )}
             </div>
           </div>
@@ -134,6 +124,21 @@ export function PremiumAnnouncementCard({
           </div>
         </div>
       </Link>
+            {onToggleFavorite && (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.preventDefault()
+                  e.stopPropagation()
+                  onToggleFavorite()
+                }}
+                aria-label={isFavorite ? 'Remover dos favoritos' : 'Salvar nos favoritos'}
+                aria-pressed={isFavorite}
+                className="absolute top-3 right-3 z-10 flex size-8 items-center justify-center rounded-full bg-black/40 text-white backdrop-blur-sm transition-colors hover:bg-black/60"
+              >
+                <Heart className={cn('size-4', isFavorite && 'fill-current text-red-500')} />
+              </button>
+            )}
     </motion.div>
   )
 }

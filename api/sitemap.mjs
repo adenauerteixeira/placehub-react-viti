@@ -1,4 +1,4 @@
-import { escapeHtml } from './public-seo.mjs'
+import { canonicalOrigin, escapeHtml } from './public-seo.mjs'
 
 const PLATFORM_ROOT_DOMAIN = 'placehubapp.com.br'
 
@@ -15,7 +15,7 @@ async function getTenant(request) {
   const key = process.env.VITE_SUPABASE_ANON_KEY
   if (!url || !key) throw new Error('Supabase não configurado.')
   const headers = { apikey: key, Authorization: `Bearer ${key}` }
-  const tenantResponse = await fetch(`${url}/rest/v1/tenants?select=id&active=eq.true&${filter}&limit=1`, { headers })
+  const tenantResponse = await fetch(`${url}/rest/v1/tenants?select=id,custom_domain,custom_domain_status&active=eq.true&${filter}&limit=1`, { headers })
   if (!tenantResponse.ok) throw new Error('Tenant não encontrado.')
   const [tenant] = await tenantResponse.json()
   if (!tenant) return null
@@ -24,14 +24,14 @@ async function getTenant(request) {
     fetch(`${url}/rest/v1/brokers?select=slug,updated_at&tenant_id=eq.${encodeURIComponent(tenant.id)}&active=eq.true&order=updated_at.desc&limit=1000`, { headers }),
   ])
   if (!announcementsResponse.ok || !brokersResponse.ok) throw new Error('Não foi possível montar o sitemap.')
-  return { announcements: await announcementsResponse.json(), brokers: await brokersResponse.json() }
+  return { ...tenant, announcements: await announcementsResponse.json(), brokers: await brokersResponse.json() }
 }
 
 export async function renderSitemap(request) {
   try {
     const tenant = await getTenant(request)
     if (!tenant) return new Response('Not found', { status: 404 })
-    const base = origin(request)
+    const base = canonicalOrigin(tenant, origin(request))
     const urls = [
       { loc: `${base}/`, lastmod: null },
       ...tenant.announcements.map((item) => ({ loc: `${base}/anuncios/${encodeURIComponent(item.slug)}`, lastmod: item.updated_at })),

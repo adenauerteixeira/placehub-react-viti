@@ -5,6 +5,12 @@ formato AAAA-MM-DD.
 
 ## [Não lançado]
 
+### Alterado (Portal CASAH e busca pública)
+
+- Compactadas as seções iniciais, reforçado o contraste do cabeçalho transparente e adicionada busca textual responsiva ao catálogo.
+- Refinados os cartões e as animações, com suporte à preferência por movimento reduzido.
+- Ajustados os títulos, URLs canônicas, sitemap e encaminhamento de páginas públicas na Vercel. A publicação e a verificação no Search Console permanecem pendentes.
+
 ### Alterado (Paleta pública CASAH, 2026-12-18)
 
 - Aplicada a paleta azul-marinho e dourada à página inicial Premium da CASAH. O cabeçalho permanece transparente sobre o banner e mantém a transição ao rolar. As demais imobiliárias preservam suas paletas.

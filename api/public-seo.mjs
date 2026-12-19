@@ -1,5 +1,4 @@
 const PLATFORM_ROOT_DOMAIN = 'placehubapp.com.br'
-const CACHE_CONTROL = 'public, s-maxage=300, stale-while-revalidate=3600'
 
 export function escapeHtml(value) {
   return String(value ?? '')
@@ -59,14 +58,14 @@ async function findTenant(request) {
   const hostname = requestUrl(request).hostname.toLowerCase()
   const slug = tenantSlugFromHost(hostname)
   const filter = slug ? `slug=eq.${encodeURIComponent(slug)}` : `custom_domain=eq.${encodeURIComponent(hostname)}`
-  const rows = await select('tenants', `select=id,name,slug,custom_domain,updated_at,active&active=eq.true&${filter}&limit=1`)
+  const rows = await select('tenants', `select=id,name,slug,custom_domain,custom_domain_status,city,state,updated_at,active&active=eq.true&${filter}&limit=1`)
   return rows[0] ?? null
 }
 
 function response(body, status = 200, contentType = 'text/html; charset=utf-8') {
   return new Response(body, {
     status,
-    headers: { 'content-type': contentType, 'cache-control': CACHE_CONTROL, 'x-robots-tag': 'index, follow' },
+    headers: { 'content-type': contentType, 'cache-control': 'no-store', 'vary': 'User-Agent', 'x-robots-tag': status === 200 ? 'index, follow' : 'noindex' },
   })
 }
 
@@ -90,6 +89,14 @@ function page({ title, description, canonical, image, schema, body }) {
 <link rel="canonical" href="${escapeHtml(canonical)}"><meta property="og:type" content="website">
 <meta property="og:title" content="${escapeHtml(title)}"><meta property="og:description" content="${escapeHtml(description)}"><meta property="og:url" content="${escapeHtml(canonical)}">${ogImage}
 <script type="application/ld+json">${jsonForHtml(schema)}</script></head><body>${body}</body></html>`
+}
+
+export function canonicalOrigin(tenant, fallback) {
+  const domain = String(tenant.custom_domain ?? '').toLowerCase()
+  if (tenant.custom_domain_status === 'verified' && /^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,63}$/.test(domain)) {
+    return 'https://' + domain
+  }
+  return fallback
 }
 
 function announcementPage(tenant, announcement, images, origin) {
@@ -129,7 +136,7 @@ function homePage(tenant, announcements, origin) {
   const canonical = `${origin}/`
   const description = `Imóveis anunciados pela ${tenant.name}. Encontre casas, apartamentos, terrenos e outros imóveis.`
   const links = announcements.map((item) => `<li><a href="/anuncios/${encodeURIComponent(item.slug)}">${escapeHtml(item.title)}</a>${item.city ? ` — ${escapeHtml(item.city)}` : ''}</li>`).join('')
-  return page({ title: tenant.name, description, canonical, schema: { '@context': 'https://schema.org', '@type': 'RealEstateAgent', name: tenant.name, url: canonical }, body: `<main><h1>${escapeHtml(tenant.name)}</h1><p>${escapeHtml(description)}</p><section><h2>Imóveis disponíveis</h2><ul>${links}</ul></section><p><a href="/corretores">Conheça nossos corretores</a></p></main>` })
+  return page({ title: tenant.name + ' | Imóveis' + (tenant.city ? ' em ' + tenant.city : ''), description, canonical, schema: { '@context': 'https://schema.org', '@type': 'RealEstateAgent', name: tenant.name, url: canonical }, body: `<main><h1>${escapeHtml(tenant.name)}</h1><p>${escapeHtml(description)}</p><section><h2>Imóveis disponíveis</h2><ul>${links}</ul></section><p><a href="/corretores">Conheça nossos corretores</a></p></main>` })
 }
 
 function brokersPage(tenant, brokers, origin) {
@@ -145,7 +152,7 @@ export async function renderPublicSeo(request) {
     const route = url.searchParams.get('route')
     const tenant = await findTenant(request)
     if (!tenant) return notFound()
-    const origin = publicOrigin(request)
+    const origin = canonicalOrigin(tenant, publicOrigin(request))
 
     if (route === 'announcement') {
       const slug = url.searchParams.get('slug')
@@ -169,6 +176,7 @@ export async function renderPublicSeo(request) {
       return response(brokersPage(tenant, brokers, origin))
     }
 
+    if (route !== 'home') return notFound()
     const announcements = await select('announcements', `select=title,slug,city&tenant_id=eq.${encodeURIComponent(tenant.id)}&status=eq.published&order=published_at.desc&limit=1000`)
     return response(homePage(tenant, announcements, origin))
   } catch (error) {

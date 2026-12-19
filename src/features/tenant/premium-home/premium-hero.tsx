@@ -10,6 +10,7 @@ type SearchProps = {
   priceBounds: [number, number]
   resultCount: number
   favoritesCount: number
+  enableTextSearch?: boolean
 }
 
 /** Hero full-bleed da Vitrine Premium: reaproveita o BannerCarousel de
@@ -31,6 +32,7 @@ export function PremiumHero({
   priceBounds,
   resultCount,
   favoritesCount,
+  enableTextSearch,
 }: SearchProps & {
   tenant: Tenant
   ads: BannerAd[]
@@ -44,6 +46,7 @@ export function PremiumHero({
       priceBounds={priceBounds}
       resultCount={resultCount}
       favoritesCount={favoritesCount}
+      enableTextSearch={enableTextSearch}
     />
   )
 
