@@ -5,6 +5,10 @@ formato AAAA-MM-DD.
 
 ## [Não lançado]
 
+### Corrigido (Abertura do portal CASAH)
+
+- Reservada a primeira dobra para a animação de abertura. Após a transição, os cards aparecem junto à busca e o indicador de rolagem fica na base da primeira dobra.
+
 ### Alterado (Portal CASAH e busca pública)
 
 - Compactadas as seções iniciais, reforçado o contraste do cabeçalho transparente e adicionada busca textual responsiva ao catálogo.

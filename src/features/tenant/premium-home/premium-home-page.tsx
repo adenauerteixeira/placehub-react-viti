@@ -122,14 +122,10 @@ export function PremiumTenantHomePage({ slug }: { slug: string }) {
           <PremiumHeader tenant={tenant} dark={dark} transparentOverHero={tenant.public_hero_enabled} navyGold={useCasahPalette} />
 
           <main className={cn('flex flex-col gap-12 pb-16', !tenant.public_hero_enabled && 'pt-16')}>
-            {/* Hero + grade de categorias + selo de rolar, todos dentro do
-                mesmo contêiner min-h-screen: a grade (PremiumCategoryIntro)
-                usa flex-1 e absorve sozinha o espaço que sobra entre o hero
-                e o selo, então o selo (último item) sempre gruda no fim
-                dessa tela cheia — não importa quanto espaço o hero/busca
-                ocupem ali em cima (varia por tenant e por largura), nem
-                quantas categorias existam. */}
-            <div className={cn('flex flex-col', showCategoryIntro && !useCasahPalette && 'min-h-screen')}>
+            {/* A primeira dobra reserva espaço para a intro e mantém o catálogo
+                abaixo dela. Na CASAH, os cards ficam junto à busca e o
+                indicador ocupa a base da dobra. */}
+            <div className={cn('flex flex-col', showCategoryIntro && (useCasahPalette ? 'min-h-svh' : 'min-h-screen'))}>
               <PremiumHero
                 tenant={tenant}
                 ads={ads ?? []}
@@ -153,6 +149,7 @@ export function PremiumTenantHomePage({ slug }: { slug: string }) {
                     />
                   )}
                   <div
+                    inert={introContentHidden}
                     className={cn(
                       'flex min-h-0 flex-1 flex-col ease-out',
                       introContentHidden ? 'opacity-0 duration-0' : 'opacity-100 transition-opacity duration-700',

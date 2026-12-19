@@ -10,7 +10,7 @@ import { cn } from '@/lib/utils'
  * tela) nem quantas categorias existam. */
 export function PremiumScrollCue({ compact = false }: { compact?: boolean }) {
   return (
-    <div className={cn("motion-safe:animate-bounce text-muted-foreground flex flex-col items-center gap-1 pb-14", compact && "animate-none pb-4")}>
+    <div className={cn("motion-safe:animate-bounce text-muted-foreground flex flex-col items-center gap-1 pb-14", compact && "mt-auto animate-none pt-3 pb-3")}>
       <span className="text-xs tracking-wide uppercase">Role para explorar</span>
       <ChevronDown className="size-6" />
     </div>
