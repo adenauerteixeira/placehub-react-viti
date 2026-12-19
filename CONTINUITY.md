@@ -1,5 +1,11 @@
 # Continuidade — onde paramos
 
+## Exclusão de imobiliárias
+
+- O diretório /tenants oferece lixeira com confirmação do subdomínio. A função delete_tenant exige superadministrador ativo e reutiliza a limpeza comercial transacional.
+- A migration precisa ser aplicada ao ambiente de destino antes de usar a exclusão. Identidades do Supabase Auth, arquivos de Storage e domínios externos permanecem para tratamento separado.
+
+
 > Atualize este arquivo ao final de cada sessão de trabalho relevante. Objetivo: qualquer um
 > (ou qualquer sessão nova do Claude) consegue retomar só lendo isto, sem precisar vasculhar
 > o histórico da conversa. Histórico detalhado do que foi feito fica no

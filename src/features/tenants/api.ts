@@ -321,3 +321,24 @@ export function useToggleTenantActive() {
     },
   })
 }
+
+export function useDeleteTenant() {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: async ({ id, confirmation }: { id: string; confirmation: string }) => {
+      const { error } = await supabase.rpc('delete_tenant', {
+        p_tenant_id: id,
+        p_confirmation: confirmation,
+      })
+      if (error) throw error
+    },
+    onSuccess: async () => {
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ['tenants'] }),
+        queryClient.invalidateQueries({ queryKey: ['tenant-admins'] }),
+        queryClient.invalidateQueries({ queryKey: ['tenant'] }),
+      ])
+    },
+  })
+}

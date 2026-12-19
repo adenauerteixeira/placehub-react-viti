@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Building2, CircleCheckBig, CircleX, Pencil, Plus, UserPlus, Layers3, type LucideIcon } from 'lucide-react'
+import { Building2, CircleCheckBig, CircleX, Pencil, Plus, UserPlus, Layers3, Trash2, type LucideIcon } from 'lucide-react'
 import { toast } from 'sonner'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -13,6 +13,7 @@ import { LinkAdminDialog } from '@/features/tenants/link-admin-dialog'
 import { TenantFormDialog } from '@/features/tenants/tenant-form-dialog'
 import { useTenantAdmins, useTenants, useToggleTenantActive, type Tenant } from '@/features/tenants/api'
 import { useConfirm } from '@/hooks/use-confirm'
+import { DeleteTenantDialog } from '@/features/tenants/delete-tenant-dialog'
 import './tenants-list-page.css'
 
 export function TenantsListPage() {
@@ -32,6 +33,7 @@ export function TenantsListPage() {
   const [createOpen, setCreateOpen] = useState(false)
   const [editingTenant, setEditingTenant] = useState<Tenant | null>(null)
   const [linkingTenant, setLinkingTenant] = useState<Tenant | null>(null)
+  const [deletingTenant, setDeletingTenant] = useState<Tenant | null>(null)
   // Precisa vir de `data`, não de uma closure em `columns` — ver nota em
   // partners-list-page.tsx.
   const [pendingIds, setPendingIds] = useState<Set<string>>(new Set())
@@ -125,7 +127,7 @@ export function TenantsListPage() {
     },
     {
       id: 'actions',
-      header: '',
+      header: 'Ação',
       enableSorting: false,
       enableGlobalFilter: false,
       cell: ({ row }) => (
@@ -145,6 +147,17 @@ export function TenantsListPage() {
             onClick={() => setLinkingTenant(row.original)}
           >
             <UserPlus className="size-4" />
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="text-destructive hover:text-destructive"
+            aria-label={`Excluir imobiliária ${row.original.name}`}
+            title="Excluir imobiliária"
+            disabled={row.original._pending}
+            onClick={() => setDeletingTenant(row.original)}
+          >
+            <Trash2 className="size-4" />
           </Button>
         </div>
       ),
@@ -204,6 +217,9 @@ export function TenantsListPage() {
           onOpenChange={(open) => !open && setEditingTenant(null)}
           tenant={editingTenant ?? undefined}
         />
+        {deletingTenant && (
+          <DeleteTenantDialog tenant={deletingTenant} onClose={() => setDeletingTenant(null)} />
+        )}
         {linkingTenant && (
           <LinkAdminDialog
             open={!!linkingTenant}

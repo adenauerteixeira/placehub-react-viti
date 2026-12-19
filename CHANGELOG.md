@@ -5,6 +5,11 @@ formato AAAA-MM-DD.
 
 ## [Não lançado]
 
+### Adicionado (Exclusão de imobiliárias)
+
+- A coluna Ação do diretório exibe a lixeira. A exclusão exige confirmação do subdomínio e autorização de superadministrador.
+
+
 ### Adicionado (Portal local pelo IP)
 
 - O parâmetro tenant permite abrir o portal de anúncios pelo IP no desenvolvimento e preserva a seleção na aba.
