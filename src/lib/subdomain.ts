@@ -5,6 +5,27 @@ import { isLocalNetworkHost, rootDomain, subdomainLabel } from './hostname'
 
 const PLATFORM_LABEL = 'app'
 const PLATFORM_ROOT_DOMAIN = 'placehubapp.com.br'
+const LOCAL_TENANT_KEY = 'placehub:dev-tenant'
+
+// A seleção por IP é exclusiva do servidor de desenvolvimento. Cada aba
+// mantém a escolha durante a navegação, pois não há subdomínios no IP.
+export function localTenantSelection(search: string, stored: string | null): string | null {
+  const requested = new URLSearchParams(search).get('tenant')
+  const value = requested ?? stored
+  return value && value !== 'platform' && /^[a-z0-9][a-z0-9-]{0,62}$/.test(value) ? value : null
+}
+
+function localNetworkContext(): SubdomainContext {
+  if (typeof window === 'undefined') return { kind: 'platform' }
+  let stored: string | null = null
+  try { stored = window.sessionStorage.getItem(LOCAL_TENANT_KEY) } catch { /* armazenamento indisponível */ }
+  const slug = localTenantSelection(window.location.search, stored)
+  try {
+    if (slug) window.sessionStorage.setItem(LOCAL_TENANT_KEY, slug)
+    else window.sessionStorage.removeItem(LOCAL_TENANT_KEY)
+  } catch { /* a URL ainda seleciona o portal */ }
+  return slug ? { kind: 'tenant', slug } : { kind: 'platform' }
+}
 
 export type SubdomainContext =
   | { kind: 'platform' }
@@ -15,7 +36,7 @@ export type SubdomainContext =
 export function resolveSubdomainContext(
   hostname: string = window.location.hostname,
 ): SubdomainContext {
-  if (import.meta.env.DEV && isLocalNetworkHost(hostname)) return { kind: 'platform' }
+  if (import.meta.env.DEV && isLocalNetworkHost(hostname)) return localNetworkContext()
   // A confirmação de que o hostname pertence a um tenant vem da consulta
   // pública por `custom_domain`, não de uma lista hardcoded de domínios.
   const isPlatformHost =
@@ -39,13 +60,20 @@ function urlFor(host: string, path: string): string {
 
 export function platformUrl(path = '/'): string {
   if (import.meta.env.DEV && isLocalNetworkHost(window.location.hostname)) {
-    return urlFor(window.location.hostname, path)
+    const url = new URL(urlFor(window.location.hostname, path))
+    url.searchParams.set('tenant', 'platform')
+    return url.toString()
   }
   const root = rootDomain()
   return urlFor(root ? `${PLATFORM_LABEL}.${root}` : 'localhost', path)
 }
 
 export function tenantUrl(slug: string, path = '/dashboard'): string {
+  if (import.meta.env.DEV && isLocalNetworkHost(window.location.hostname)) {
+    const url = new URL(urlFor(window.location.hostname, path))
+    url.searchParams.set('tenant', slug)
+    return url.toString()
+  }
   const root = rootDomain()
   return urlFor(root ? `${slug}.${root}` : 'localhost', path)
 }

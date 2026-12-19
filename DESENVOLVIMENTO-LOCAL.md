@@ -52,3 +52,7 @@ O certificado público da autoridade fica em `%LOCALAPPDATA%\PlaceHub\https\plac
 Instale a autoridade como certificado de confiança no celular. No iPhone, habilite também a confiança total em Ajustes > Geral > Sobre > Ajustes de Confiança de Certificados. Remova a autoridade do celular após os testes. A instalação de uma autoridade amplia a confiança do dispositivo.
 
 Acesse `https://192.168.1.2:5174/login`. O certificado do servidor é válido por 90 dias e inclui esse IP. Se o IP mudar, será necessário emitir outro certificado para o novo endereço. O script preserva certificados existentes e pede que sejam renomeados antes de nova emissão.
+
+### Portal de anúncios pelo celular
+
+Abra https://192.168.1.2:5174/?tenant=casah para selecionar a CASAH no ambiente local. A seleção permanece nesta aba. Para voltar ao console, abra https://192.168.1.2:5174/?tenant=platform. O IP deve corresponder ao servidor e ao certificado.

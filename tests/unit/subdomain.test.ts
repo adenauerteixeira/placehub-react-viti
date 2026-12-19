@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { resolveSubdomainContext } from '../../src/lib/subdomain.js'
+import { localTenantSelection, resolveSubdomainContext } from '../../src/lib/subdomain.js'
 import { isLocalNetworkHost } from '../../src/lib/hostname.js'
 
 describe('resolveSubdomainContext', () => {
@@ -21,6 +21,13 @@ describe('resolveSubdomainContext', () => {
     } finally {
       vi.unstubAllEnvs()
     }
+  })
+
+  it('preserves the selected local tenant and allows returning to the platform', () => {
+    expect(localTenantSelection('?tenant=casah', null)).toBe('casah')
+    expect(localTenantSelection('', 'casah')).toBe('casah')
+    expect(localTenantSelection('?tenant=platform', 'casah')).toBeNull()
+    expect(localTenantSelection('?tenant=../other', 'casah')).toBeNull()
   })
 
   it('routes an external hostname through the database-backed custom-domain lookup', () => {

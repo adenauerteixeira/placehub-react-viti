@@ -5,6 +5,10 @@ formato AAAA-MM-DD.
 
 ## [Não lançado]
 
+### Adicionado (Portal local pelo IP)
+
+- O parâmetro tenant permite abrir o portal de anúncios pelo IP no desenvolvimento e preserva a seleção na aba.
+
 ### Adicionado (HTTPS local)
 
 - Vite e inicializador suportam HTTPS com autoridade local e certificado para o IP da rede. As chaves ficam fora do repositório.
