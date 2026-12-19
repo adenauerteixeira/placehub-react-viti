@@ -5,6 +5,11 @@ formato AAAA-MM-DD.
 
 ## [Não lançado]
 
+### Alterado (HTML público e SEO)
+
+- As páginas públicas passam a entregar HTML, metadados e status HTTP consistentes para visitantes e buscadores. O React mantém a interface interativa após o carregamento.
+- Anúncios e perfis inexistentes retornam 404 com noindex. Os títulos das abas acompanham a página pública aberta.
+
 ### Adicionado (Navegação da vitrine)
 
 - Adicionado o botão Voltar ao topo ao fim da vitrine e aplicado o selo de quantidade ao total da busca móvel.

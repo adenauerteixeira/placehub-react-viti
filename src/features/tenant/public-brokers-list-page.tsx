@@ -18,7 +18,7 @@ export function PublicBrokersListPage({ tenantSlug }: { tenantSlug: string }) {
   const { data: brokers } = usePublicBrokers(tenant?.id)
 
   useTenantFavicon(tenant?.favicon_path ?? null, tenant?.updated_at ?? '')
-  useTenantTitle(tenant?.name ?? null)
+  useTenantTitle(tenant?.name ?? null, tenant ? `Corretores | ${tenant.name}` : undefined)
 
   if (isLoading) return <FullscreenSpinner />
   if (!tenant) {

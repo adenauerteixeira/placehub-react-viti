@@ -35,7 +35,7 @@ export function PremiumBrokerDetailPage({ tenantSlug }: { tenantSlug: string }) 
   const [scopeEl, setScopeEl] = useState<HTMLDivElement | null>(null)
 
   useTenantFavicon(tenant?.favicon_path ?? null, tenant?.updated_at ?? '')
-  useTenantTitle(tenant?.name ?? null)
+  useTenantTitle(tenant?.name ?? null, broker && tenant ? `${broker.name} | ${tenant.name}` : undefined)
 
   if (tenantLoading || brokerLoading) return <FullscreenSpinner />
   if (!tenant) {

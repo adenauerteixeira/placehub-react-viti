@@ -42,7 +42,7 @@ export function PremiumTenantHomePage({ slug }: { slug: string }) {
   const [filters, setFilters] = useState<PremiumFilters>(DEFAULT_PREMIUM_FILTERS)
 
   useTenantFavicon(tenant?.favicon_path ?? null, tenant?.updated_at ?? '')
-  useTenantTitle(tenant?.name ?? null)
+  useTenantTitle(tenant?.name ?? null, tenant ? `${tenant.name} | Imóveis${tenant.city ? ` em ${tenant.city}` : ''}` : undefined)
 
   const cities = useMemo(() => {
     if (!announcements) return []

@@ -20,7 +20,7 @@ export function PremiumBrokersListPage({ tenantSlug }: { tenantSlug: string }) {
   const [scopeEl, setScopeEl] = useState<HTMLDivElement | null>(null)
 
   useTenantFavicon(tenant?.favicon_path ?? null, tenant?.updated_at ?? '')
-  useTenantTitle(tenant?.name ?? null)
+  useTenantTitle(tenant?.name ?? null, tenant ? `Corretores | ${tenant.name}` : undefined)
 
   if (isLoading) return <FullscreenSpinner />
   if (!tenant) {

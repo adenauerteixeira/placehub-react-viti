@@ -10,6 +10,15 @@ const appVersion = /^version=(.+)$/m.exec(versionFile)?.[1]?.trim()
 if (!appVersion) throw new Error('VERSION.md deve conter uma linha version=0.0.01')
 
 export default defineConfig({
+  build: {
+    rollupOptions: {
+      output: {
+        entryFileNames: 'assets/placehub-entry.js',
+        assetFileNames: (asset) => asset.names.includes('index.css')
+          ? 'assets/placehub-entry.css' : 'assets/[name]-[hash][extname]',
+      },
+    },
+  },
   define: { __APP_VERSION__: JSON.stringify(appVersion) },
   plugins: [
     react(), tailwindcss(),

@@ -56,7 +56,7 @@ export function PublicAnnouncementDetailPage({ tenantSlug }: { tenantSlug: strin
   const [photoIndex, setPhotoIndex] = useState(0)
 
   useTenantFavicon(tenant?.favicon_path ?? null, tenant?.updated_at ?? '')
-  useTenantTitle(tenant?.name ?? null)
+  useTenantTitle(tenant?.name ?? null, announcement && tenant ? `${announcement.title} | ${tenant.name}` : undefined)
 
   useEffect(() => {
     if (!viewerOpen || !images || images.length === 0) return

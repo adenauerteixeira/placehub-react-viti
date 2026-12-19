@@ -37,53 +37,25 @@
     },
     {
       "source": "/",
-      "has": [
-        {
-          "type": "header",
-          "key": "user-agent",
-          "value": ".*(Googlebot|bingbot|BingPreview|DuckDuckBot|YandexBot|Baiduspider|facebookexternalhit|Twitterbot|LinkedInBot|WhatsApp).*"
-        }
-      ],
-      "destination": "/api/public-seo?route=home"
+      "destination": "/api/public-page?route=home"
     },
     {
       "source": "/anuncios/:slug",
-      "has": [
-        {
-          "type": "header",
-          "key": "user-agent",
-          "value": ".*(Googlebot|bingbot|BingPreview|DuckDuckBot|YandexBot|Baiduspider|facebookexternalhit|Twitterbot|LinkedInBot|WhatsApp).*"
-        }
-      ],
-      "destination": "/api/public-seo?route=announcement&slug=:slug"
+      "destination": "/api/public-page?route=announcement&slug=:slug"
     },
     {
       "source": "/corretores",
-      "has": [
-        {
-          "type": "header",
-          "key": "user-agent",
-          "value": ".*(Googlebot|bingbot|BingPreview|DuckDuckBot|YandexBot|Baiduspider|facebookexternalhit|Twitterbot|LinkedInBot|WhatsApp).*"
-        }
-      ],
-      "destination": "/api/public-seo?route=brokers"
+      "destination": "/api/public-page?route=brokers"
     },
     {
       "source": "/corretores/:slug",
-      "has": [
-        {
-          "type": "header",
-          "key": "user-agent",
-          "value": ".*(Googlebot|bingbot|BingPreview|DuckDuckBot|YandexBot|Baiduspider|facebookexternalhit|Twitterbot|LinkedInBot|WhatsApp).*"
-        }
-      ],
-      "destination": "/api/public-seo?route=broker&slug=:slug"
+      "destination": "/api/public-page?route=broker&slug=:slug"
     },
     {
       "source": "/(.*)",
       "destination": "/app-shell.html"
     }
   ],
-  "buildCommand": "npm run build && node scripts/prepare-vercel-shell.mjs",
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "buildCommand": "npm run build && node scripts/prepare-vercel-shell.mjs"
 }

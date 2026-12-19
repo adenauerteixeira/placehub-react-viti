@@ -48,7 +48,7 @@ export function AnimatedTenantHomePage({ tenant }: { tenant: Tenant }) {
   const { heroRef, scrollYProgress } = useHeroCollapse()
 
   useTenantFavicon(tenant.favicon_path, tenant.updated_at)
-  useTenantTitle(tenant.name)
+  useTenantTitle(tenant.name, `${tenant.name} | Imóveis${tenant.city ? ` em ${tenant.city}` : ''}`)
 
   // scroll-behavior:smooth precisa estar no elemento que a janela realmente
   // rola (<html>), não num container React — essa página não tem um.

@@ -1,15 +1,15 @@
 import { useEffect } from 'react'
 
-/** Aplica "{nome do tenant} | Place Hub" no título da aba do navegador —
+/** Aplica o título da página ou "{nome do tenant} | Place Hub" na aba —
  * mesmo padrão de restauração do useTenantFavicon (guarda o título anterior
  * e devolve no cleanup, pra não vazar o nome de um tenant pra outra rota). */
-export function useTenantTitle(name: string | null) {
+export function useTenantTitle(name: string | null, pageTitle?: string) {
   useEffect(() => {
     if (!name) return
     const previous = document.title
-    document.title = `${name} | Place Hub`
+    document.title = pageTitle ?? `${name} | Place Hub`
     return () => {
       document.title = previous
     }
-  }, [name])
+  }, [name, pageTitle])
 }

@@ -24,7 +24,7 @@ export function PublicTenantHomePage({ slug }: { slug: string }) {
   const { data: covers } = usePublicAnnouncementCovers(announcementIds)
 
   useTenantFavicon(tenant?.favicon_path ?? null, tenant?.updated_at ?? '')
-  useTenantTitle(tenant?.name ?? null)
+  useTenantTitle(tenant?.name ?? null, tenant ? `${tenant.name} | Imóveis${tenant.city ? ` em ${tenant.city}` : ''}` : undefined)
 
   const sections = useMemo(
     () => (announcements ? groupAnnouncementsByType(announcements) : []),

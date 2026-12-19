@@ -65,12 +65,12 @@ async function findTenant(request) {
 function response(body, status = 200, contentType = 'text/html; charset=utf-8') {
   return new Response(body, {
     status,
-    headers: { 'content-type': contentType, 'cache-control': 'no-store', 'vary': 'User-Agent', 'x-robots-tag': status === 200 ? 'index, follow' : 'noindex' },
+    headers: { 'content-type': contentType, 'cache-control': 'no-store', 'x-robots-tag': status === 200 ? 'index, follow' : 'noindex' },
   })
 }
 
 function notFound() {
-  return response('<!doctype html><title>Página não encontrada</title><h1>Página não encontrada</h1>', 404)
+  return response('<!doctype html><html lang="pt-BR"><head><title>Página não encontrada</title><meta name="robots" content="noindex"></head><body><main><h1>Página não encontrada</h1><p>Esta página pode ter sido removida.</p><a href="/">Voltar ao início</a></main></body></html>', 404)
 }
 
 function imageUrl(path) {

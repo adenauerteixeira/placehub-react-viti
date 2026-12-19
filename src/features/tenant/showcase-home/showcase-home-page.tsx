@@ -27,7 +27,7 @@ export function ShowcaseTenantHomePage({ slug }: { slug: string }) {
   const { data: ads } = usePublicBannerAds(tenant?.id)
 
   useTenantFavicon(tenant?.favicon_path ?? null, tenant?.updated_at ?? '')
-  useTenantTitle(tenant?.name ?? null)
+  useTenantTitle(tenant?.name ?? null, tenant ? `${tenant.name} | Imóveis${tenant.city ? ` em ${tenant.city}` : ''}` : undefined)
 
   const sections = useMemo(
     () => (announcements ? groupAnnouncementsByType(announcements) : []),
