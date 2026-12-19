@@ -36,3 +36,19 @@ Em redes públicas a regra privada não se aplica. A classificação da rede dev
 Em desenvolvimento, um endereço IPv4 privado abre o console da plataforma, por exemplo `http://192.168.1.2:5174/login`. Use o IP atual do computador servidor. Subdomínios como `app.192.168.1.2` não são endereços válidos para esse acesso. Para acessar tenants por nome a partir de outro dispositivo, configure a resolução DNS local dos nomes correspondentes.
 
 O teste no próprio computador não confirma a conectividade de outro dispositivo. Confira o perfil de rede, a regra de firewall e o isolamento entre clientes do Wi-Fi.
+
+## HTTPS no celular
+
+O inicializador usa HTTPS quando o certificado local existe. Use `Iniciar-PlaceHub.bat http` para iniciar somente em HTTP.
+
+No Windows com OpenSSL instalado, gere os certificados locais com
+
+```powershell
+.\scripts\setup-local-https.ps1 -IpAddress 192.168.1.2
+```
+
+O certificado público da autoridade fica em `%LOCALAPPDATA%\PlaceHub\https\placehub-local-ca.crt`. Transfira apenas esse arquivo ao celular por um canal confiável e confira sua impressão digital SHA-256 antes de instalar. Nunca compartilhe arquivos `.key`. As chaves ficam fora do repositório.
+
+Instale a autoridade como certificado de confiança no celular. No iPhone, habilite também a confiança total em Ajustes > Geral > Sobre > Ajustes de Confiança de Certificados. Remova a autoridade do celular após os testes. A instalação de uma autoridade amplia a confiança do dispositivo.
+
+Acesse `https://192.168.1.2:5174/login`. O certificado do servidor é válido por 90 dias e inclui esse IP. Se o IP mudar, será necessário emitir outro certificado para o novo endereço. O script preserva certificados existentes e pede que sejam renomeados antes de nova emissão.

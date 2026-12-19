@@ -5,6 +5,10 @@ formato AAAA-MM-DD.
 
 ## [Não lançado]
 
+### Adicionado (HTTPS local)
+
+- Vite e inicializador suportam HTTPS com autoridade local e certificado para o IP da rede. As chaves ficam fora do repositório.
+
 ### Corrigido (Console por IP local)
 
 - No Vite de desenvolvimento, IPs privados abrem o console da plataforma. O comportamento de domínios em produção permanece inalterado.

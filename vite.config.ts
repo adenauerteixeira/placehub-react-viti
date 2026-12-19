@@ -9,7 +9,19 @@ const versionFile = readFileSync(path.resolve(import.meta.dirname, 'VERSION.md')
 const appVersion = /^version=(.+)$/m.exec(versionFile)?.[1]?.trim()
 if (!appVersion) throw new Error('VERSION.md deve conter uma linha version=0.0.01')
 
+const httpsDirectory = process.env.LOCALAPPDATA
+  ? path.join(process.env.LOCALAPPDATA, 'PlaceHub', 'https')
+  : undefined
+const localHttps = process.env.PLACEHUB_HTTPS === '1'
+if (localHttps && !httpsDirectory) throw new Error('LOCALAPPDATA não configurado.')
+
 export default defineConfig({
+  server: {
+    https: localHttps && httpsDirectory ? {
+      key: readFileSync(path.join(httpsDirectory, 'server.key')),
+      cert: readFileSync(path.join(httpsDirectory, 'server.crt')),
+    } : undefined,
+  },
   build: {
     rollupOptions: {
       output: {

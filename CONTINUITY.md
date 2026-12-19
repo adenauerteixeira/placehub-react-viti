@@ -5,6 +5,10 @@
 > o histórico da conversa. Histórico detalhado do que foi feito fica no
 > [CHANGELOG.md](./CHANGELOG.md) — aqui é só o estado atual e os próximos passos.
 
+## HTTPS local
+
+O Vite local foi iniciado com HTTPS na porta 5174. A cadeia e o IP foram validados por um cliente TLS com a autoridade local. A confiança no celular depende da instalação manual do certificado público. Consulte DESENVOLVIMENTO-LOCAL.md.
+
 ## Acesso local por IP
 
 O console abre por IPv4 privado durante o desenvolvimento. O login foi verificado no navegador em http://192.168.1.2:5174/login no computador servidor. O Wi-Fi está público e a regra 5174 é privada. O acesso a partir de outro dispositivo depende da rede e permanece sem validação.
