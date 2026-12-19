@@ -5,6 +5,10 @@
 > o histórico da conversa. Histórico detalhado do que foi feito fica no
 > [CHANGELOG.md](./CHANGELOG.md) — aqui é só o estado atual e os próximos passos.
 
+## Centralização local
+
+O repositório React é a referência de desenvolvimento. O inicializador executa Vite em 0.0.0.0:5174 e o inicializador Laravel encaminha para ele. A regra privada TCP 5174 foi criada no Windows. O Wi-Fi estava classificado como público durante a verificação. O mapa funcional e as validações pendentes estão em [CONSOLIDACAO.md](./CONSOLIDACAO.md). Nenhum banco foi migrado.
+
 ## Estado atual — 2026-09-12
 
 - **Entrega integrada e publicada:** `fase-8-dominios-proprios` foi enviada ao remoto e integrada

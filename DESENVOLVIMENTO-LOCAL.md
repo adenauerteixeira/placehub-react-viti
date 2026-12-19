@@ -1,0 +1,32 @@
+# Desenvolvimento local
+
+A pasta React é a referência para desenvolvimento do PlaceHub. O backend do aplicativo moderno é o Supabase. O Laravel anterior permanece preservado em `C:\Desenv\VSCode\ProjetosLaravel\placehub`.
+
+## Iniciar
+
+No Windows, execute `Iniciar-PlaceHub.bat` nesta pasta. O inicializador verifica as dependências e a disponibilidade da porta 5174, depois executa
+
+```powershell
+npm run dev -- --host 0.0.0.0 --port 5174
+```
+
+Se a porta estiver ocupada, confira o servidor existente antes de iniciar outro. O inicializador antigo do Laravel encaminha para este arquivo.
+
+- Console local — http://app.localhost:5174
+- Portal local — http://casah.localhost:5174
+- Dependências — execute `npm ci` quando necessário.
+- Configure as variáveis do Supabase em `.env.local` a partir de `.env.example`. Não versione credenciais.
+
+O Supabase pode ser local ou remoto conforme a configuração. Confira o ambiente antes de executar comandos que alterem dados. O inicializador não executa migrations nem inicia Laravel.
+
+## Rede local
+
+O Vite escuta em todas as interfaces. A regra Windows solicitada permite entrada somente em redes privadas e na sub-rede local. Em PowerShell administrativo, caso ainda não exista
+
+```powershell
+New-NetFirewallRule -DisplayName "Vite 5174" -Direction Inbound -LocalPort 5174 -Protocol TCP -Action Allow -Profile Private -RemoteAddress LocalSubnet
+```
+
+Confira a regra com `netsh advfirewall firewall show rule name="Vite 5174" verbose` e o perfil com `Get-NetConnectionProfile`.
+
+Em redes públicas a regra privada não se aplica. A classificação da rede deve refletir sua confiança nela. Para acesso por outro dispositivo, também é necessário resolver o hostname usado pelo aplicativo para o IP deste computador. O endereço `*.localhost` aponta para o próprio dispositivo.

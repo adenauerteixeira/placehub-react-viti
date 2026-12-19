@@ -5,6 +5,10 @@ formato AAAA-MM-DD.
 
 ## [Não lançado]
 
+### Alterado (Desenvolvimento local)
+
+- Centralizado o inicializador no repositório React. O inicializador legado encaminha para o projeto oficial. O mapa de módulos e a configuração de rede estão documentados.
+
 ### Alterado (Menus do console)
 
 - Navegação, configurações e conta do console recebem identidade azul-marinho e dourada, com apresentação adaptada a celulares.

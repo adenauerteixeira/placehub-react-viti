@@ -31,13 +31,15 @@ estado atual do trabalho (onde paramos) em [CONTINUITY.md](./CONTINUITY.md).
 
 ## Rodando localmente
 
+No Windows, execute [Iniciar-PlaceHub.bat](./Iniciar-PlaceHub.bat) nesta pasta. Consulte [Desenvolvimento local](./DESENVOLVIMENTO-LOCAL.md) para a configuração de rede e [Consolidação](./CONSOLIDACAO.md) para o mapa da versão anterior.
+
 Pré-requisitos: Node 20+, e um projeto Supabase (local via Docker/Supabase CLI, ou um
 projeto na nuvem) com as migrations de `supabase/migrations` aplicadas.
 
 ```bash
 npm install
 cp .env.example .env.local   # preencha VITE_SUPABASE_URL e VITE_SUPABASE_ANON_KEY
-npm run dev
+npm run dev -- --host 0.0.0.0 --port 5174
 ```
 
 Outros scripts:
@@ -54,9 +56,9 @@ npm run preview    # serve o build de produção localmente
 O app resolve plataforma/tenant pelo subdomínio (ver ARCHITECTURE.md). O Chrome resolve
 `*.localhost` para `127.0.0.1` nativamente, sem precisar mexer no hosts file:
 
-- `http://app.localhost:5173` — console da plataforma (login de `super_admin`).
-- `http://{slug}.localhost:5173` — site/painel de um tenant (ex: `http://casah.localhost:5173`).
-- `http://localhost:5173` (sem subdomínio) — redireciona para a plataforma.
+- `http://app.localhost:5174` — console da plataforma (login de `super_admin`).
+- `http://{slug}.localhost:5174` — site/painel de um tenant (ex: `http://casah.localhost:5174`).
+- `http://localhost:5174` (sem subdomínio) — redireciona para a plataforma.
 
 O SSO entre subdomínios (cookie compartilhado) não funciona via `*.localhost` puro — só em
 produção, com um domínio real. Ver ARCHITECTURE.md para o porquê.
