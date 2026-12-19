@@ -17,8 +17,8 @@ function initials(name: string | null, email: string | undefined): string {
     .map((part) => part[0]?.toUpperCase()).join('')
 }
 
-export function UserMenu({ name, email, workspace = false }: {
-  name: string | null; email: string | undefined; workspace?: boolean
+export function UserMenu({ name, email, workspace = false, platform = false }: {
+  name: string | null; email: string | undefined; workspace?: boolean; platform?: boolean
 }) {
   const queryClient = useQueryClient()
   const { data: profile } = useProfile()
@@ -41,14 +41,20 @@ export function UserMenu({ name, email, workspace = false }: {
   return <>
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        {workspace ? <button type="button" className="account-trigger" aria-label="Menu do usuário">
+        {platform ? <button type="button" className="platform-account-trigger" aria-label="Menu do usuário">
+          {avatar}<span>Conta</span><ChevronDown size={15} aria-hidden="true" />
+        </button> : workspace ? <button type="button" className="account-trigger" aria-label="Menu do usuário">
           {avatar}
           <span className="account-trigger-text"><strong>{name || 'Usuário'}</strong><small>{role}</small></span>
           <ChevronDown className="account-chevron" size={16} />
         </button> : <Button variant="ghost" size="icon" className="rounded-full" aria-label="Menu do usuário">{avatar}</Button>}
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" sideOffset={8} className={workspace ? 'account-menu' : undefined}>
-        {workspace ? <>
+      <DropdownMenuContent align="end" sideOffset={8} className={platform ? 'platform-menu platform-account-menu' : workspace ? 'account-menu' : undefined}>
+        {platform ? <>
+          <DropdownMenuLabel className="platform-account-identity">
+            {avatar}<span className="platform-menu-copy"><strong>{name || 'Usuário'}</strong><small>{email}</small><em>{role}</em></span>
+          </DropdownMenuLabel><DropdownMenuSeparator />
+        </> : workspace ? <>
           <DropdownMenuLabel className="account-menu-identity">
             {avatar}
             <span className="account-identity-text"><strong>{name || 'Usuário'}</strong><small>{email}</small><em>{role}</em></span>
@@ -64,7 +70,7 @@ export function UserMenu({ name, email, workspace = false }: {
         {profile && <DropdownMenuItem onClick={() => setAvatarDialogOpen(true)}>
           <Camera className="size-4" /> Alterar foto
         </DropdownMenuItem>}
-        <DropdownMenuItem onClick={handleLogout} variant={workspace ? 'destructive' : 'default'}>
+        <DropdownMenuItem onClick={handleLogout} variant={workspace || platform ? 'destructive' : 'default'}>
           <LogOut className="size-4" /> Sair da conta
         </DropdownMenuItem>
         <DropdownMenuSeparator />

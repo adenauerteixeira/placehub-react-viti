@@ -5,6 +5,10 @@ formato AAAA-MM-DD.
 
 ## [Não lançado]
 
+### Alterado (Menus do console)
+
+- Navegação, configurações e conta do console recebem identidade azul-marinho e dourada, com apresentação adaptada a celulares.
+
 ### Alterado (Console de imobiliárias)
 
 - A tela de imobiliárias recebe identidade azul-marinho e dourada, indicadores e diretório responsivo. As ações existentes são preservadas.

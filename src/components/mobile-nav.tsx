@@ -12,7 +12,7 @@ export type MobileNavEntry =
 /** Menu de navegação para telas estreitas — a barra horizontal do header
  * (TenantLayout/PlatformLayout) fica escondida em `md:hidden` e este botão
  * assume no lugar dela, abrindo os mesmos links num Sheet lateral. */
-export function MobileNav({ entries, title }: { entries: MobileNavEntry[]; title: string }) {
+export function MobileNav({ entries, title, premium = false }: { entries: MobileNavEntry[]; title: string; premium?: boolean }) {
   const [open, setOpen] = useState(false)
   const location = useLocation()
 
@@ -49,7 +49,7 @@ export function MobileNav({ entries, title }: { entries: MobileNavEntry[]; title
           <Menu className="size-5" />
         </Button>
       </SheetTrigger>
-      <SheetContent side="left" className="w-72">
+      <SheetContent side="left" className={cn("w-72", premium && "platform-mobile-sheet")}>
         <SheetHeader>
           <SheetTitle>{title}</SheetTitle>
         </SheetHeader>

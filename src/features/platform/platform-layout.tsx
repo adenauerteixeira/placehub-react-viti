@@ -1,23 +1,24 @@
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
-import { ArrowLeft } from 'lucide-react'
+import { ArrowLeft, Building2, ChevronDown, Palette, UsersRound, ScrollText, Settings2, ChevronRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { AppFooter, AppShell } from '@/components/app-shell'
 import { MobileNav, type MobileNavEntry } from '@/components/mobile-nav'
-import { NavGroup } from '@/components/nav-group'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { ThemeToggle } from '@/components/theme-toggle'
 import { UserMenu } from '@/features/auth/user-menu'
 import { useAuth } from '@/features/auth/auth-context'
 import type { Profile } from '@/features/auth/use-profile'
 import { PlaceHubBrand } from '@/features/platform-branding/placehub-brand'
+import './platform-menu.css'
 
 export function PlatformLayout({ profile }: { profile: Profile }) {
   const { user } = useAuth()
   const location = useLocation()
   const isSecondaryPage = location.pathname !== '/tenants'
   const adminItems = [
-    { to: '/branding', label: 'Identidade Visual' },
-    { to: '/platform-users', label: 'Usuários da plataforma' },
-    { to: '/changelog', label: 'Changelog' },
+    { to: '/branding', label: 'Identidade visual', icon: Palette, description: 'Marca e apresentação da plataforma' },
+    { to: '/platform-users', label: 'Usuários da plataforma', icon: UsersRound, description: 'Acessos e administradores' },
+    { to: '/changelog', label: 'Histórico de versões', icon: ScrollText, description: 'Alterações da plataforma' },
   ]
 
   const mobileEntries: MobileNavEntry[] = [
@@ -27,29 +28,42 @@ export function PlatformLayout({ profile }: { profile: Profile }) {
 
   return (
     <AppShell
-      headerClassName={!isSecondaryPage ? 'tenant-directory-header' : undefined}
+      headerClassName="platform-console-header"
       mainClassName={!isSecondaryPage ? 'tenant-directory-main' : undefined}
       header={
         <>
           <div className="flex items-center gap-5">
-            <MobileNav entries={mobileEntries} title="PlaceHub" />
+            <MobileNav entries={mobileEntries} title="Console PlaceHub" premium />
             <div className="flex items-center gap-2.5">
               <PlaceHubBrand />
-              <span className="text-muted-foreground border-l pl-2.5 text-sm">Console</span>
+              <span className="platform-console-label">Console</span>
             </div>
-            <nav className="hidden items-center gap-4 text-sm md:flex">
+            <nav className="platform-console-nav" aria-label="Navegação do console">
               <PlatformNavLink to="/tenants">Imobiliárias</PlatformNavLink>
-              <NavGroup
-                label="Configurações"
-                items={adminItems}
-                active={adminItems.some((item) => location.pathname.startsWith(item.to))}
-                activeClassName="bg-accent text-accent-foreground rounded-md font-medium"
-              />
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <button type="button" className={cn('platform-nav-trigger', adminItems.some((item) => location.pathname.startsWith(item.to)) && 'is-active')}>
+                    <Settings2 size={17} aria-hidden="true" /> Configurações <ChevronDown className="platform-nav-chevron" size={15} aria-hidden="true" />
+                  </button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="start" sideOffset={10} className="platform-menu platform-settings-menu">
+                  <div className="platform-menu-heading">Configurações</div>
+                  {adminItems.map(({ to, label, icon: Icon, description }) => (
+                    <DropdownMenuItem key={to} asChild>
+                      <NavLink to={to} className="platform-menu-link">
+                        <span className="platform-menu-icon"><Icon size={19} aria-hidden="true" /></span>
+                        <span className="platform-menu-copy"><strong>{label}</strong><small>{description}</small></span>
+                        <ChevronRight className="platform-menu-arrow" size={15} aria-hidden="true" />
+                      </NavLink>
+                    </DropdownMenuItem>
+                  ))}
+                </DropdownMenuContent>
+              </DropdownMenu>
             </nav>
           </div>
           <div className="flex items-center gap-2">
-            <ThemeToggle />
-            <UserMenu name={profile.full_name} email={user?.email} />
+            <ThemeToggle className="platform-theme-toggle" />
+            <UserMenu name={profile.full_name} email={user?.email} platform />
           </div>
         </>
       }
@@ -76,12 +90,12 @@ function PlatformNavLink({ to, children }: { to: string; children: React.ReactNo
       to={to}
       className={({ isActive }) =>
         cn(
-          'text-muted-foreground hover:text-foreground rounded-md px-2.5 py-1.5 transition-colors',
-          isActive && 'bg-accent text-accent-foreground font-medium',
+          'platform-nav-trigger',
+          isActive && 'is-active',
         )
       }
     >
-      {children}
+      <Building2 size={17} aria-hidden="true" /> {children}
     </NavLink>
   )
 }
