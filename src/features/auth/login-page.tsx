@@ -56,7 +56,7 @@ function ArchitectureIllustration() {
   </svg>
 }
 
-export function LoginPage({ tenantSlug, switchingAccount = false }: { tenantSlug?: string; switchingAccount?: boolean }) {
+export function LoginPage({ tenantSlug, switchingAccount = false, verificationFailed = false }: { tenantSlug?: string; switchingAccount?: boolean; verificationFailed?: boolean }) {
   const [submitting, setSubmitting] = useState(false)
   const [showPassword, setShowPassword] = useState(false)
   const [scope, setScope] = useState<HTMLDivElement | null>(null)
@@ -109,7 +109,7 @@ export function LoginPage({ tenantSlug, switchingAccount = false }: { tenantSlug
               <p className="login-form-eyebrow">{isTenantLogin ? 'Acesso da equipe' : 'Acesso administrativo'}</p>
               <h2 id="login-form-title">{isTenantLogin ? 'Acesse sua conta' : 'Entrar no PlaceHub'}</h2>
               <p className="login-form-description">Informe seus dados para continuar{tenant?.name ? ` na ${tenant.name}` : ''}.</p>
-              {switchingAccount && <p className="login-form-description" role="status">Entre com uma conta autorizada nesta imobiliária. A sessão compartilhada será substituída ao entrar.</p>}
+              {switchingAccount && <p className="login-form-description" role="status">{verificationFailed ? "Não foi possível verificar o acesso da conta. Recarregue a página e tente novamente." : "A conta conectada não tem acesso ativo a esta imobiliária. Entre com uma conta vinculada. A sessão compartilhada será substituída ao entrar."}</p>}
               <form onSubmit={handleSubmit(onSubmit)} noValidate>
                 <Field label="E-mail" htmlFor="email" error={errors.email?.message}>
                   <Input id="email" type="email" autoComplete="email" placeholder="seu@email.com" {...register('email')} aria-invalid={!!errors.email} />

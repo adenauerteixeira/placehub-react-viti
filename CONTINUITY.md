@@ -3,7 +3,7 @@
 ## Login da imobiliária — correção local
 
 - A rota de login solicita uma conta autorizada quando a sessão pertence ao console ou a outro tenant. A sessão compartilhada é substituída ao entrar com outra conta.
-- Correção ainda não publicada. Testar com superadministrador no console e administrador da imobiliária após a publicação.
+- O teste local usa o Supabase de produção. A conta apresentada não tem vínculo com Casa Rossi e permanece sem acesso. O formulário informa a ausência de vínculo e falhas na verificação. Não foram concedidas permissões durante o diagnóstico.`n- Correção ainda não publicada. Testar com uma conta vinculada após a publicação.
 
 
 ## Administração de múltiplas imobiliárias — v0.0.8

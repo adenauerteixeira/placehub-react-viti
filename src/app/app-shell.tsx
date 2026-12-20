@@ -415,13 +415,13 @@ function RequireTrainingEnabled({ children }: { children: React.ReactNode }) {
 
 function TenantLoginRoute({ slug }: { slug: string }) {
   const { session } = useAuth()
-  const { data: profile, isLoading } = useProfile()
+  const { data: profile, isLoading, isError } = useProfile()
 
   if (session && isLoading) return <FullscreenSpinner />
   if (session && canUseTenantSession(profile)) {
     return <Navigate to="/dashboard" replace />
   }
-  return <LoginPage tenantSlug={slug} switchingAccount={!!session} />
+  return <LoginPage tenantSlug={slug} switchingAccount={!!session} verificationFailed={!!session && isError} />
 }
 
 function TenantProtectedShell({ slug }: { slug: string }) {
