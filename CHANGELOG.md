@@ -3,11 +3,13 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Datas no
 formato AAAA-MM-DD.
 
-## [Não lançado]
+## [0.0.8] - 2026-12-20
 
 ### Administração de múltiplas imobiliárias
 
 - O console permite vincular contas existentes como administradoras sem alterar suas senhas. O acesso é validado por imobiliária e pode ser escolhido pelo domínio ou pelo seletor.
+
+## [Não lançado]
 
 ### Portal das imobiliárias
 

@@ -246,6 +246,6 @@ Fase 5 completa — os 4 e-mails transacionais funcionando ponta a ponta contra 
 
 ## Backlog (não priorizado, registrado para não perder a ideia)
 
-- `tenant_memberships` many-to-many (um login pertencer a vários tenants), caso a limitação
-  atual (1 usuário = 1 tenant) vire um problema real — ver ARCHITECTURE.md.
+- [Concluído em v0.0.8] Vínculos administrativos em várias imobiliárias com tenant_admin_memberships. Os demais papéis continuam vinculados ao tenant principal.
+
 - Migração de dados do sistema Laravel antigo, se algum tenant precisar entrar com histórico.

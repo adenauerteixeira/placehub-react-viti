@@ -1,10 +1,12 @@
 # Continuidade — onde paramos
 
-## Administração de múltiplas imobiliárias
+## Administração de múltiplas imobiliárias — v0.0.8
 
-- A migração local `20261220010000_tenant_admin_memberships.sql` adiciona vínculos administrativos por tenant. O console permite criar ou vincular uma conta existente. O seletor está disponível na plataforma e no menu de conta.
-- O domínio identifica o contexto e o Supabase valida o vínculo a cada requisição. Contas compartilhadas são protegidas contra alterações de credenciais por administradores de uma única imobiliária.
-- Antes de publicar, aplicar a migração e atualizar as Edge Functions alteradas junto com o frontend. Nenhuma alteração foi aplicada em produção nesta etapa. Os testes SQL são transacionais em `supabase/tests/tenant_admin_memberships.sql`.
+- Publicada em 2026-12-20 na Vercel. A versão local e https://casah.imb.br/version.json confirmaram 0.0.8. O login da plataforma respondeu HTTP 200.
+- A migração 20261220010000_tenant_admin_memberships.sql foi aplicada ao Supabase de produção. Os dois administradores principais existentes receberam vínculos. As oito Edge Functions atualizadas estão ativas e preservam a configuração JWT anterior.
+- O console permite vincular contas existentes sem alterar senhas. A seleção por domínio e pelo menu Trocar imobiliária usa vínculos validados no banco.
+- Build, 40 testes unitários e testes SQL em PostgreSQL isolado passaram antes da publicação. A validação ponta a ponta com uma conta real ainda não foi executada.
+- Backup local para reversão em supabase/.temp/rollback-admin-multiplas-20261220. Inclui definições de autorização, SQL de restauração, fontes das funções e identificação da implantação anterior da Vercel. O SQL de reversão preserva a tabela de vínculos.
 
 ## Links dos portais
 
