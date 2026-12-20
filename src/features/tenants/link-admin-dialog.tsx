@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
-import { useQueryClient } from '@tanstack/react-query'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
-import { Loader2 } from 'lucide-react'
+import { Loader2, UserMinus } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Field } from '@/components/field'
@@ -21,6 +21,8 @@ import {
 import { capitalizeName } from '@/lib/capitalize'
 import { strongPasswordSchema } from '@/lib/password'
 import { supabase } from '@/lib/supabase'
+import { errorMessage } from '@/lib/errors'
+import { useConfirm } from '@/hooks/use-confirm'
 import type { Tenant } from '@/features/tenants/api'
 
 const schema = z.object({
@@ -51,6 +53,17 @@ export function LinkAdminDialog({
 }) {
   const [submitting, setSubmitting] = useState(false)
   const queryClient = useQueryClient()
+  const { confirm } = useConfirm()
+  const [removingId, setRemovingId] = useState<string | null>(null)
+  const admins = useQuery({
+    queryKey: ['tenant-admin-details', tenant.id],
+    enabled: open,
+    queryFn: async (): Promise<{ profile_id: string; email: string }[]> => {
+      const { data, error } = await supabase.rpc('platform_tenant_admin_details', { p_tenant_id: tenant.id })
+      if (error) throw error
+      return data
+    },
+  })
   const {
     register,
     handleSubmit,
@@ -92,9 +105,38 @@ export function LinkAdminDialog({
       return
     }
 
-    await queryClient.invalidateQueries({ queryKey: ['tenant-admins'] })
+    await Promise.all([
+      queryClient.invalidateQueries({ queryKey: ['tenant-admins'] }),
+      queryClient.invalidateQueries({ queryKey: ['tenant-admin-details', tenant.id] }),
+    ])
     toast.success(`Administrador vinculado: ${data.user.email}`)
     onOpenChange(false)
+  }
+
+  async function unlinkAdmin(admin: { profile_id: string; email: string }) {
+    const confirmed = await confirm({
+      title: 'Desvincular administrador?',
+      description: `O acesso administrativo de ${admin.email} à ${tenant.name} será removido. A conta e os demais vínculos serão preservados.`,
+      confirmLabel: 'Desvincular',
+      variant: 'destructive',
+    })
+    if (!confirmed) return
+    setRemovingId(admin.profile_id)
+    try {
+      const { error } = await supabase.rpc('unlink_tenant_admin', {
+        p_user_id: admin.profile_id, p_tenant_id: tenant.id,
+      })
+      if (error) throw error
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ['tenant-admins'] }),
+        queryClient.invalidateQueries({ queryKey: ['tenant-admin-details', tenant.id] }),
+      ])
+      toast.success('Administrador desvinculado.')
+    } catch (error) {
+      toast.error('Não foi possível desvincular o administrador', { description: errorMessage(error) })
+    } finally {
+      setRemovingId(null)
+    }
   }
 
   const nameField = register('fullName')
@@ -102,15 +144,31 @@ export function LinkAdminDialog({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
+        className="max-h-[90dvh] overflow-y-auto"
         onInteractOutside={(e) => e.preventDefault()}
         onEscapeKeyDown={(e) => e.preventDefault()}
       >
         <DialogHeader>
-          <DialogTitle>Vincular administrador — {tenant.name}</DialogTitle>
+          <DialogTitle>Administradores — {tenant.name}</DialogTitle>
           <DialogDescription>
             Crie uma conta ou vincule um usuário existente como administrador desta imobiliária.
           </DialogDescription>
         </DialogHeader>
+
+        <section className="space-y-2" aria-label="Administradores vinculados">
+          <h3 className="text-sm font-medium">Administradores vinculados</h3>
+          {admins.isLoading && <p className="text-sm text-muted-foreground">Carregando vínculos…</p>}
+          {admins.isError && <p className="text-sm text-destructive">Não foi possível carregar os vínculos. <button type="button" className="underline" onClick={() => void admins.refetch()}>Tentar novamente</button></p>}
+          {admins.data?.length === 0 && <p className="text-sm text-muted-foreground">Nenhum administrador vinculado.</p>}
+          {admins.data?.map((admin) => <div key={admin.profile_id} className="flex items-center justify-between gap-2 rounded-md border px-3 py-1">
+            <span className="min-w-0 break-all text-sm">{admin.email}</span>
+            <Button type="button" variant="ghost" size="icon" disabled={!!removingId || submitting}
+              aria-label={'Desvincular ' + admin.email} title="Desvincular administrador"
+              onClick={() => void unlinkAdmin(admin)}>
+              {removingId === admin.profile_id ? <Loader2 className="size-4 animate-spin" /> : <UserMinus className="size-4 text-destructive" />}
+            </Button>
+          </div>)}
+        </section>
 
         <form className="flex flex-col gap-4" onSubmit={handleSubmit(onSubmit)} noValidate>
           <Field label="Tipo de vínculo" htmlFor="admin-mode">

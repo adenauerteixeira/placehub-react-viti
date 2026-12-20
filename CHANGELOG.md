@@ -11,6 +11,10 @@ formato AAAA-MM-DD.
 
 ## [Não lançado]
 
+### Desvinculação de administradores
+
+- O console lista os administradores da imobiliária e permite remover o vínculo administrativo com confirmação. A conta e os outros vínculos são preservados.
+
 ### Mensagens de login
 
 - Falhas de autenticação e de vínculo aparecem no formulário em português, com orientações para tentar novamente ou solicitar acesso.
