@@ -11,6 +11,8 @@ formato AAAA-MM-DD.
 
 ## [Não lançado]
 
+- Corrigido o copyright fixo do rodapé Premium para todas as imobiliárias.
+
 - Migração de desvinculação aplicada ao Supabase de produção em 2026-12-20. Interface ainda local.
 
 ### Desvinculação de administradores

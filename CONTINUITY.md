@@ -1,5 +1,9 @@
 # Continuidade — onde paramos
 
+## Rodapé público fixo
+
+- O copyright do layout Premium permanece fixo para todas as imobiliárias. O espaçamento inferior evita sobreposição do conteúdo. Build e 45 testes unitários passaram. Alteração local, sem deploy.
+
 ## Desvinculação de administradores
 
 - O diálogo de administradores do console permite desvincular uma conta da imobiliária com confirmação. O banco autoriza a operação apenas ao superadministrador e preserva a conta e os demais vínculos.

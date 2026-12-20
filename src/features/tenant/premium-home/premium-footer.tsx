@@ -3,16 +3,12 @@ import { ChevronUp, Mail, MapPin, Phone } from 'lucide-react'
 import { formatPhoneDisplay } from '@/lib/phone'
 import { formatZipCode } from '@/lib/viacep'
 import type { Tenant } from '@/features/tenants/api'
-import { cn } from '@/lib/utils'
 
 /** Rodapé institucional da Premium — substitui o `AppFooter` fixo e estreito
  * do dashboard (não usado nessa variante) por um rodapé maior, em fluxo
  * normal de página, com colunas de contato e navegação. */
 export function PremiumFooter({ tenant, showBackToTop = false }: { tenant: Tenant; showBackToTop?: boolean }) {
-  const fixedCopyright = tenant.slug.toLowerCase() === 'casah'
   const copyright = `© ${new Date().getFullYear()} ${tenant.name} — Conectando imóveis, corretores e oportunidades.`
-  const copyrightClass = 'border-t px-6 text-center text-xs text-muted-foreground'
-  const copyrightHeight = 'flex h-[calc(3.5rem+env(safe-area-inset-bottom))] items-center justify-center sm:h-[calc(2.25rem+env(safe-area-inset-bottom))]'
   const addressLines = [
     tenant.address,
     [tenant.neighborhood, [tenant.city, tenant.state].filter(Boolean).join(' - ')]
@@ -80,8 +76,8 @@ export function PremiumFooter({ tenant, showBackToTop = false }: { tenant: Tenan
         </div>
       )}
 
-      {fixedCopyright && <div aria-hidden className={cn(copyrightClass, copyrightHeight, 'invisible')}>{copyright}</div>}
-      <div className={cn(copyrightClass, fixedCopyright ? copyrightHeight + ' bg-background fixed inset-x-0 bottom-0 z-30' : 'py-4')}>
+      <div aria-hidden="true" className="h-[calc(3.5rem+env(safe-area-inset-bottom))] sm:h-[calc(2.25rem+env(safe-area-inset-bottom))]" />
+      <div className="bg-background text-muted-foreground fixed inset-x-0 bottom-0 z-30 flex h-[calc(3.5rem+env(safe-area-inset-bottom))] items-center justify-center border-t px-6 text-center text-xs sm:h-[calc(2.25rem+env(safe-area-inset-bottom))]">
         {copyright}
       </div>
     </footer>
