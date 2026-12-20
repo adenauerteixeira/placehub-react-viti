@@ -2,7 +2,7 @@
 
 ## Release v0.0.9
 
-- Entrega na branch codex/links-portal-producao. Inclui as correções de rodapé, login, administração e links do portal. A emissão de certificados é exclusiva do desenvolvimento. Publicação autorizada pelo usuário; conferir a versão pública após o release.
+- Entrega na branch codex/links-portal-producao. Inclui as correções de rodapé, login, administração e links do portal. A emissão de certificados é exclusiva do desenvolvimento. Publicada na Vercel em 2026-12-20. Os domínios app.placehubapp.com.br, casarossi.placehubapp.com.br e casah.imb.br confirmaram v0.0.9, igual a VERSION.md. Release bc8a057.
 
 ## Links do portal
 
