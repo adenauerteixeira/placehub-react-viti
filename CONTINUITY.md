@@ -1,5 +1,9 @@
 # Continuidade — onde paramos
 
+## Certificados locais de imobiliárias
+
+- Cadastro e edição oferecem inclusão no certificado HTTPS local. O Vite restringe a emissão ao loopback e recarrega o contexto TLS. Build, 48 testes e emissão TLS com autoridade temporária validados. O endpoint local rejeita GET. Nenhum certificado real foi reemitido.
+
 ## Ajustes de rolagem do rodapé
 
 - O layout Premium posiciona o rodapé institucional na base de páginas curtas. O botão Voltar ao topo aparece após rolagem em páginas maiores que a tela. Build e 45 testes unitários passaram. Sem deploy.

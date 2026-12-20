@@ -4,6 +4,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { getDailyMessage } from './server/daily-message.mjs'
+import { localTenantCertificatePlugin } from './server/local-tenant-certificate.mjs'
 
 const versionFile = readFileSync(path.resolve(import.meta.dirname, 'VERSION.md'), 'utf8')
 const appVersion = /^version=(.+)$/m.exec(versionFile)?.[1]?.trim()
@@ -33,6 +34,7 @@ export default defineConfig({
   },
   plugins: [
     react(), tailwindcss(),
+    ...(localHttps ? [localTenantCertificatePlugin(httpsDirectory)] : []),
     {
       name: 'placehub-version',
       configureServer(server) {

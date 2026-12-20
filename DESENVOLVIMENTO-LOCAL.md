@@ -56,3 +56,17 @@ Acesse `https://192.168.1.2:5174/login`. O certificado do servidor é válido po
 ### Portal de anúncios pelo celular
 
 Abra https://192.168.1.2:5174/?tenant=casah para selecionar a CASAH no ambiente local. A seleção permanece nesta aba. Para voltar ao console, abra https://192.168.1.2:5174/?tenant=platform. O IP deve corresponder ao servidor e ao certificado.
+
+
+### Subdomínios de imobiliárias no HTTPS local
+
+Abra o console em https://app.localhost:5174. Ao criar uma imobiliária, marque
+“Incluir no certificado HTTPS local”. Para uma imobiliária existente, abra
+Editar imobiliária e use “Incluir no certificado local”.
+
+O Vite local usa o OpenSSL disponível no PATH e a autoridade existente em
+%LOCALAPPDATA%\PlaceHub\https. A emissão preserva os nomes já incluídos e
+recarrega o TLS do servidor. O identificador local deve ter até 63 caracteres.
+Se a autoridade ou as chaves estiverem ausentes ou expiradas, verifique a
+configuração HTTPS local antes de tentar novamente. A opção exige HTTPS e
+acesso pelo próprio computador. Não está disponível em produção.

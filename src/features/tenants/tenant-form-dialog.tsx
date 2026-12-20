@@ -18,6 +18,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog'
 import { rootDomain } from '@/lib/hostname'
+import { includeLocalTenantCertificate, localCertificateAvailable } from '@/lib/local-tenant-certificate'
 import { isReservedSlug, slugify, SLUG_PATTERN } from '@/lib/slugify'
 import { useCreateTenant, useManageTenantDomain, useUpdateTenant, type Tenant } from '@/features/tenants/api'
 
@@ -60,6 +61,8 @@ export function TenantFormDialog({
   const updateTenant = useUpdateTenant()
   const manageDomain = useManageTenantDomain()
   const submitting = createTenant.isPending || updateTenant.isPending
+  const [includeCertificate, setIncludeCertificate] = useState(false)
+  const [certificatePending, setCertificatePending] = useState(false)
   const [domainValue, setDomainValue] = useState('')
   const [domainError, setDomainError] = useState<string | null>(null)
 
@@ -81,6 +84,7 @@ export function TenantFormDialog({
         ? { name: tenant.name, slug: tenant.slug, email: tenant.email ?? '', phone: tenant.phone ?? '' }
         : emptyValues,
     )
+    setIncludeCertificate(false)
     setDomainValue('')
     setDomainError(null)
   }, [open, tenant, isEdit, reset])
@@ -98,6 +102,19 @@ export function TenantFormDialog({
     return message
   }
 
+  async function configureLocalCertificate(slug: string) {
+    setCertificatePending(true)
+    try {
+      await includeLocalTenantCertificate(slug)
+      toast.success('Certificado HTTPS local atualizado.')
+    } catch (error) {
+      toast.error('Não foi possível atualizar o certificado local', {
+        description: error instanceof Error ? error.message : 'Tente novamente na edição da imobiliária.',
+      })
+    } finally {
+      setCertificatePending(false)
+    }
+  }
   async function onSubmit(values: FormValues) {
     try {
       if (isEdit) {
@@ -106,6 +123,7 @@ export function TenantFormDialog({
       } else {
         const created = await createTenant.mutateAsync(values)
         toast.success('Imobiliária criada.')
+        if (includeCertificate) await configureLocalCertificate(created.slug)
         onCreated?.(created)
       }
       onOpenChange(false)
@@ -202,12 +220,30 @@ export function TenantFormDialog({
             />
           )}
 
+          {localCertificateAvailable() && (isEdit && tenant ? (
+            <div className="flex flex-col gap-2 rounded-md border p-3">
+              <span className="text-sm font-medium">HTTPS local</span>
+              <Button type="button" variant="outline" disabled={certificatePending}
+                onClick={() => void configureLocalCertificate(tenant.slug)}>
+                {certificatePending && <Loader2 className="animate-spin" />}
+                Incluir no certificado local
+              </Button>
+            </div>
+          ) : (
+            <label className="flex items-start gap-2 text-sm">
+              <input type="checkbox" className="mt-1 accent-primary" checked={includeCertificate}
+                onChange={(event) => setIncludeCertificate(event.target.checked)} />
+              <span>Incluir no certificado HTTPS local
+                <span className="text-muted-foreground block text-xs">Disponível somente neste computador.</span>
+              </span>
+            </label>
+          ))}
           <DialogFooter>
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
               Cancelar
             </Button>
-            <Button type="submit" disabled={submitting}>
-              {submitting && <Loader2 className="animate-spin" />}
+            <Button type="submit" disabled={submitting || certificatePending}>
+              {(submitting || certificatePending) && <Loader2 className="animate-spin" />}
               {isEdit ? 'Salvar' : 'Criar'}
             </Button>
           </DialogFooter>

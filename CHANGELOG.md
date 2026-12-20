@@ -11,6 +11,8 @@ formato AAAA-MM-DD.
 
 ## [Não lançado]
 
+- Adicionada a inclusão de subdomínios de imobiliárias no certificado HTTPS local.
+
 - Ajustados o posicionamento do rodapé Premium e a visibilidade do botão Voltar ao topo.
 
 - Corrigido o copyright fixo do rodapé Premium para todas as imobiliárias.
