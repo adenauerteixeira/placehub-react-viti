@@ -4,6 +4,7 @@ import { FullscreenMessage, FullscreenSpinner } from '@/components/fullscreen-st
 import { NotFoundPage } from '@/components/not-found-page'
 import { useAuth } from '@/features/auth/auth-context'
 import { hasPermission, useProfile } from '@/features/auth/use-profile'
+import { canUseTenantSession } from '@/features/auth/tenant-session'
 import { usePlatformFavicon } from '@/features/platform-branding/use-platform-favicon'
 import { usePlatformSettings } from '@/features/platform-branding/api'
 import { PlatformLayout } from '@/features/platform/platform-layout'
@@ -94,7 +95,6 @@ function ApexRedirect() {
 }
 
 function TenantApp({ slug }: { slug: string }) {
-  const { session } = useAuth()
 
   return (
     <Routes>
@@ -103,10 +103,7 @@ function TenantApp({ slug }: { slug: string }) {
       <Route path="/anuncios/:slug" element={<TenantAnnouncementDetailRoute slug={slug} />} />
       <Route path="/corretores" element={<TenantBrokersListRoute slug={slug} />} />
       <Route path="/corretores/:slug" element={<TenantBrokerDetailRoute slug={slug} />} />
-      <Route
-        path="/login"
-        element={session ? <Navigate to="/dashboard" replace /> : <LoginPage tenantSlug={slug} />}
-      />
+      <Route path="/login" element={<TenantLoginRoute slug={slug} />} />
       <Route element={<TenantProtectedShell slug={slug} />}>
         <Route path="/dashboard" element={<TenantDashboardPage />} />
         <Route
@@ -416,6 +413,17 @@ function RequireTrainingEnabled({ children }: { children: React.ReactNode }) {
   return children
 }
 
+function TenantLoginRoute({ slug }: { slug: string }) {
+  const { session } = useAuth()
+  const { data: profile, isLoading } = useProfile()
+
+  if (session && isLoading) return <FullscreenSpinner />
+  if (session && canUseTenantSession(profile)) {
+    return <Navigate to="/dashboard" replace />
+  }
+  return <LoginPage tenantSlug={slug} switchingAccount={!!session} />
+}
+
 function TenantProtectedShell({ slug }: { slug: string }) {
   const { session } = useAuth()
   const { data: profile, isLoading: profileLoading, isError: profileError } = useProfile()
@@ -424,8 +432,6 @@ function TenantProtectedShell({ slug }: { slug: string }) {
   )
 
   const isSuperAdmin = profile?.role === 'super_admin'
-  const redirectUrl = isSuperAdmin ? platformUrl() : null
-  useRedirectOnce(redirectUrl)
 
   if (!session) return <Navigate to="/login" replace />
   if (profileLoading) return <FullscreenSpinner />
@@ -445,7 +451,7 @@ function TenantProtectedShell({ slug }: { slug: string }) {
       />
     )
   }
-  if (isSuperAdmin) return <FullscreenSpinner />
+  if (isSuperAdmin) return <Navigate to="/login" replace />
   if (tenantLoading) return <FullscreenSpinner />
   if (!profile.tenant_id || (tenant && tenant.slug !== slug)) return <Navigate to="/selecionar-imobiliaria" replace />
   if (tenantError || !tenant) return <FullscreenMessage title="Imobiliária não encontrada" />

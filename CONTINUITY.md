@@ -1,5 +1,11 @@
 # Continuidade — onde paramos
 
+## Login da imobiliária — correção local
+
+- A rota de login solicita uma conta autorizada quando a sessão pertence ao console ou a outro tenant. A sessão compartilhada é substituída ao entrar com outra conta.
+- Correção ainda não publicada. Testar com superadministrador no console e administrador da imobiliária após a publicação.
+
+
 ## Administração de múltiplas imobiliárias — v0.0.8
 
 - Publicada em 2026-12-20 na Vercel. A versão local e https://casah.imb.br/version.json confirmaram 0.0.8. O login da plataforma respondeu HTTP 200.

@@ -11,6 +11,11 @@ formato AAAA-MM-DD.
 
 ## [Não lançado]
 
+### Login da imobiliária
+
+- A entrada da imobiliária exibe o formulário quando a sessão atual pertence ao console ou não tem vínculo com o domínio.
+
+
 ### Portal das imobiliárias
 
 - Adicionada a coluna Portal ao lado de Domínio próprio, com links em nova aba e tooltip do endereço, incluindo tenants sem domínio próprio.
