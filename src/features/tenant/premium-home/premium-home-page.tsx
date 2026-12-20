@@ -116,12 +116,12 @@ export function PremiumTenantHomePage({ slug }: { slug: string }) {
       <ThemeScopeProvider value={scopeEl}>
         <div
           ref={setScopeEl}
-          className="bg-background text-foreground min-h-svh"
+          className="bg-background text-foreground flex min-h-dvh flex-col"
           style={{ ...tenantThemeVars(tenant, resolvedTheme), ...(useCasahPalette ? { '--promo-gradient-start': '#17283f', '--promo-gradient-end': '#304762', ...(resolvedTheme === 'light' ? { '--primary-foreground': '#e0c387' } : {}) } : {}) }}
         >
           <PremiumHeader tenant={tenant} dark={dark} transparentOverHero={tenant.public_hero_enabled} navyGold={useCasahPalette} />
 
-          <main className={cn('flex flex-col gap-12 pb-16', !tenant.public_hero_enabled && 'pt-16')}>
+          <main className={cn('flex flex-1 flex-col gap-12 pb-16', !tenant.public_hero_enabled && 'pt-16')}>
             {/* A primeira dobra reserva espaço para a intro e mantém o catálogo
                 abaixo dela. Na CASAH, os cards ficam junto à busca e o
                 indicador ocupa a base da dobra. */}

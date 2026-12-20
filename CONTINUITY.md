@@ -1,5 +1,9 @@
 # Continuidade — onde paramos
 
+## Ajustes de rolagem do rodapé
+
+- O layout Premium posiciona o rodapé institucional na base de páginas curtas. O botão Voltar ao topo aparece após rolagem em páginas maiores que a tela. Build e 45 testes unitários passaram. Sem deploy.
+
 ## Rodapé público fixo
 
 - O copyright do layout Premium permanece fixo para todas as imobiliárias. O espaçamento inferior evita sobreposição do conteúdo. Build e 45 testes unitários passaram. Alteração local, sem deploy.

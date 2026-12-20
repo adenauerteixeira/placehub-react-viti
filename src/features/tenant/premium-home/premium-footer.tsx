@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ChevronUp, Mail, MapPin, Phone } from 'lucide-react'
 import { formatPhoneDisplay } from '@/lib/phone'
@@ -8,6 +9,27 @@ import type { Tenant } from '@/features/tenants/api'
  * do dashboard (não usado nessa variante) por um rodapé maior, em fluxo
  * normal de página, com colunas de contato e navegação. */
 export function PremiumFooter({ tenant, showBackToTop = false }: { tenant: Tenant; showBackToTop?: boolean }) {
+  const [canReturnToTop, setCanReturnToTop] = useState(false)
+
+  useEffect(() => {
+    if (!showBackToTop) return
+
+    const update = () => {
+      const root = document.documentElement
+      setCanReturnToTop(root.scrollHeight > root.clientHeight && window.scrollY > 160)
+    }
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    const observer = new ResizeObserver(update)
+    observer.observe(document.body)
+
+    return () => {
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+      observer.disconnect()
+    }
+  }, [showBackToTop])
   const copyright = `© ${new Date().getFullYear()} ${tenant.name} — Conectando imóveis, corretores e oportunidades.`
   const addressLines = [
     tenant.address,
@@ -63,7 +85,7 @@ export function PremiumFooter({ tenant, showBackToTop = false }: { tenant: Tenan
         </div>
       </div>
 
-      {showBackToTop && (
+      {showBackToTop && canReturnToTop && (
         <div className="mx-auto flex max-w-6xl justify-center px-6 pb-6 sm:justify-end">
           <button
             type="button"
