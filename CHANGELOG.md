@@ -5,6 +5,10 @@ formato AAAA-MM-DD.
 
 ## [Não lançado]
 
+### Administração de múltiplas imobiliárias
+
+- O console permite vincular contas existentes como administradoras sem alterar suas senhas. O acesso é validado por imobiliária e pode ser escolhido pelo domínio ou pelo seletor.
+
 ### Portal das imobiliárias
 
 - Adicionada a coluna Portal ao lado de Domínio próprio, com links em nova aba e tooltip do endereço, incluindo tenants sem domínio próprio.

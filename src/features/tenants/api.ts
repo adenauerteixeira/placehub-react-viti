@@ -195,12 +195,7 @@ export function useTenantAdmins() {
   return useQuery({
     queryKey: ['tenant-admins'],
     queryFn: async (): Promise<TenantAdmin[]> => {
-      const { data, error } = await supabase
-        .from('profiles')
-        .select('tenant_id, email')
-        .eq('role', 'tenant_admin')
-        .order('created_at', { ascending: true })
-
+      const { data, error } = await supabase.rpc('platform_tenant_admins')
       if (error) throw error
       return data as TenantAdmin[]
     },

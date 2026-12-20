@@ -1,5 +1,5 @@
-import { errorMessage } from '@/lib/errors'
 import { useEffect, useState } from 'react'
+import { useQueryClient } from '@tanstack/react-query'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
@@ -23,17 +23,20 @@ import { strongPasswordSchema } from '@/lib/password'
 import { supabase } from '@/lib/supabase'
 import type { Tenant } from '@/features/tenants/api'
 
-const schema = z
-  .object({
-    fullName: z.string(),
-    email: z.email('E-mail inválido.'),
-    password: strongPasswordSchema,
-    confirmPassword: z.string(),
-  })
-  .refine((v) => v.password === v.confirmPassword, {
-    message: 'As senhas não coincidem.',
-    path: ['confirmPassword'],
-  })
+const schema = z.object({
+  mode: z.enum(['new', 'existing']),
+  fullName: z.string(),
+  email: z.email('E-mail inválido.'),
+  password: z.string(),
+  confirmPassword: z.string(),
+}).superRefine((value, ctx) => {
+  if (value.mode === 'existing') return
+  const result = strongPasswordSchema.safeParse(value.password)
+  if (!result.success) ctx.addIssue({ code: 'custom', path: ['password'], message: result.error.issues[0].message })
+  if (value.password !== value.confirmPassword) {
+    ctx.addIssue({ code: 'custom', path: ['confirmPassword'], message: 'As senhas não coincidem.' })
+  }
+})
 
 type FormValues = z.infer<typeof schema>
 
@@ -47,6 +50,7 @@ export function LinkAdminDialog({
   tenant: Tenant
 }) {
   const [submitting, setSubmitting] = useState(false)
+  const queryClient = useQueryClient()
   const {
     register,
     handleSubmit,
@@ -56,11 +60,11 @@ export function LinkAdminDialog({
     formState: { errors },
   } = useForm<FormValues>({
     resolver: zodResolver(schema),
-    defaultValues: { fullName: '', email: '', password: '', confirmPassword: '' },
+    defaultValues: { mode: 'new', fullName: '', email: '', password: '', confirmPassword: '' },
   })
 
   useEffect(() => {
-    if (open) reset({ fullName: '', email: '', password: '', confirmPassword: '' })
+    if (open) reset({ mode: 'new', fullName: '', email: '', password: '', confirmPassword: '' })
   }, [open, reset])
 
   async function onSubmit(values: FormValues) {
@@ -69,7 +73,8 @@ export function LinkAdminDialog({
       body: {
         tenant_id: tenant.id,
         email: values.email,
-        password: values.password,
+        mode: values.mode,
+        password: values.mode === 'new' ? values.password : undefined,
         full_name: values.fullName || null,
       },
     })
@@ -83,11 +88,12 @@ export function LinkAdminDialog({
       } catch {
         // resposta sem corpo JSON legível — mantém error.message
       }
-      toast.error('Não foi possível criar o administrador', { description: errorMessage(message) })
+      toast.error('Não foi possível vincular o administrador', { description: message })
       return
     }
 
-    toast.success(`Administrador criado: ${data.user.email}`)
+    await queryClient.invalidateQueries({ queryKey: ['tenant-admins'] })
+    toast.success(`Administrador vinculado: ${data.user.email}`)
     onOpenChange(false)
   }
 
@@ -102,12 +108,18 @@ export function LinkAdminDialog({
         <DialogHeader>
           <DialogTitle>Vincular administrador — {tenant.name}</DialogTitle>
           <DialogDescription>
-            Cria um usuário já como tenant_admin desta imobiliária.
+            Crie uma conta ou vincule um usuário existente como administrador desta imobiliária.
           </DialogDescription>
         </DialogHeader>
 
         <form className="flex flex-col gap-4" onSubmit={handleSubmit(onSubmit)} noValidate>
-          <Field label="Nome" htmlFor="admin-name">
+          <Field label="Tipo de vínculo" htmlFor="admin-mode">
+            <select id="admin-mode" className="rounded-md border bg-background px-3 py-2" {...register('mode')}>
+              <option value="new">Criar conta</option>
+              <option value="existing">Vincular conta existente</option>
+            </select>
+          </Field>
+          {watch('mode') === 'new' && <Field label="Nome" htmlFor="admin-name">
             <Input
               id="admin-name"
               {...nameField}
@@ -116,12 +128,13 @@ export function LinkAdminDialog({
                 setValue('fullName', capitalizeName(e.target.value))
               }}
             />
-          </Field>
+          </Field>}
 
           <Field label="E-mail" htmlFor="admin-email" error={errors.email?.message}>
             <Input id="admin-email" type="email" {...register('email')} aria-invalid={!!errors.email} />
           </Field>
 
+          {watch('mode') === 'new' && <>
           <Field label="Senha" htmlFor="admin-password" error={errors.password?.message}>
             <PasswordInput
               id="admin-password"
@@ -145,6 +158,8 @@ export function LinkAdminDialog({
           </Field>
 
           <PasswordRequirements value={watch('password')} />
+          </>}
+          {watch('mode') === 'existing' && <p className="text-sm text-muted-foreground">A senha atual será preservada.</p>}
 
           <DialogFooter>
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
@@ -152,7 +167,7 @@ export function LinkAdminDialog({
             </Button>
             <Button type="submit" disabled={submitting}>
               {submitting && <Loader2 className="animate-spin" />}
-              Criar administrador
+              Vincular administrador
             </Button>
           </DialogFooter>
         </form>

@@ -1,7 +1,7 @@
 // Contexto de subdomínio (plataforma vs tenant) e construção de URLs entre
 // subdomínios. Ver ARCHITECTURE.md — "Multi-tenancy / roteamento".
 
-import { isLocalNetworkHost, rootDomain, subdomainLabel } from './hostname'
+import { isLocalNetworkHost, subdomainLabel } from './hostname'
 
 const PLATFORM_LABEL = 'app'
 const PLATFORM_ROOT_DOMAIN = 'placehubapp.com.br'
@@ -64,8 +64,8 @@ export function platformUrl(path = '/'): string {
     url.searchParams.set('tenant', 'platform')
     return url.toString()
   }
-  const root = rootDomain()
-  return urlFor(root ? `${PLATFORM_LABEL}.${root}` : 'localhost', path)
+  const root = window.location.hostname.endsWith('localhost') ? 'localhost' : PLATFORM_ROOT_DOMAIN
+  return urlFor(`${PLATFORM_LABEL}.${root}`, path)
 }
 
 export function tenantUrl(slug: string, path = '/dashboard'): string {
@@ -74,8 +74,8 @@ export function tenantUrl(slug: string, path = '/dashboard'): string {
     url.searchParams.set('tenant', slug)
     return url.toString()
   }
-  const root = rootDomain()
-  return urlFor(root ? `${slug}.${root}` : 'localhost', path)
+  const root = window.location.hostname.endsWith('localhost') ? 'localhost' : PLATFORM_ROOT_DOMAIN
+  return urlFor(`${slug}.${root}`, path)
 }
 
 /** Endereço público do portal. No ambiente local, usa o mesmo servidor para testar o tenant. */

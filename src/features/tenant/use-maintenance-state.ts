@@ -24,6 +24,8 @@ export function useMaintenanceState(tenantId: string) {
 
   const query = useQuery({
     queryKey: queryKey(tenantId),
+    // A consulta HTTP valida o domínio também para vínculos secundários.
+    refetchInterval: 10_000,
     queryFn: async (): Promise<MaintenanceState> => {
       const { data, error } = await supabase
         .from('tenant_maintenance_state')

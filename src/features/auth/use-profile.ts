@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { supabase } from '@/lib/supabase'
 import { useAuth } from './auth-context'
+import { tenantContextHeader } from '@/lib/tenant-context'
 
 export type ProfileRole = 'super_admin' | 'tenant_admin' | 'manager' | 'broker'
 
@@ -35,6 +36,15 @@ export function useProfile() {
 
       if (error) throw error
       const { profile_permissions, ...profile } = data
+      if (tenantContextHeader() && profile.role !== 'super_admin') {
+        const [tenantResult, roleResult] = await Promise.all([
+          supabase.rpc('current_tenant_id'), supabase.rpc('current_role'),
+        ])
+        if (tenantResult.error) throw tenantResult.error
+        if (roleResult.error) throw roleResult.error
+        profile.tenant_id = tenantResult.data as string | null
+        if (roleResult.data) profile.role = roleResult.data as ProfileRole
+      }
       return {
         ...profile,
         permissions: profile_permissions.map((p) => p.permission_key),

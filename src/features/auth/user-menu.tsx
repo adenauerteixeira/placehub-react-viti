@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Camera, ChevronDown, LogOut } from 'lucide-react'
+import { Building2, Camera, ChevronDown, LogOut } from 'lucide-react'
 import { useQueryClient } from '@tanstack/react-query'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
@@ -71,6 +71,9 @@ export function UserMenu({ name, email, workspace = false, platform = false }: {
         </>}
         {profile && <DropdownMenuItem onClick={() => setAvatarDialogOpen(true)}>
           <Camera className="size-4" /> Alterar foto
+        </DropdownMenuItem>}
+        {workspace && <DropdownMenuItem onClick={() => window.location.assign('/selecionar-imobiliaria')}>
+          <Building2 className="size-4" /> Trocar imobiliária
         </DropdownMenuItem>}
         <DropdownMenuItem onClick={handleLogout} variant={workspace || platform ? 'destructive' : 'default'}>
           <LogOut className="size-4" /> Sair da conta

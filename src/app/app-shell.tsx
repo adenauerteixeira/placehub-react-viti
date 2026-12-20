@@ -10,8 +10,9 @@ import { PlatformLayout } from '@/features/platform/platform-layout'
 import { MaintenanceOverlay } from '@/features/tenant/maintenance-overlay'
 import { TenantLayout, useTenantOutletContext } from '@/features/tenant/tenant-layout'
 import { useTenant, usePublicTenant, usePublicTenantByDomain } from '@/features/tenants/api'
-import { platformUrl, resolveSubdomainContext, tenantUrl } from '@/lib/subdomain'
+import { platformUrl, resolveSubdomainContext } from '@/lib/subdomain'
 import { useRedirectOnce } from '@/lib/use-redirect-once'
+import { TenantSelectorPage } from '@/features/tenants/tenant-selector-page'
 
 // Páginas só são baixadas quando a rota realmente precisa delas. Isso evita
 // que um visitante do portal público carregue administração, relatórios e
@@ -97,6 +98,7 @@ function TenantApp({ slug }: { slug: string }) {
 
   return (
     <Routes>
+      <Route path="/selecionar-imobiliaria" element={<TenantSelectorPage />} />
       <Route path="/" element={<TenantHomeRoute slug={slug} />} />
       <Route path="/anuncios/:slug" element={<TenantAnnouncementDetailRoute slug={slug} />} />
       <Route path="/corretores" element={<TenantBrokersListRoute slug={slug} />} />
@@ -422,8 +424,7 @@ function TenantProtectedShell({ slug }: { slug: string }) {
   )
 
   const isSuperAdmin = profile?.role === 'super_admin'
-  const tenantMismatch = !!tenant && tenant.slug !== slug
-  const redirectUrl = isSuperAdmin ? platformUrl() : tenantMismatch ? tenantUrl(tenant!.slug) : null
+  const redirectUrl = isSuperAdmin ? platformUrl() : null
   useRedirectOnce(redirectUrl)
 
   if (!session) return <Navigate to="/login" replace />
@@ -446,8 +447,8 @@ function TenantProtectedShell({ slug }: { slug: string }) {
   }
   if (isSuperAdmin) return <FullscreenSpinner />
   if (tenantLoading) return <FullscreenSpinner />
+  if (!profile.tenant_id || (tenant && tenant.slug !== slug)) return <Navigate to="/selecionar-imobiliaria" replace />
   if (tenantError || !tenant) return <FullscreenMessage title="Imobiliária não encontrada" />
-  if (tenantMismatch) return <FullscreenSpinner />
   if (!tenant.active) {
     return (
       <FullscreenMessage
@@ -473,6 +474,7 @@ function PlatformApp() {
   return (
     <Routes>
       <Route path="/login" element={session ? <Navigate to="/" replace /> : <LoginPage />} />
+      <Route path="/selecionar-imobiliaria" element={<TenantSelectorPage />} />
       <Route element={<PlatformProtectedShell />}>
         <Route path="/" element={<Navigate to="/tenants" replace />} />
         <Route path="/tenants" element={<TenantsListPage />} />
@@ -489,10 +491,7 @@ function PlatformProtectedShell() {
   const { session } = useAuth()
   const { data: profile, isLoading: profileLoading, isError: profileError } = useProfile()
   const isSuperAdmin = profile?.role === 'super_admin'
-  const { data: tenant } = useTenant(!isSuperAdmin ? profile?.tenant_id : undefined)
 
-  const redirectUrl = profile && !isSuperAdmin && tenant ? tenantUrl(tenant.slug) : null
-  useRedirectOnce(redirectUrl)
 
   if (!session) return <Navigate to="/login" replace />
   if (profileLoading) return <FullscreenSpinner />
@@ -512,7 +511,7 @@ function PlatformProtectedShell() {
       />
     )
   }
-  if (!isSuperAdmin) return <FullscreenSpinner />
+  if (!isSuperAdmin) return <Navigate to="/selecionar-imobiliaria" replace />
 
   return <PlatformLayout profile={profile} />
 }

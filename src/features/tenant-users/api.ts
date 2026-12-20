@@ -12,23 +12,16 @@ export type TenantUser = {
   role: AssignableRole | 'super_admin'
   is_active: boolean
   created_at: string
+  shared?: boolean
   profile_permissions: { permission_key: string }[]
 }
-
-const TENANT_USER_COLUMNS =
-  'id, email, full_name, phone, creci, creci_state, role, is_active, created_at, profile_permissions(permission_key)'
 
 export function useTenantUsers(tenantId: string | null | undefined) {
   return useQuery({
     queryKey: ['tenant-users', tenantId],
     enabled: !!tenantId,
     queryFn: async (): Promise<TenantUser[]> => {
-      const { data, error } = await supabase
-        .from('profiles')
-        .select(TENANT_USER_COLUMNS)
-        .eq('tenant_id', tenantId!)
-        .order('created_at', { ascending: true })
-
+      const { data, error } = await supabase.rpc('tenant_directory_users')
       if (error) throw error
       return data
     },

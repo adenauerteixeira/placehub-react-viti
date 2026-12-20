@@ -75,7 +75,7 @@ export function TenantUsersPage() {
           <div className="flex items-center gap-2">
             <Switch
               checked={user.is_active}
-              disabled={user.id === profile.id || user._pending}
+              disabled={user.id === profile.id || user._pending || user.shared}
               onCheckedChange={(checked) => handleToggleActive(user, checked)}
               aria-label={user.is_active ? 'Desativar usuário' : 'Ativar usuário'}
             />
@@ -96,7 +96,8 @@ export function TenantUsersPage() {
           <Button
             variant="ghost"
             size="icon"
-            aria-label="Editar"
+            aria-label={row.original.shared ? "Conta compartilhada" : "Editar"}
+            disabled={row.original.shared}
             onClick={() => setEditingUser(row.original)}
           >
             <Pencil className="size-4" />

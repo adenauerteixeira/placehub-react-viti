@@ -9,7 +9,7 @@ import { createClient } from 'jsr:@supabase/supabase-js@2'
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-placehub-tenant',
 }
 
 function json(body: unknown, status = 200): Response {
@@ -37,7 +37,7 @@ Deno.serve(async (req: Request) => {
   const serviceRoleKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
 
   const userClient = createClient(supabaseUrl, anonKey, {
-    global: { headers: { Authorization: authHeader } },
+    global: { headers: { Authorization: authHeader, ...(req.headers.get('x-placehub-tenant') ? { 'x-placehub-tenant': req.headers.get('x-placehub-tenant')! } : {}) } },
   })
   const {
     data: { user },
@@ -50,11 +50,10 @@ Deno.serve(async (req: Request) => {
 
   const adminClient = createClient(supabaseUrl, serviceRoleKey)
 
-  const { data: callerProfile } = await adminClient
-    .from('profiles')
-    .select('role, tenant_id')
-    .eq('id', user.id)
-    .single()
+  const [{ data: tenantId }, { data: role }] = await Promise.all([
+    userClient.rpc('current_tenant_id'), userClient.rpc('current_role'),
+  ])
+  const callerProfile = { tenant_id: tenantId as string | null, role: role as string | null }
 
   // Mesmo limite de invite-tenant-user: só tenant_admin.
   if (!callerProfile?.tenant_id || callerProfile.role !== 'tenant_admin') {
@@ -75,6 +74,9 @@ Deno.serve(async (req: Request) => {
   if (password.length < 8) {
     return json({ error: 'a senha precisa ter pelo menos 8 caracteres' }, 400)
   }
+
+  const { data: shared } = await adminClient.rpc('is_shared_admin', { p_id: user_id })
+  if (shared !== false) return json({ error: 'Credenciais compartilhadas só podem ser alteradas pelo titular ou superadministrador.' }, 403)
 
   const { data: targetProfile } = await adminClient
     .from('profiles')

@@ -9,7 +9,7 @@ import { createClient } from 'jsr:@supabase/supabase-js@2'
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-placehub-tenant',
 }
 
 function json(body: unknown, status = 200): Response {
@@ -37,7 +37,7 @@ Deno.serve(async (req: Request) => {
   const serviceRoleKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
 
   const userClient = createClient(supabaseUrl, anonKey, {
-    global: { headers: { Authorization: authHeader } },
+    global: { headers: { Authorization: authHeader, ...(req.headers.get('x-placehub-tenant') ? { 'x-placehub-tenant': req.headers.get('x-placehub-tenant')! } : {}) } },
   })
   const {
     data: { user },
@@ -50,11 +50,10 @@ Deno.serve(async (req: Request) => {
 
   const adminClient = createClient(supabaseUrl, serviceRoleKey)
 
-  const { data: callerProfile } = await adminClient
-    .from('profiles')
-    .select('role, tenant_id')
-    .eq('id', user.id)
-    .single()
+  const [{ data: tenantId }, { data: role }] = await Promise.all([
+    userClient.rpc('current_tenant_id'), userClient.rpc('current_role'),
+  ])
+  const callerProfile = { tenant_id: tenantId as string | null, role: role as string | null }
 
   if (!callerProfile?.tenant_id || callerProfile.role !== 'tenant_admin') {
     return json({ error: 'só o administrador da imobiliária pode resetar dados' }, 403)

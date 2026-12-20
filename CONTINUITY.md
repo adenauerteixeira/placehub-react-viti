@@ -1,5 +1,11 @@
 # Continuidade — onde paramos
 
+## Administração de múltiplas imobiliárias
+
+- A migração local `20261220010000_tenant_admin_memberships.sql` adiciona vínculos administrativos por tenant. O console permite criar ou vincular uma conta existente. O seletor está disponível na plataforma e no menu de conta.
+- O domínio identifica o contexto e o Supabase valida o vínculo a cada requisição. Contas compartilhadas são protegidas contra alterações de credenciais por administradores de uma única imobiliária.
+- Antes de publicar, aplicar a migração e atualizar as Edge Functions alteradas junto com o frontend. Nenhuma alteração foi aplicada em produção nesta etapa. Os testes SQL são transacionais em `supabase/tests/tenant_admin_memberships.sql`.
+
 ## Links dos portais
 
 - O diretório abre o portal de cada tenant em nova aba. No ambiente local, o link seleciona o tenant no servidor de desenvolvimento.

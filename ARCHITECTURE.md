@@ -86,12 +86,8 @@ policies. Ver `supabase/migrations/20260822004432_init_platform_schema.sql`.
   Um `CHECK` garante que `super_admin` nunca tem `tenant_id` e todo o resto sempre tem.
 - Autorização por módulo é normalizada (`permissions` catálogo + `profile_permissions`), não
   um array solto — permite JOIN/relatório de acesso e validação por FK.
-- **Limitação conhecida:** um usuário pertence a exatamente um tenant, e `auth.users.email` é
-  único em todo o projeto Supabase (não por tenant) — a mesma pessoa não pode ter o mesmo
-  e-mail em duas imobiliárias distintas na plataforma. Se isso virar um problema real, a
-  evolução planejada é trocar `profiles.tenant_id` por uma tabela `tenant_memberships`
-  many-to-many (ver ROADMAP.md, backlog) — o schema atual foi desenhado para essa migração
-  ser um `ALTER TABLE`, não um redesenho.
+- Administradores podem ter vínculos em várias imobiliárias pela tabela `tenant_admin_memberships`. O perfil mantém a imobiliária principal para compatibilidade. Os demais papéis permanecem vinculados à imobiliária principal.
+- O domínio identifica o contexto solicitado pelo cabeçalho `x-placehub-tenant`. As funções SQL validam o vínculo e o estado ativo antes de autorizar acesso. O seletor lista apenas imobiliárias acessíveis ao usuário. Credenciais compartilhadas são protegidas contra alterações por administradores de um único tenant.
 
 ## Storage
 
