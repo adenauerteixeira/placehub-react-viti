@@ -78,20 +78,33 @@ export function tenantUrl(slug: string, path = '/dashboard'): string {
   return urlFor(`${slug}.${root}`, path)
 }
 
-/** Endereço público do portal. No ambiente local, usa o mesmo servidor para testar o tenant. */
-export function tenantPortalUrl(tenant: {
+type PortalTenant = {
   slug: string
   custom_domain: string | null
   custom_domain_status: string
-}): string | null {
-  if (!/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(tenant.slug)) return null
-  const host = window.location.hostname
-  const local = import.meta.env.DEV && (isLocalNetworkHost(host) || host === 'localhost' || host.endsWith('.localhost'))
-  if (local) return tenantUrl(tenant.slug, '/')
+}
 
+const validTenantSlug = (slug: string) => /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(slug)
+
+/** Endereço de produção, inclusive durante o desenvolvimento local. */
+export function tenantProductionPortalUrl(tenant: PortalTenant): string | null {
+  if (!validTenantSlug(tenant.slug)) return null
   const domain = tenant.custom_domain?.trim().toLowerCase()
   const validDomain = domain && domain.length <= 253 && domain.split('.').length >= 2
     && domain.split('.').every((label) => /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(label))
   if (tenant.custom_domain_status === 'verified' && validDomain) return 'https://' + domain + '/'
-  return tenantUrl(tenant.slug, '/')
+  return 'https://' + tenant.slug + '.' + PLATFORM_ROOT_DOMAIN + '/'
+}
+
+/** O link local só está disponível no servidor de desenvolvimento. */
+export function tenantLocalPortalUrl(tenant: PortalTenant): string | null {
+  if (!validTenantSlug(tenant.slug) || !import.meta.env.DEV) return null
+  const host = window.location.hostname
+  const local = isLocalNetworkHost(host) || host === 'localhost' || host.endsWith('.localhost')
+  return local ? tenantUrl(tenant.slug, '/') : null
+}
+
+/** Endereço público no ambiente atual. */
+export function tenantPortalUrl(tenant: PortalTenant): string | null {
+  return tenantLocalPortalUrl(tenant) ?? tenantProductionPortalUrl(tenant)
 }

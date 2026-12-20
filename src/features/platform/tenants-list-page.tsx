@@ -7,7 +7,7 @@ import { Card, CardContent } from '@/components/ui/card'
 import { DataTable, type DataTableColumn } from '@/components/data-table'
 import { EmptyState, ErrorState } from '@/components/list-state'
 import { errorMessage } from '@/lib/errors'
-import { tenantPortalUrl } from '@/lib/subdomain'
+import { tenantLocalPortalUrl, tenantProductionPortalUrl } from '@/lib/subdomain'
 import { Switch } from '@/components/ui/switch'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { TableSkeleton } from '@/components/table-skeleton'
@@ -96,20 +96,15 @@ export function TenantsListPage() {
       enableSorting: false,
       enableGlobalFilter: false,
       cell: ({ row }) => {
-        const href = tenantPortalUrl(row.original)
-        return href ? (
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Button asChild variant="ghost" size="icon">
-                <a href={href} target="_blank" rel="noopener noreferrer"
-                  aria-label={'Abrir portal de ' + row.original.name + ' em nova aba'}>
-                  <Link2 className="size-4" aria-hidden="true" />
-                </a>
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent sideOffset={6} className="max-w-sm break-all">{href}</TooltipContent>
-          </Tooltip>
-        ) : <span className="text-muted-foreground">—</span>
+        const local = tenantLocalPortalUrl(row.original)
+        const production = tenantProductionPortalUrl(row.original)
+        if (!production) return <span className="text-muted-foreground">—</span>
+        return (
+          <div className="flex items-center gap-1">
+            {local && <PortalLink href={local} name={row.original.name} />}
+            <PortalLink href={production} name={row.original.name} production />
+          </div>
+        )
       },
     },
     {
@@ -265,5 +260,22 @@ function TenantMetric({ label, value, icon: Icon }: { label: string; value: numb
         <p className="tenant-metric-label">{label}</p>
       </div>
     </div>
+  )
+}
+
+function PortalLink({ href, name, production = false }: { href: string; name: string; production?: boolean }) {
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <Button asChild variant="ghost" size="icon"
+          className={production ? 'text-emerald-700 hover:text-emerald-600 dark:text-emerald-400 dark:hover:text-emerald-300' : undefined}>
+          <a href={href} target="_blank" rel="noopener noreferrer"
+            aria-label={'Abrir portal ' + (production ? 'de produção' : 'local') + ' de ' + name + ' em nova aba'}>
+            <Link2 className="size-4" aria-hidden="true" />
+          </a>
+        </Button>
+      </TooltipTrigger>
+      <TooltipContent sideOffset={6} className="max-w-sm break-all">{href}</TooltipContent>
+    </Tooltip>
   )
 }

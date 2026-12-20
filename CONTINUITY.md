@@ -1,5 +1,9 @@
 # Continuidade — onde paramos
 
+## Links do portal
+
+- A coluna Portal oferece o link local no desenvolvimento e um link verde de produção. O endereço de produção usa o domínio próprio verificado ou o subdomínio PlaceHub. Build e 50 testes passaram. Sem deploy.
+
 ## Correção HTTP/2 do certificado local
 
 - A validação passou a aceitar o endereço HTTP/2 em :authority. Casa Rossi foi incluída no certificado local e a conexão TLS foi validada. Os 48 testes unitários passaram.

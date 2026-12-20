@@ -11,6 +11,8 @@ formato AAAA-MM-DD.
 
 ## [Não lançado]
 
+- Adicionado link de produção à coluna Portal, com tooltip do endereço.
+
 - Corrigida a validação HTTP/2 na inclusão de tenants no certificado local.
 
 - Adicionada a inclusão de subdomínios de imobiliárias no certificado HTTPS local.
