@@ -3,7 +3,7 @@
 ## Desvinculação de administradores
 
 - O diálogo de administradores do console permite desvincular uma conta da imobiliária com confirmação. O banco autoriza a operação apenas ao superadministrador e preserva a conta e os demais vínculos.
-- A migração 20261220020000_unlink_tenant_admin.sql e os testes transacionais foram validados em PostgreSQL isolado. A migração e a interface ainda não foram publicadas.
+- A migração 20261220020000_unlink_tenant_admin.sql foi aplicada ao Supabase de produção em 2026-12-20. As funções e permissões foram verificadas e não há migrações pendentes. A interface permanece local. A reversão está em supabase/.temp/rollback-unlink-20261220/restore.sql.
 
 
 ## Feedback de autenticação

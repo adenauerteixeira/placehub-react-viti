@@ -11,6 +11,8 @@ formato AAAA-MM-DD.
 
 ## [Não lançado]
 
+- Migração de desvinculação aplicada ao Supabase de produção em 2026-12-20. Interface ainda local.
+
 ### Desvinculação de administradores
 
 - O console lista os administradores da imobiliária e permite remover o vínculo administrativo com confirmação. A conta e os outros vínculos são preservados.
