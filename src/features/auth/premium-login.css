@@ -117,7 +117,18 @@
 .login-brand > div { min-width: 0; }
 .login-brand > div > div { min-width: 0; }
 .login-brand > div > div > span { overflow: hidden; text-overflow: ellipsis; }
-.login-form-content input:-webkit-autofill {
+.premium-login { color-scheme: light; }
+.dark .premium-login { color-scheme: dark; }
+
+.login-form-content input:autofill,
+.login-form-content input:autofill:hover,
+.login-form-content input:autofill:focus,
+.login-form-content input:-webkit-autofill,
+.login-form-content input:-webkit-autofill:hover,
+.login-form-content input:-webkit-autofill:focus,
+.login-form-content input:-webkit-autofill:active {
+  color: var(--login-ink);
   -webkit-text-fill-color: var(--login-ink);
+  caret-color: var(--login-ink);
   box-shadow: 0 0 0 1000px var(--login-surface) inset;
 }

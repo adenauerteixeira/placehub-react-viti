@@ -11,6 +11,10 @@ formato AAAA-MM-DD.
 
 ## [Não lançado]
 
+### Campos de login
+
+- Corrigido o contraste do preenchimento automático e dos campos em foco no tema escuro.
+
 ### Login da imobiliária
 
 - A entrada da imobiliária exibe o formulário quando a sessão atual pertence ao console ou não tem vínculo com o domínio. A mensagem informa a ausência de acesso ativo após a autenticação.
