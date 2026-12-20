@@ -1,5 +1,9 @@
 # Continuidade — onde paramos
 
+## Release v0.0.9
+
+- Entrega na branch codex/links-portal-producao. Inclui as correções de rodapé, login, administração e links do portal. A emissão de certificados é exclusiva do desenvolvimento. Publicação autorizada pelo usuário; conferir a versão pública após o release.
+
 ## Links do portal
 
 - A coluna Portal oferece o link local no desenvolvimento e um link verde de produção. O endereço de produção usa o domínio próprio verificado ou o subdomínio PlaceHub. Build e 50 testes passaram. Sem deploy.

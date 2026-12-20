@@ -40,3 +40,17 @@ levar este arquivo para outro repositório.
    decisão que mude escopo, comportamento ou experiência do usuário.
 2. Preferir evidências concretas (arquivos, telas, testes e resultados) a
    afirmações genéricas de conclusão.
+
+
+## Padrão de entrega em produção
+
+1. Atualizar a continuidade e o changelog com as mudanças da entrega.
+2. Criar os commits locais na branch de entrega atual quando o usuário pedir
+   para manter a mesma branch.
+3. Para cada deploy autorizado em produção, executar
+   `npm run release:production`. O comando incrementa a versão, sincroniza
+   os arquivos locais, valida o build, cria o commit de release e publica.
+4. Confirmar a versão pública em `/version.json` e sua igualdade com
+   `VERSION.md`. Registrar o resultado e eventuais bloqueios na continuidade.
+5. Publicação, push e merge continuam exigindo autorização explícita para
+   o destino correspondente. O release não envia commits ao GitHub.

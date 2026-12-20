@@ -3,13 +3,7 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Datas no
 formato AAAA-MM-DD.
 
-## [0.0.8] - 2026-12-20
-
-### Administração de múltiplas imobiliárias
-
-- O console permite vincular contas existentes como administradoras sem alterar suas senhas. O acesso é validado por imobiliária e pode ser escolhido pelo domínio ou pelo seletor.
-
-## [Não lançado]
+## [0.0.9] - 2026-12-20
 
 - Adicionado link de produção à coluna Portal, com tooltip do endereço.
 
@@ -21,7 +15,7 @@ formato AAAA-MM-DD.
 
 - Corrigido o copyright fixo do rodapé Premium para todas as imobiliárias.
 
-- Migração de desvinculação aplicada ao Supabase de produção em 2026-12-20. Interface ainda local.
+- Migração de desvinculação aplicada ao Supabase de produção em 2026-12-20.
 
 ### Desvinculação de administradores
 
@@ -1476,3 +1470,9 @@ funcionando de ponta a ponta contra o Supabase real.
 
 - Notificações traduzem erros comuns dos serviços e usam mensagem em português para erros desconhecidos.
 - Foto de perfil sincronizada entre o menu da conta e a barra lateral, com caminho único por envio para evitar cache antigo.
+
+## [0.0.8] - 2026-12-20
+
+### Administração de múltiplas imobiliárias
+
+- O console permite vincular contas existentes como administradoras sem alterar suas senhas. O acesso é validado por imobiliária e pode ser escolhido pelo domínio ou pelo seletor.
