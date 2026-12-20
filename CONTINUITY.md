@@ -1,5 +1,9 @@
 # Continuidade — onde paramos
 
+## Correção HTTP/2 do certificado local
+
+- A validação passou a aceitar o endereço HTTP/2 em :authority. Casa Rossi foi incluída no certificado local e a conexão TLS foi validada. Os 48 testes unitários passaram.
+
 ## Certificados locais de imobiliárias
 
 - Cadastro e edição oferecem inclusão no certificado HTTPS local. O Vite restringe a emissão ao loopback e recarrega o contexto TLS. Build, 48 testes e emissão TLS com autoridade temporária validados. O endpoint local rejeita GET. Nenhum certificado real foi reemitido.

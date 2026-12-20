@@ -11,6 +11,8 @@ formato AAAA-MM-DD.
 
 ## [Não lançado]
 
+- Corrigida a validação HTTP/2 na inclusão de tenants no certificado local.
+
 - Adicionada a inclusão de subdomínios de imobiliárias no certificado HTTPS local.
 
 - Ajustados o posicionamento do rodapé Premium e a visibilidade do botão Voltar ao topo.

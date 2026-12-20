@@ -15,7 +15,9 @@ const localHostPattern = /^(?:localhost|app\.localhost|127\.0\.0\.1)(?::\d+)?$/i
 export function isLocalCertificateRequest(request) {
   const address = request.socket.remoteAddress
   const loopback = address === '127.0.0.1' || address === '::1' || address === '::ffff:127.0.0.1'
-  const host = request.headers.host
+  const authority = request.headers[':authority']
+  const host = request.headers.host ?? authority
+  if (authority && request.headers.host && authority.toLowerCase() !== request.headers.host.toLowerCase()) return false
   const origin = request.headers.origin
   if (!loopback || !host || !localHostPattern.test(host) || !origin) return false
   try {

@@ -27,6 +27,13 @@ describe('certificado local de tenants', () => {
 
   it('aceita apenas solicitações de mesma origem no loopback', () => {
     expect(isLocalCertificateRequest(request())).toBe(true)
+    expect(isLocalCertificateRequest(request({ headers: {
+      ':authority': 'app.localhost:5174', origin: 'https://app.localhost:5174',
+      'x-placehub-local': 'certificate', 'sec-fetch-site': 'same-origin',
+    } }))).toBe(true)
+    expect(isLocalCertificateRequest(request({ headers: {
+      ...request().headers, ':authority': 'evil.example:5174',
+    } }))).toBe(false)
     expect(isLocalCertificateRequest(request({ socket: { remoteAddress: '192.168.1.10' } }))).toBe(false)
     expect(isLocalCertificateRequest(request({ headers: { ...request().headers, origin: 'https://evil.example' } }))).toBe(false)
     expect(isLocalCertificateRequest(request({ headers: { ...request().headers, 'x-placehub-local': '' } }))).toBe(false)
