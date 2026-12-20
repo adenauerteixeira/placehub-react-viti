@@ -33,7 +33,7 @@ Deno.serve(async (req: Request) => {
   let body: { tenant_id?: string; email?: string; password?: string; full_name?: string; mode?: string }
   try { body = await req.json() } catch { return json({ error: 'Requisição inválida.' }, 400) }
   if (!body || typeof body !== 'object' || typeof body.email !== 'string') return json({ error: 'Requisição inválida.' }, 400)
-  const { tenant_id, password, full_name, mode } = body
+  const { tenant_id, password, full_name, mode = 'new' } = body
   const email = body.email?.trim().toLowerCase()
   if (!tenant_id || !email || !['new', 'existing'].includes(mode ?? '')) {
     return json({ error: 'Informe a imobiliária, o e-mail e o tipo de vínculo.' }, 400)
