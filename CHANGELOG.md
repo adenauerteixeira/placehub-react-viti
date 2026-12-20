@@ -11,6 +11,10 @@ formato AAAA-MM-DD.
 
 ## [Não lançado]
 
+### Mensagens de login
+
+- Falhas de autenticação e de vínculo aparecem no formulário em português, com orientações para tentar novamente ou solicitar acesso.
+
 ### Campos de login
 
 - Corrigido o contraste do preenchimento automático e dos campos em foco no tema escuro.

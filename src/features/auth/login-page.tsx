@@ -4,7 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { Link } from 'react-router-dom'
 import { ArrowRight, Eye, EyeOff, Loader2, ShieldCheck } from 'lucide-react'
-import { toast } from 'sonner'
+import { useQueryClient } from '@tanstack/react-query'
 import { Button } from '@/components/ui/button'
 import { Field } from '@/components/field'
 import { Input } from '@/components/ui/input'
@@ -12,7 +12,7 @@ import { ThemeToggle } from '@/components/theme-toggle'
 import { ThemeScopeProvider } from '@/lib/theme-scope'
 import { useTheme } from '@/lib/theme-provider'
 import { supabase } from '@/lib/supabase'
-import { errorMessage } from '@/lib/errors'
+import { loginErrorMessage, TENANT_ACCESS_CHECK_FAILED, TENANT_ACCESS_DENIED } from './login-feedback'
 import { TenantBrand } from '@/features/tenant-branding/tenant-brand'
 import { usePublicTenant } from '@/features/tenants/api'
 import { PlaceHubBrand } from '@/features/platform-branding/placehub-brand'
@@ -56,8 +56,10 @@ function ArchitectureIllustration() {
   </svg>
 }
 
-export function LoginPage({ tenantSlug, switchingAccount = false, verificationFailed = false }: { tenantSlug?: string; switchingAccount?: boolean; verificationFailed?: boolean }) {
+export function LoginPage({ tenantSlug, switchingAccount = false, verificationFailed = false, checkingAccess = false }: { tenantSlug?: string; switchingAccount?: boolean; verificationFailed?: boolean; checkingAccess?: boolean }) {
+  const queryClient = useQueryClient()
   const [submitting, setSubmitting] = useState(false)
+  const [loginError, setLoginError] = useState<string | null>(null)
   const [showPassword, setShowPassword] = useState(false)
   const [scope, setScope] = useState<HTMLDivElement | null>(null)
   const { resolvedTheme } = useTheme()
@@ -67,12 +69,27 @@ export function LoginPage({ tenantSlug, switchingAccount = false, verificationFa
   const { register, handleSubmit, formState: { errors } } = useForm<LoginForm>({ resolver: zodResolver(loginSchema) })
 
   async function onSubmit(values: LoginForm) {
+    setLoginError(null)
     setSubmitting(true)
     try {
-      const { error } = await supabase.auth.signInWithPassword(values)
-      if (error) toast.error('Não foi possível entrar', { description: errorMessage(error) })
+      const { data, error } = await supabase.auth.signInWithPassword(values)
+      if (error) {
+        setLoginError(loginErrorMessage(error))
+        return
+      }
+      if (data.user) {
+        void queryClient.invalidateQueries({ queryKey: ['profile', data.user.id] })
+      }
+      if (tenantSlug) {
+        const access = await supabase.rpc('current_tenant_id').abortSignal(AbortSignal.timeout(15000))
+        if (access.error) {
+          setLoginError(TENANT_ACCESS_CHECK_FAILED)
+        } else if (!access.data) {
+          setLoginError(TENANT_ACCESS_DENIED)
+        }
+      }
     } catch (error) {
-      toast.error('Não foi possível entrar', { description: errorMessage(error) })
+      setLoginError(loginErrorMessage(error))
     } finally {
       setSubmitting(false)
     }
@@ -109,7 +126,10 @@ export function LoginPage({ tenantSlug, switchingAccount = false, verificationFa
               <p className="login-form-eyebrow">{isTenantLogin ? 'Acesso da equipe' : 'Acesso administrativo'}</p>
               <h2 id="login-form-title">{isTenantLogin ? 'Acesse sua conta' : 'Entrar no PlaceHub'}</h2>
               <p className="login-form-description">Informe seus dados para continuar{tenant?.name ? ` na ${tenant.name}` : ''}.</p>
-              {switchingAccount && <p className="login-form-description" role="status">{verificationFailed ? "Não foi possível verificar o acesso da conta. Recarregue a página e tente novamente." : "A conta conectada não tem acesso ativo a esta imobiliária. Entre com uma conta vinculada. A sessão compartilhada será substituída ao entrar."}</p>}
+              {checkingAccess && <p className="login-form-description" role="status">Verificando seu acesso à imobiliária…</p>}
+              {(loginError || switchingAccount) && !checkingAccess && <p className="login-feedback" role="alert">
+                {loginError || (verificationFailed ? TENANT_ACCESS_CHECK_FAILED : TENANT_ACCESS_DENIED)}
+              </p>}
               <form onSubmit={handleSubmit(onSubmit)} noValidate>
                 <Field label="E-mail" htmlFor="email" error={errors.email?.message}>
                   <Input id="email" type="email" autoComplete="email" placeholder="seu@email.com" {...register('email')} aria-invalid={!!errors.email} />
@@ -122,7 +142,7 @@ export function LoginPage({ tenantSlug, switchingAccount = false, verificationFa
                     </button>
                   </div>
                 </Field>
-                <Button type="submit" disabled={submitting} className="login-submit">
+                <Button type="submit" disabled={submitting || checkingAccess} className="login-submit">
                   {submitting ? <><Loader2 className="animate-spin" size={18} /> Entrando…</> : <>Entrar <ArrowRight size={18} /></>}
                 </Button>
               </form>

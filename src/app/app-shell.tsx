@@ -417,11 +417,10 @@ function TenantLoginRoute({ slug }: { slug: string }) {
   const { session } = useAuth()
   const { data: profile, isLoading, isError } = useProfile()
 
-  if (session && isLoading) return <FullscreenSpinner />
-  if (session && canUseTenantSession(profile)) {
+  if (session && !isLoading && !isError && canUseTenantSession(profile)) {
     return <Navigate to="/dashboard" replace />
   }
-  return <LoginPage tenantSlug={slug} switchingAccount={!!session} verificationFailed={!!session && isError} />
+  return <LoginPage tenantSlug={slug} switchingAccount={!!session && !isLoading} verificationFailed={!!session && isError} checkingAccess={!!session && isLoading} />
 }
 
 function TenantProtectedShell({ slug }: { slug: string }) {

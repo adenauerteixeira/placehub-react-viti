@@ -1,5 +1,10 @@
 # Continuidade — onde paramos
 
+## Feedback de autenticação
+
+- O login mostra erros de credenciais, conexão e vínculo diretamente no formulário. Após autenticar, o acesso à imobiliária é verificado e a consulta do perfil é atualizada. Correção local, ainda sem publicação.
+
+
 ## Contraste do login
 
 - Ajustados os campos de login com preenchimento automático e foco nos temas claro e escuro. Correção local, ainda sem publicação.

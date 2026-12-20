@@ -132,3 +132,19 @@
   caret-color: var(--login-ink);
   box-shadow: 0 0 0 1000px var(--login-surface) inset;
 }
+
+.login-feedback {
+  margin: 0 0 20px;
+  padding: 12px 14px;
+  border: 1px solid #b54747;
+  border-radius: 10px;
+  background: #fff1f0;
+  color: #842029;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.dark .login-feedback {
+  border-color: #b96b6b;
+  background: #402a32;
+  color: #ffd7d5;
+}
