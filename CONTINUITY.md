@@ -1,5 +1,10 @@
 # Continuidade — onde paramos
 
+## Detalhes dos planos
+
+- Cadastro e edição local de descrição, itens incluídos e itens excluídos. Planos existentes mantêm os valores e contratos.
+- Build, lint, 54 testes unitários e testes SQL de autorização passaram. A migration 20261220140000 aguarda autorização para produção.
+
 ## Catálogo comercial
 
 - Cadastrados e verificados em produção os planos Essencial (R$ 99,90), Profissional (R$ 199,90), Avançado (R$ 399,90) e Premium (R$ 699,90). Eventos de criação registrados por SQL administrativo.

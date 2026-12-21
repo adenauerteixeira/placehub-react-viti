@@ -13,7 +13,7 @@ import { InvoiceDialog, PaymentSettingsForm, PlanForm, PlanList, SubscriptionFor
 import { InvoiceList } from './invoice-list'
 
 const eventLabels: Record<string, string> = {
-  plan_created: 'Plano criado', plan_availability: 'Disponibilidade alterada', subscription_saved: 'Contrato salvo',
+  plan_created: 'Plano criado', plan_details_saved: 'Detalhes do plano salvos', plan_availability: 'Disponibilidade alterada', subscription_saved: 'Contrato salvo',
   invoice_generated: 'Cobrança gerada', receive: 'Recebimento registrado', cancel: 'Cobrança cancelada',
   reverse: 'Baixa estornada', settings_saved: 'Dados de pagamento atualizados',
 }
@@ -55,7 +55,7 @@ export function PlatformBillingPage() {
         <CardContent><SubscriptionForm tenants={tenants} plans={plans} subscriptions={subscriptions} /></CardContent>
       </Card></TabsContent>
       <TabsContent value="plans"><Card><CardHeader><CardTitle>Planos</CardTitle>
-        <CardDescription>Para mudar preços, crie um plano e altere o contrato. Cobranças emitidas preservam o valor.</CardDescription>
+        <CardDescription>Cadastre os benefícios e as exclusões de cada plano. Para mudar preços, crie um plano e altere o contrato. Cobranças emitidas preservam o valor.</CardDescription>
       </CardHeader><CardContent className="space-y-4"><PlanForm /><PlanList plans={plans} /></CardContent></Card></TabsContent>
       <TabsContent value="settings"><Card><CardHeader><CardTitle>Dados para recebimento</CardTitle>
         <CardDescription>Configure a conta recebedora da plataforma. O Pix é gerado localmente.</CardDescription>

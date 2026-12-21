@@ -4,7 +4,7 @@ import { supabase } from '@/lib/supabase'
 import { errorMessage } from '@/lib/errors'
 import { todayBrazil, type BillingInvoice, type PaymentSettings } from './billing-utils'
 
-export type BillingPlan = { id: string; name: string; monthly_cents: number; active: boolean }
+export type BillingPlan = { id: string; name: string; monthly_cents: number; active: boolean; description: string; included_items: string[]; excluded_items: string[] }
 export type Subscription = { id: string; tenant_id: string; plan_id: string; billing_day: number; next_due: string; active: boolean }
 export type BillingTenant = { id: string; name: string; active: boolean }
 export type BillingEvent = { id: string; tenant_id: string | null; invoice_id: string | null; actor_id: string | null; action: string; details: Record<string, unknown>; created_at: string }
