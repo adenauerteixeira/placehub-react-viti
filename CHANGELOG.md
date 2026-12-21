@@ -2,6 +2,8 @@
 
 ## Não lançado
 
+- Criada apresentação institucional do PlaceHub com identidade visual própria e integração do domínio www. Domínio vinculado na Vercel.
+
 - Adicionada ordenação da tabela de planos por nome e mensalidade.
 - Preenchidos em produção os detalhes comerciais dos quatro planos, com cotas e recursos previstos identificados.
 

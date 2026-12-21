@@ -18,6 +18,7 @@ import { TenantSelectorPage } from '@/features/tenants/tenant-selector-page'
 // Páginas só são baixadas quando a rota realmente precisa delas. Isso evita
 // que um visitante do portal público carregue administração, relatórios e
 // bibliotecas pesadas como Recharts/GSAP logo na primeira visita.
+const PlaceHubLandingPage = lazy(async () => ({ default: (await import('@/features/marketing/placehub-landing')).PlaceHubLandingPage }))
 const LoginPage = lazy(async () => ({ default: (await import('@/features/auth/login-page')).LoginPage }))
 const AnnouncementFormPage = lazy(async () => ({ default: (await import('@/features/announcements/announcement-form-page')).AnnouncementFormPage }))
 const AnnouncementsListPage = lazy(async () => ({ default: (await import('@/features/announcements/announcements-list-page')).AnnouncementsListPage }))
@@ -65,9 +66,9 @@ const TenantUsersPage = lazy(async () => ({ default: (await import('@/features/t
 // plataforma/login). Ver ARCHITECTURE.md.
 export function AppShell() {
   const { loading } = useAuth()
-  if (loading) return <FullscreenSpinner />
-
   const context = resolveSubdomainContext()
+  if (context.kind === 'marketing') return <PlaceHubLandingPage />
+  if (loading) return <FullscreenSpinner />
 
   if (context.kind === 'tenant') return <TenantApp slug={context.slug} />
   if (context.kind === 'custom-domain') return <CustomDomainApp hostname={context.hostname} />

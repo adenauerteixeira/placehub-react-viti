@@ -1,3 +1,4 @@
+import { isMarketingHost, marketingSitemap } from '../server/marketing-shell.mjs'
 import { canonicalOrigin, escapeHtml } from './public-seo.mjs'
 
 const PLATFORM_ROOT_DOMAIN = 'placehubapp.com.br'
@@ -28,6 +29,7 @@ async function getTenant(request) {
 }
 
 export async function renderSitemap(request) {
+  if (isMarketingHost(new URL(request.url, `https://${request.headers.host}`).hostname)) return marketingSitemap()
   try {
     const tenant = await getTenant(request)
     if (!tenant) return new Response('Not found', { status: 404 })

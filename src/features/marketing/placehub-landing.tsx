@@ -1,0 +1,132 @@
+import { useEffect, useState } from 'react'
+import { ArrowDown, ArrowRight, ArrowUpRight, BarChart3, Building2, Check, ChevronRight, CircleUserRound, LayoutDashboard, Menu, MessageSquare, Network, PanelsTopLeft, X } from 'lucide-react'
+import { platformUrl } from '@/lib/subdomain'
+import './placehub-landing.css'
+
+const navigation = [
+  ['#plataforma', 'Plataforma'], ['#diferenciais', 'Diferenciais'], ['#como-funciona', 'Como funciona'], ['#planos', 'Planos'],
+] as const
+
+const features = [
+  { icon: PanelsTopLeft, title: 'Vitrine imobiliária', text: 'Organize os anúncios e apresente a carteira da imobiliária em um portal com identidade própria.' },
+  { icon: MessageSquare, title: 'Relacionamento', text: 'Centralize os contatos de interessados e acompanhe as oportunidades da equipe.' },
+  { icon: LayoutDashboard, title: 'Gestão comercial', text: 'Acompanhe negociações, propostas, reservas e vendas em um ambiente integrado.' },
+  { icon: BarChart3, title: 'Visão do negócio', text: 'Consulte indicadores e relatórios para acompanhar a operação imobiliária.' },
+]
+
+const plans = [
+  { name: 'Essencial', price: '99,90', slots: 30, text: 'Para começar a presença digital da imobiliária.' },
+  { name: 'Profissional', price: '199,90', slots: 100, text: 'Para carteiras em crescimento.' },
+  { name: 'Avançado', price: '399,90', slots: 300, text: 'Para operações com uma carteira maior.' },
+  { name: 'Premium', price: '699,90', slots: 700, text: 'Para grandes operações imobiliárias.' },
+]
+
+export function PlaceHubLandingPage() {
+  useEffect(() => { document.title = 'PlaceHub | Central tecnológica imobiliária' }, [])
+  const [menuOpen, setMenuOpen] = useState(false)
+  const login = platformUrl('/login')
+  return <div className="ph-landing">
+    <a className="ph-skip" href="#conteudo">Pular para o conteúdo</a>
+    <header className="ph-header">
+      <div className="ph-header-inner">
+        <a className="ph-logo" href="#inicio" aria-label="PlaceHub, início">
+          <img src="/placehub-mark-dark.svg" alt="" width="48" height="35" /><strong>PlaceHub</strong>
+        </a>
+        <nav className={'ph-nav' + (menuOpen ? ' is-open' : '')} aria-label="Navegação principal">
+          {navigation.map(([href, label]) => <a key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}
+          <a className="ph-mobile-access" href={login}>Acessar plataforma <ArrowUpRight size={16} /></a>
+        </nav>
+        <a className="ph-header-access" href={login}>Acessar plataforma <ArrowUpRight size={16} /></a>
+        <button className="ph-menu-toggle" type="button" aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}
+          aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
+      </div>
+    </header>
+
+    <main id="conteudo">
+      <section className="ph-hero" id="inicio">
+        <div className="ph-hero-art" aria-hidden="true" />
+        <div className="ph-hero-inner">
+          <div className="ph-hero-copy">
+            <p className="ph-eyebrow"><span /> Central tecnológica imobiliária</p>
+            <h1>Imobiliárias conectadas.<br /><em>Negócios em movimento.</em></h1>
+            <p className="ph-hero-description">O PlaceHub reúne vitrine de imóveis, relacionamento e gestão comercial em uma central digital para imobiliárias.</p>
+            <div className="ph-hero-actions">
+              <a className="ph-primary" href="#plataforma">Conhecer a plataforma <ArrowRight size={18} /></a>
+              <a className="ph-text-link" href="#planos">Explorar planos <ArrowDown size={16} /></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className="ph-pillars" aria-label="Áreas da plataforma">
+        <div className="ph-pillar-inner">
+          {[
+            { icon: Building2, label: 'Vitrine de imóveis' },
+            { icon: CircleUserRound, label: 'Relacionamento' },
+            { icon: Network, label: 'Gestão integrada' },
+          ].map(({ icon: Icon, label }) => <div className="ph-pillar" key={label}><Icon size={21} /><span>{label}</span></div>)}
+        </div>
+      </div>
+
+      <section className="ph-section ph-platform" id="plataforma">
+        <div className="ph-container">
+          <p className="ph-kicker">A plataforma</p>
+          <div className="ph-section-intro">
+            <h2>Uma central para a operação imobiliária.</h2>
+            <p>Da publicação dos imóveis ao acompanhamento das oportunidades, cada área trabalha em conjunto para apoiar a imobiliária.</p>
+          </div>
+          <div className="ph-feature-grid" id="diferenciais">
+            {features.map(({ icon: Icon, title, text }, index) => <article className="ph-feature" key={title}>
+              <div className="ph-feature-top"><span className="ph-feature-icon"><Icon size={24} /></span><span className="ph-number">0{index + 1}</span></div>
+              <h3>{title}</h3><p>{text}</p>
+            </article>)}
+          </div>
+        </div>
+      </section>
+
+      <section className="ph-section ph-process" id="como-funciona">
+        <div className="ph-container">
+          <p className="ph-kicker">Como funciona</p>
+          <h2>Da entrada à operação.</h2>
+          <div className="ph-steps">
+            {[
+              ['01', 'Cadastre a imobiliária', 'A plataforma organiza o acesso e o ambiente da imobiliária.'],
+              ['02', 'Publique a carteira', 'Cadastre os imóveis e apresente sua vitrine aos interessados.'],
+              ['03', 'Acompanhe as oportunidades', 'Gerencie contatos e negociações com sua equipe.'],
+            ].map(([number, title, text]) => <article className="ph-step" key={number}>
+              <span>{number}</span><h3>{title}</h3><p>{text}</p>
+            </article>)}
+          </div>
+        </div>
+      </section>
+
+      <section className="ph-section ph-pricing" id="planos">
+        <div className="ph-container">
+          <p className="ph-kicker">Planos</p><h2>Uma opção para cada carteira.</h2>
+          <p className="ph-pricing-intro">Conheça as mensalidades e as cotas comerciais previstas para cada plano.</p>
+          <div className="ph-plan-grid">
+            {plans.map((plan) => <article className={'ph-plan' + (plan.name === 'Profissional' ? ' is-recommended' : '')} key={plan.name}>
+              {plan.name === 'Profissional' && <span className="ph-recommended">Recomendado</span>}
+              <h3>{plan.name}</h3><p>{plan.text}</p>
+              <div className="ph-price"><strong>R$ {plan.price}</strong><span>/ mês</span></div>
+              <div className="ph-plan-quota"><Check size={16} /> Até {plan.slots} anúncios previstos</div>
+            </article>)}
+          </div>
+          <p className="ph-pricing-note">As cotas e os recursos comerciais previstos dependem de habilitação operacional.</p>
+        </div>
+      </section>
+
+      <section className="ph-final">
+        <div className="ph-container ph-final-inner">
+          <div><p className="ph-kicker">PlaceHub</p><h2>Sua imobiliária em uma central conectada.</h2></div>
+          <a className="ph-primary" href={login}>Acessar plataforma <ArrowUpRight size={18} /></a>
+        </div>
+      </section>
+    </main>
+    <footer className="ph-footer"><div className="ph-container ph-footer-inner">
+      <a className="ph-logo" href="#inicio"><img src="/placehub-mark-dark.svg" alt="" width="40" height="30" /><strong>PlaceHub</strong></a>
+      <span>© {new Date().getFullYear()} PlaceHub</span>
+      <a href="#inicio">Voltar ao topo <ChevronRight size={15} /></a>
+    </div></footer>
+  </div>
+}

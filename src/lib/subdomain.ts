@@ -29,6 +29,7 @@ function localNetworkContext(): SubdomainContext {
 
 export type SubdomainContext =
   | { kind: 'platform' }
+  | { kind: 'marketing' }
   | { kind: 'apex' }
   | { kind: 'tenant'; slug: string }
   | { kind: 'custom-domain'; hostname: string }
@@ -36,6 +37,8 @@ export type SubdomainContext =
 export function resolveSubdomainContext(
   hostname: string = window.location.hostname,
 ): SubdomainContext {
+  const normalized = hostname.toLowerCase()
+  if (normalized === `www.${PLATFORM_ROOT_DOMAIN}` || (import.meta.env.DEV && normalized === 'www.localhost')) return { kind: 'marketing' }
   if (import.meta.env.DEV && isLocalNetworkHost(hostname)) return localNetworkContext()
   // A confirmação de que o hostname pertence a um tenant vem da consulta
   // pública por `custom_domain`, não de uma lista hardcoded de domínios.

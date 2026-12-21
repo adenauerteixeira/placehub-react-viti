@@ -4,6 +4,8 @@ import { isLocalNetworkHost } from '../../src/lib/hostname.js'
 
 describe('resolveSubdomainContext', () => {
   it('keeps the platform wildcard routing for platform and tenant hosts', () => {
+    expect(resolveSubdomainContext('www.placehubapp.com.br')).toEqual({ kind: 'marketing' })
+    expect(resolveSubdomainContext('www.localhost')).toEqual({ kind: 'marketing' })
     expect(resolveSubdomainContext('app.placehubapp.com.br')).toEqual({ kind: 'platform' })
     expect(resolveSubdomainContext('casah.placehubapp.com.br')).toEqual({ kind: 'tenant', slug: 'casah' })
     expect(resolveSubdomainContext('app.localhost')).toEqual({ kind: 'platform' })

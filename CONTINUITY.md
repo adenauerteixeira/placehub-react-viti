@@ -1,5 +1,11 @@
 # Continuidade — onde paramos
 
+## Apresentação institucional PlaceHub
+
+- Criada página institucional responsiva com identidade azul e dourada, maquete digital original, plataforma, diferenciais, etapas e planos.
+- www.placehubapp.com.br vinculado ao projeto PlaceHub na Vercel com autorização. Verificação DNS e certificado emitido confirmados. Código permanece local, aguardando publicação autorizada. A URL pública ainda responde 404.
+- Build, lint, 58 testes e prévias em navegador desktop e celular aprovados. Detalhes em MARKETING-PLACEHUB.md.
+
 ## Ordenação e detalhes comerciais
 
 - Tabela local ordenável por nome e mensalidade. Build, lint e 56 testes unitários aprovados.

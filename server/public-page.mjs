@@ -1,3 +1,4 @@
+import { isMarketingHost, marketingShell } from './marketing-shell.mjs'
 import { renderPublicSeo } from '../api/public-seo.mjs'
 
 // Os nomes dos arquivos de entrada são definidos em vite.config.ts.
@@ -60,6 +61,9 @@ export async function renderPublicPage(request, { loadShell = readAppShell, rend
   try {
     const url = new URL(request.url)
     const shell = await loadShell()
+    if (isMarketingHost(url.hostname)) {
+      return new Response(marketingShell(shell), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } })
+    }
     if (isPlatformShellHost(url.hostname)) {
       return new Response(shell, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } })
     }
