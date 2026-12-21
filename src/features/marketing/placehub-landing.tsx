@@ -106,8 +106,8 @@ export function PlaceHubLandingPage() {
     <a className="ph-skip" href="#conteudo">Pular para o conteúdo</a>
     <header className="ph-header">
       <div className="ph-header-inner">
-        <a className="ph-logo" href="#inicio" aria-label="PlaceHub, início">
-          <PlaceHubBrand />
+        <a className="ph-logo ph-header-logo" href="#inicio" aria-label="PlaceHub, início">
+          <img src="/placehub-header-logo.png" alt="" width="900" height="256" />
         </a>
         <nav className={'ph-nav' + (menuOpen ? ' is-open' : '')} aria-label="Navegação principal">
           {navigation.map(([href, label]) => <a key={href} href={href} aria-current={activeSection === href.slice(1) ? 'location' : undefined} onClick={() => setMenuOpen(false)}>{label}</a>)}

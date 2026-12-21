@@ -2,6 +2,8 @@
 
 ## Não lançado
 
+- Aplicada a logo transparente ao cabeçalho institucional, com maior definição em celulares.
+
 - Enriquecida toda a apresentação com ilustrações da marca e cartões expansíveis. Planos exibem benefícios e limites do catálogo comercial.
 
 - Ajustada a apresentação à paleta azul, verde e branca, com superfícies de vidro, luz e grade discretas. A imagem de abertura usa tons da marca.

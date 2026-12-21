@@ -1,5 +1,10 @@
 # Continuidade — onde paramos
 
+## Logo do cabeçalho
+
+- Aplicada a imagem transparente no cabeçalho da apresentação com sombra clara. No celular, ampliada a logo e reduzido o desfoque da sombra para melhorar a leitura de Hub.
+- Prévia conferida em 390 pixels com densidade 3 e sem rolagem horizontal. Build anterior ao ajuste de CSS aprovado. Sem publicação.
+
 ## Apresentação comercial e ilustrações
 
 - Criadas ilustrações vetoriais para as seções e cartões, com movimento suave, vidro e interação por ponteiro e teclado. A abertura mantém a maquete na paleta PlaceHub.
