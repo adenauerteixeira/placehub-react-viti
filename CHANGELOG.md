@@ -2,6 +2,8 @@
 
 ## Não lançado
 
+- Removidos os cards de perfil da capa. Permanecem os quatro cards de imóveis e as pessoas na mesa da maquete.
+
 - Atualizada a cena da capa com clientes escolhendo uma unidade na maquete e cards de lote e condomínio fechado.
 
 - Substituída a imagem da capa por uma imobiliária conectada aos seus clientes e imóveis, com versões para desktop e celular.

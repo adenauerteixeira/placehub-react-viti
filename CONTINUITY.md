@@ -1,5 +1,10 @@
 # Continuidade — onde paramos
 
+## Capa com cards de imóveis
+
+- Removidos os dois cards de perfil e suas conexões. Mantidos os cards de casa, apartamento, lote e entrada de condomínio, além das pessoas no escritório.
+- Versões v3 em public/marketing/. Prompt de edição em docs/placehub-hero-image-prompt.md. Prévia móvel conferida. Sem publicação.
+
 ## Capa com maquete
 
 - A mesma imobiliária agora mostra pessoas escolhendo uma unidade na maquete. Adicionados cards de lote vago e fachada de condomínio fechado.
