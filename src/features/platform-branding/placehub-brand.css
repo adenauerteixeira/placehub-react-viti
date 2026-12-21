@@ -1,8 +1,50 @@
 .placehub-brand { display: inline-flex; align-items: center; gap: 9px; min-width: 0; white-space: nowrap; }
-.placehub-brand img { display: block; height: 34px; width: auto; max-width: 130px; object-fit: contain; }
+.placehub-brand img { display: block; height: 34px; width: 34px; max-width: 130px; object-fit: contain; }
 .placehub-brand strong { font-size: 20px; font-weight: 750; letter-spacing: -.045em; line-height: 1; }
 @media (max-width: 480px) {
   .placehub-brand { gap: 6px; }
   .placehub-brand img { height: 29px; }
   .placehub-brand strong { font-size: 18px; }
+}
+
+/* A identidade da plataforma permanece isolada dos temas das imobiliárias. */
+.placehub-platform-scope {
+  --primary: #176bb3;
+  --primary-foreground: #ffffff;
+  --accent: #dcf5e9;
+  --accent-foreground: #096747;
+  --ring: #176bb3;
+  --sidebar-primary: #176bb3;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #dcf5e9;
+  --sidebar-accent-foreground: #096747;
+  --sidebar-ring: #176bb3;
+}
+.dark .placehub-platform-scope {
+  --primary: #64b5f6;
+  --primary-foreground: #10253d;
+  --accent: #194638;
+  --accent-foreground: #8ae8bb;
+  --ring: #64b5f6;
+  --sidebar-primary: #64b5f6;
+  --sidebar-primary-foreground: #10253d;
+  --sidebar-accent: #194638;
+  --sidebar-accent-foreground: #8ae8bb;
+  --sidebar-ring: #64b5f6;
+}
+.premium-login.platform-login {
+  --login-gold: #16835d;
+}
+.dark .premium-login.platform-login { --login-gold: #58dba5; }
+.platform-login .login-intro {
+  background: radial-gradient(ellipse at 85% 80%, #174c53 0%, transparent 55%), linear-gradient(145deg, #183d61, #10253d 75%);
+}
+.platform-login .login-architecture g[stroke="#d5b678"],
+.platform-login .login-intro-footer svg { stroke: #58dba5; color: #58dba5; }
+.platform-login .login-kicker { color: #8ae8bb; }
+.platform-login .login-kicker .login-kicker-rule { background: #58dba5; }
+.platform-login .login-form-icon, .platform-login .login-submit { background: #176bb3; color: #fff; }
+.platform-login .login-submit:hover { background: #125a99; }
+.platform-login .login-form-content [data-slot="input"]:focus-visible {
+  outline-color: #16835d66;
 }

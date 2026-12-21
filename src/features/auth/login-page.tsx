@@ -96,7 +96,7 @@ export function LoginPage({ tenantSlug, switchingAccount = false, verificationFa
   }
 
   return <ThemeScopeProvider value={scope}>
-    <div className="premium-login" ref={setScope}>
+    <div className={isTenantLogin ? "premium-login" : "premium-login placehub-platform-scope platform-login"} ref={setScope}>
       <header className="login-header">
         <div className="login-header-inner">
           <div className="login-brand">

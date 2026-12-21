@@ -2,6 +2,9 @@
 
 ## Não lançado
 
+- Atualizada a marca PlaceHub para a casa de duas linhas azul e verde, com aplicação na apresentação e no console.
+
+
 - Habilitada a prévia institucional por IP privado em desenvolvimento.
 
 

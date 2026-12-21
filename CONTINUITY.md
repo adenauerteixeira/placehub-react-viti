@@ -1,5 +1,12 @@
 # Continuidade — onde paramos
 
+## Marca azul e verde
+
+- Recriada em SVG a casa de duas linhas descrita para a marca PlaceHub. O arquivo original do desenho não estava no repositório.
+- Atualizados favicon, apresentação, login e paleta do console. Temas próprios das imobiliárias preservados. A imagem de abertura foi mantida.
+- Build, lint, 58 testes e prévias em desktop e celular aprovados. Sem publicação.
+
+
 ## Prévia pelo celular
 
 - /apresentacao aceita IP privado em desenvolvimento. Prévia HTTP temporária iniciada em 192.168.1.2:5175, verificada em navegador móvel simulado. O HTTPS existente e o firewall não foram alterados.

@@ -32,6 +32,7 @@ export function PlatformLayout({ profile }: { profile: Profile }) {
 
   return (
     <AppShell
+      scopeClassName="placehub-platform-scope"
       headerClassName="platform-console-header"
       mainClassName={directoryStyle ? 'tenant-directory-main' : undefined}
       header={

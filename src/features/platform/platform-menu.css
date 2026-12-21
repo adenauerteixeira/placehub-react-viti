@@ -4,9 +4,9 @@
   --console-line: #d5dce5;
   --console-surface: #fff;
   --console-soft: #f3f3f0;
-  --console-gold: #b99550;
-  --console-gold-ink: #71551c;
-  --console-gold-soft: #f5ecd9;
+  --console-gold: #16835d;
+  --console-gold-ink: #096747;
+  --console-gold-soft: #dff5e9;
   background: var(--console-surface);
   color: var(--console-ink);
   border-color: var(--console-line);
@@ -18,9 +18,9 @@
   --console-line: #394d65;
   --console-surface: #17283f;
   --console-soft: #203149;
-  --console-gold: #d5b678;
-  --console-gold-ink: #e0c387;
-  --console-gold-soft: #39404a;
+  --console-gold: #58dba5;
+  --console-gold-ink: #8ae8bb;
+  --console-gold-soft: #194638;
 }
 .brand-version-lockup { display: inline-flex; align-items: flex-end; gap: 5px; white-space: nowrap; }
 .brand-version-lockup .app-version { margin-left: 0; margin-bottom: 2px; }
@@ -80,7 +80,7 @@
 }
 .platform-account-trigger:hover, .platform-account-trigger[data-state="open"] { border-color: var(--console-gold); }
 .platform-account-trigger [data-slot="avatar"], .platform-account-identity [data-slot="avatar"] {
-  border: 1px solid #b9955070;
+  border: 1px solid #16835d70;
   width: 2rem;
   height: 2rem;
 }
@@ -89,8 +89,8 @@
   --menu-muted: #596779;
   --menu-line: #d5dce5;
   --menu-surface: #fff;
-  --menu-hover: #f5ecd9;
-  --menu-gold: #71551c;
+  --menu-hover: #dff5e9;
+  --menu-gold: #096747;
   width: min(19rem, calc(100vw - 24px));
   min-width: 0;
   padding: .5rem;
@@ -106,8 +106,8 @@
   --menu-muted: #bdc9d9;
   --menu-line: #394d65;
   --menu-surface: #203149;
-  --menu-hover: #39404a;
-  --menu-gold: #e0c387;
+  --menu-hover: #194638;
+  --menu-gold: #8ae8bb;
 }
 .platform-menu-heading {
   padding: .55rem .7rem .65rem;
@@ -157,8 +157,8 @@
 }
 .dark .platform-mobile-sheet[data-slot="sheet-content"] { background: #17283f; color: #f4f1e9; border-color: #394d65; }
 .platform-mobile-sheet nav a, .platform-mobile-sheet nav button { border-radius: .7rem; }
-.platform-mobile-sheet nav a[aria-current="page"] { background: #f5ecd9; color: #71551c; }
-.dark .platform-mobile-sheet nav a[aria-current="page"] { background: #39404a; color: #e0c387; }
+.platform-mobile-sheet nav a[aria-current="page"] { background: #dff5e9; color: #096747; }
+.dark .platform-mobile-sheet nav a[aria-current="page"] { background: #194638; color: #8ae8bb; }
 @media (max-width: 600px) {
   .platform-account-trigger { padding: .2rem; border-radius: 50%; }
   .platform-account-trigger > span:not([data-slot="avatar"]), .platform-account-trigger > svg { display: none; }

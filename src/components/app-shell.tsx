@@ -19,6 +19,7 @@ export function AppShell({
   style,
   headerClassName,
   mainClassName,
+  scopeClassName,
 }: {
   header: ReactNode
   children: ReactNode
@@ -27,6 +28,7 @@ export function AppShell({
   style?: CSSProperties
   headerClassName?: string
   mainClassName?: string
+  scopeClassName?: string
 }) {
   // Callback ref (em vez de useRef) porque precisa disparar um re-render
   // quando o nó monta — é isso que faz o ThemeScopeProvider propagar o
@@ -36,7 +38,7 @@ export function AppShell({
 
   return (
     <ThemeScopeProvider value={scopeEl}>
-      <div ref={setScopeEl} className="relative h-dvh overflow-hidden" style={style}>
+      <div ref={setScopeEl} className={cn('relative h-dvh overflow-hidden', scopeClassName)} style={style}>
         <header className={cn('bg-background/82 fixed inset-x-0 top-0 z-30 h-16 border-b border-border/75 shadow-[0_1px_0_rgba(255,255,255,0.35)] backdrop-blur-2xl', headerClassName)}>
           <div className="mx-auto flex h-full w-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
             {header}

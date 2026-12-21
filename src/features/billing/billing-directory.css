@@ -54,12 +54,12 @@
 }
 
 .billing-directory [data-slot="button"][data-variant="default"] {
-  border-color: #e0c387;
-  background: #d5b678;
+  border-color: #8ae8bb;
+  background: #58dba5;
   color: #17283f;
   font-weight: 700;
 }
-.billing-directory [data-slot="button"][data-variant="default"]:hover { background: #e0c387; }
+.billing-directory [data-slot="button"][data-variant="default"]:hover { background: #8ae8bb; }
 .billing-directory [data-slot="button"][data-variant="outline"] {
   border-color: var(--directory-border);
   background: var(--directory-surface);

@@ -1,5 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 112"><rect width="112" height="112" rx="22" fill="#17283f"/><g transform="translate(9 18) scale(.81)"><defs><mask id="parcelas" maskUnits="userSpaceOnUse" x="0" y="0" width="116" height="84"><rect width="116" height="84" fill="white"/><g fill="none" stroke="black" stroke-width="2.1"><path d="M3 22H34 M17 4V22 M35 4 28 22 M3 43H48 M20 31V55 M3 65 37 52 M18 59V80 M76 20 91 10 M95 4V34 M67 38H113 M84 33V49 M99 50 113 43 M65 62 82 53 M91 42V80 M99 65 113 57"/></g></mask></defs>
-<g mask="url(#parcelas)">
-<path fill="#f4f1e9" fill-rule="evenodd" d="M4 4H46C59 4 69 13 69 25C69 35 60 42 50 51C39 61 34 70 32 80H4ZM20 22V38H37C46 38 51 34 51 28C51 24 47 22 40 22Z"/>
-<path fill="#d5b678" d="M67 4H85V28H99V4H113V80H99V49H77V80H41C44 66 53 55 64 45C75 35 79 23 67 4Z"/>
-</g></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none">
+  <rect width="80" height="80" rx="18" fill="#10253D"/>
+  <g transform="translate(8 8)">
+    <path d="M7 31 32 8 57 31" stroke="#56AEF5" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M10 35v19h44V35" stroke="#38CE98" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
