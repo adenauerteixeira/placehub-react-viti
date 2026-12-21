@@ -1,5 +1,10 @@
 # Continuidade — onde paramos
 
+## Mensagem da capa
+
+- Aplicada a chamada aprovada e o texto de apoio sobre a conexão entre imobiliária, clientes e oportunidades em ambiente próprio. Atualizados o conteúdo sem JavaScript e a descrição de busca.
+- Prévia desktop e móvel conferida. Sem publicação.
+
 ## Vidro dos cartões
 
 - As grades da apresentação recebem ilustrações contextuais ao fundo. Superfícies translúcidas e desfoque de 3 px deixam as artes visíveis.

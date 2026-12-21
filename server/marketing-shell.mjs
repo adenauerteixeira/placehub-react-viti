@@ -1,6 +1,6 @@
 const origin = 'https://www.placehubapp.com.br'
 const title = 'PlaceHub | Central tecnológica imobiliária'
-const description = 'Conheça o PlaceHub, uma central digital para imobiliárias conectarem vitrine de imóveis, relacionamento e gestão comercial.'
+const description = 'O PlaceHub conecta sua imobiliária aos clientes e às oportunidades, reunindo vitrine de imóveis, relacionamento e gestão comercial em um ambiente próprio.'
 
 export function isMarketingHost(hostname) {
   return hostname.toLowerCase() === 'www.placehubapp.com.br'
@@ -18,7 +18,7 @@ export function marketingShell(shell) {
 <meta name="twitter:card" content="summary_large_image">`
   const body = `<div style="background:#17447e;color:#ffffff;padding:clamp(24px,6vw,90px);font-family:system-ui">
 <header><img src="/placehub-header-logo.png" alt="PlaceHub" width="168" style="filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 8px #ffffff94)"></header>
-<main><p>Central tecnológica imobiliária</p><h1>Imobiliárias conectadas. Negócios em movimento.</h1>
+<main><p>Central tecnológica imobiliária</p><h1>Sua imobiliária. Seus clientes. Mais oportunidades.</h1>
 <p>${description}</p><a style="color:#00b989" href="https://wa.me/5562982107150?text=${encodeURIComponent('Olá! Conheci o PlaceHub e gostaria de saber mais sobre a plataforma.')}">Falar pelo WhatsApp</a>
 <a style="color:#fff" href="https://app.placehubapp.com.br/login">Acessar plataforma</a>
 <h2>Uma central para a operação imobiliária</h2><p>Vitrine de imóveis, relacionamento e gestão comercial.</p></main></div>`

@@ -2,6 +2,8 @@
 
 ## Não lançado
 
+- Atualizada a chamada da capa para Sua imobiliária. Seus clientes. Mais oportunidades., destacando o ambiente próprio.
+
 - Reforçado o glassmorfismo da apresentação com ilustrações contextuais atrás dos cartões e desfoque menor.
 
 - Corrigida a capa móvel para ocupar a primeira tela inteira, sem exibir um trecho da seção seguinte.

@@ -144,8 +144,8 @@ export function PlaceHubLandingPage() {
         <div className="ph-hero-inner">
           <div className="ph-hero-copy">
             <p className="ph-eyebrow"><span /> Central tecnológica imobiliária</p>
-            <h1>Imobiliárias conectadas.<br /><em>Negócios em movimento.</em></h1>
-            <p className="ph-hero-description">O PlaceHub reúne vitrine de imóveis, relacionamento e gestão comercial em uma central digital para imobiliárias.</p>
+            <h1>Sua imobiliária. Seus clientes.<br /><em>Mais oportunidades.</em></h1>
+            <p className="ph-hero-description">O PlaceHub conecta sua imobiliária aos clientes e às oportunidades, reunindo vitrine de imóveis, relacionamento e gestão comercial em um ambiente próprio.</p>
             <div className="ph-hero-actions">
               <a className="ph-primary" href="#planos">Explorar planos <ArrowDown size={18} /></a>
             </div>
