@@ -1,5 +1,10 @@
 # Continuidade — onde paramos
 
+## Paleta e efeitos da apresentação
+
+- Centralizadas as cores da apresentação no azul #17447E, verde #00B989 e branco, com tons derivados. Aplicados vidro translúcido, desfoque, grade e luz suave. A imagem de abertura usa luminosidade em tons da marca.
+- Prévia local conferida em desktop e celular, sem erros de página ou rolagem horizontal. Movimento reduzido preservado. Sem publicação.
+
 ## Imagens da marca PlaceHub
 
 - Integradas as versões horizontal, vertical e símbolo fornecidas. Cabeçalhos usam a horizontal, o rodapé da apresentação usa a vertical e a aba do navegador usa o símbolo.
