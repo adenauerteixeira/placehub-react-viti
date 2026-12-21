@@ -211,3 +211,7 @@
   border-color: #e46a7080 !important;
   background: #e46a7015 !important;
 }
+.plan-sort-button { display: inline-flex; align-items: center; gap: .35rem; cursor: pointer; }
+.plan-sort-button svg { opacity: .55; }
+.plan-sort-button:hover, .plan-sort-button.is-sorted { color: var(--directory-gold-text); }
+.plan-sort-button.is-sorted svg, .plan-sort-button:hover svg { opacity: 1; }

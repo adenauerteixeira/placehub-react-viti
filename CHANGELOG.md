@@ -2,6 +2,9 @@
 
 ## Não lançado
 
+- Adicionada ordenação da tabela de planos por nome e mensalidade.
+- Preenchidos em produção os detalhes comerciais dos quatro planos, com cotas e recursos previstos identificados.
+
 - Reorganizado o catálogo de planos em tabela com cadastro em janela, ações de disponibilidade e exclusão protegida.
 
 - Migration 20261220140000 aplicada no Supabase de produção. Verificadas permissões e preservação dos planos.

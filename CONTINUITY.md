@@ -1,5 +1,11 @@
 # Continuidade — onde paramos
 
+## Ordenação e detalhes comerciais
+
+- Tabela local ordenável por nome e mensalidade. Build, lint e 56 testes unitários aprovados.
+- Os quatro planos foram preenchidos no Supabase de produção com autorização. Valores preservados e eventos registrados. SQL protegido em scripts/billing-plan-commercial-details.sql, validado em PostgreSQL isolado.
+- Cotas, destaques e benefícios previstos ainda exigem habilitação operacional. Reversão manual em supabase/.temp/restore-commercial-details/restore.sql. A migration de exclusão e o frontend permanecem locais.
+
 ## Catálogo de planos em tabela
 
 - Aba Planos redesenhada com tabela, status, ações e janela de cadastro. Exclusão protegida para planos sem vínculos ou histórico.

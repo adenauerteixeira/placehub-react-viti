@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { Check, CirclePause, CirclePlay, Layers3, Pencil, Plus, Trash2 } from 'lucide-react'
+import { ArrowDown, ArrowUp, ArrowUpDown, Check, CirclePause, CirclePlay, Layers3, Pencil, Plus, Trash2 } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -9,6 +9,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { useConfirm } from '@/hooks/use-confirm'
 import { useBillingSubmit, type BillingPlan, type Subscription } from './api'
 import { formatReais, parseReais } from './billing-utils'
+import { nextPlanSort, sortPlans, type PlanSort, type PlanSortKey } from './plan-sort'
 
 function planDetails(data: FormData) {
   const lines = (name: string) => String(data.get(name) ?? '').split(/\r?\n/).map((line) => line.trim()).filter(Boolean)
@@ -77,6 +78,7 @@ function PlanEditor({ open, plan, onClose }: { open: boolean; plan: BillingPlan 
 }
 
 export function PlanCatalog({ plans, subscriptions }: { plans: BillingPlan[]; subscriptions: Subscription[] }) {
+  const [sort, setSort] = useState<PlanSort>({ key: 'name', direction: 'asc' })
   const [editor, setEditor] = useState<{ plan: BillingPlan | null } | null>(null)
   const { run, pending } = useBillingSubmit()
   const { confirm } = useConfirm()
@@ -94,6 +96,16 @@ export function PlanCatalog({ plans, subscriptions }: { plans: BillingPlan[]; su
       await run('billing_delete_plan', { p_id: plan.id })
     }
   }
+  function sortHeading(key: PlanSortKey, label: string) {
+    const selected = sort.key === key
+    const Icon = !selected ? ArrowUpDown : sort.direction === 'asc' ? ArrowUp : ArrowDown
+    return <TableHead aria-sort={selected ? (sort.direction === 'asc' ? 'ascending' : 'descending') : 'none'}>
+      <button type="button" className={'plan-sort-button' + (selected ? ' is-sorted' : '')}
+        onClick={() => setSort((current) => nextPlanSort(current, key))}>
+        {label}<Icon size={14} aria-hidden="true" />
+      </button>
+    </TableHead>
+  }
   const active = plans.filter((plan) => plan.active).length
   return <section className="plan-catalog">
     <header className="plan-catalog-header">
@@ -110,11 +122,11 @@ export function PlanCatalog({ plans, subscriptions }: { plans: BillingPlan[]; su
     <div className="plan-table-wrap">
       <Table className="plan-table">
         <TableHeader><TableRow>
-          <TableHead>Plano</TableHead><TableHead>Mensalidade</TableHead><TableHead>Benefícios</TableHead><TableHead>Status</TableHead>
+          {sortHeading('name', 'Plano')}{sortHeading('monthly_cents', 'Mensalidade')}<TableHead>Benefícios</TableHead><TableHead>Status</TableHead>
           <TableHead>Editar</TableHead><TableHead>Habilitar / desabilitar</TableHead><TableHead>Excluir</TableHead>
         </TableRow></TableHeader>
         <TableBody>
-          {plans.map((plan) => {
+          {sortPlans(plans, sort).map((plan) => {
             const linked = subscriptions.some((subscription) => subscription.plan_id === plan.id)
             return <TableRow key={plan.id}>
               <TableCell><div className="plan-name-cell"><span className="plan-monogram">{plan.name.charAt(0).toLocaleUpperCase('pt-BR')}</span>
