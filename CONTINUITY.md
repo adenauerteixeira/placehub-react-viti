@@ -1,5 +1,10 @@
 # Continuidade — onde paramos
 
+## Prévia pelo celular
+
+- /apresentacao aceita IP privado em desenvolvimento. Prévia HTTP temporária iniciada em 192.168.1.2:5175, verificada em navegador móvel simulado. O HTTPS existente e o firewall não foram alterados.
+
+
 ## Rota da prévia local
 
 - A rota /apresentacao também funciona em https://app.localhost:5174. HTTPS e login do console verificados no navegador.

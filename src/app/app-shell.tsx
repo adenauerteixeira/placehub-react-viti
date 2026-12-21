@@ -12,6 +12,7 @@ import { MaintenanceOverlay } from '@/features/tenant/maintenance-overlay'
 import { TenantLayout, useTenantOutletContext } from '@/features/tenant/tenant-layout'
 import { useTenant, usePublicTenant, usePublicTenantByDomain } from '@/features/tenants/api'
 import { platformUrl, resolveSubdomainContext } from '@/lib/subdomain'
+import { isLocalNetworkHost } from '@/lib/hostname'
 import { useRedirectOnce } from '@/lib/use-redirect-once'
 import { TenantSelectorPage } from '@/features/tenants/tenant-selector-page'
 
@@ -68,7 +69,7 @@ export function AppShell() {
   const { loading } = useAuth()
   const context = resolveSubdomainContext()
   const localMarketingPreview = import.meta.env.DEV
-    && ['localhost', '127.0.0.1', 'app.localhost'].includes(window.location.hostname)
+    && (['localhost', 'app.localhost'].includes(window.location.hostname) || isLocalNetworkHost(window.location.hostname))
     && window.location.pathname.replace(/\/$/, '') === '/apresentacao'
   if (localMarketingPreview || context.kind === 'marketing') return <PlaceHubLandingPage />
   if (loading) return <FullscreenSpinner />

@@ -2,6 +2,9 @@
 
 ## Não lançado
 
+- Habilitada a prévia institucional por IP privado em desenvolvimento.
+
+
 - Corrigida a prévia institucional no endereço local do console.
 
 
