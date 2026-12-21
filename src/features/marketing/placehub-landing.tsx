@@ -3,6 +3,7 @@ import { ArrowDown, ArrowRight, ArrowUpRight, BarChart3, Building2, Check, Chevr
 import { platformUrl } from '@/lib/subdomain'
 import { PlaceHubBrand } from '@/features/platform-branding/placehub-brand'
 import './placehub-landing.css'
+import './placehub-motion.css'
 
 const navigation = [
   ['#plataforma', 'Plataforma'], ['#diferenciais', 'Diferenciais'], ['#como-funciona', 'Como funciona'], ['#planos', 'Planos'],
@@ -42,6 +43,45 @@ export function PlaceHubLandingPage() {
       if (section) observer.observe(section)
     }
     return () => observer.disconnect()
+  }, [])
+  useEffect(() => {
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    if (motion.matches || !('IntersectionObserver' in window)) return
+
+    const elements = Array.from(document.querySelectorAll<HTMLElement>(
+      '.ph-section .ph-kicker, .ph-section h2, .ph-section-intro > p, .ph-feature, .ph-diff-card, .ph-step, .ph-plan, .ph-section-next, .ph-final-inner',
+    ))
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue
+        entry.target.classList.remove('ph-reveal-pending')
+        entry.target.classList.add('ph-revealed')
+        observer.unobserve(entry.target)
+      }
+    }, { threshold: 0.12, rootMargin: '0px 0px -4% 0px' })
+
+    for (const element of elements) {
+      if (element.getBoundingClientRect().top < window.innerHeight * 0.96) continue
+      const siblings = element.parentElement ? Array.from(element.parentElement.children) : []
+      const index = siblings.indexOf(element)
+      element.style.setProperty('--ph-reveal-delay', `${Math.max(0, Math.min(index, 4)) * 65}ms`)
+      element.classList.add('ph-reveal-pending')
+      observer.observe(element)
+    }
+    const showForReducedMotion = () => {
+      if (!motion.matches) return
+      observer.disconnect()
+      for (const element of elements) element.classList.remove('ph-reveal-pending')
+    }
+    motion.addEventListener('change', showForReducedMotion)
+    return () => {
+      observer.disconnect()
+      motion.removeEventListener('change', showForReducedMotion)
+      for (const element of elements) {
+        element.classList.remove('ph-reveal-pending', 'ph-revealed')
+        element.style.removeProperty('--ph-reveal-delay')
+      }
+    }
   }, [])
   const login = platformUrl('/login')
   return <div className="ph-landing">

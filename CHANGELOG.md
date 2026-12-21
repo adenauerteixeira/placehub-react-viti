@@ -2,6 +2,9 @@
 
 ## Não lançado
 
+- Harmonizada a apresentação com as cores Place Hub e adicionados efeitos de entrada, interação e progresso de leitura.
+
+
 - Corrigido o símbolo Place Hub a partir das referências originais e unificada a marca no cabeçalho institucional e no console.
 
 

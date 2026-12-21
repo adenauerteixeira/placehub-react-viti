@@ -1,5 +1,11 @@
 # Continuidade — onde paramos
 
+## Acabamento da apresentação
+
+- Títulos e componentes alinhados ao azul e verde Place Hub. Entradas por rolagem, interações dos cartões, iluminação sutil e progresso de leitura adicionados.
+- Movimento reduzido respeitado. Build, lint, 58 testes e navegador desktop e móvel aprovados. Sem publicação.
+
+
 ## Correção da marca Place Hub
 
 - Localizada a conversa original e preservadas as três referências em docs/brand/placehub.
