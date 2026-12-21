@@ -2,6 +2,8 @@
 
 ## Não lançado
 
+- Cadastrados em produção os quatro planos comerciais de mensalidade do PlaceHub.
+
 ### Ajustes visuais
 
 - Corrigida a altura das abas de Cobranças e removida a frase do rodapé do console.

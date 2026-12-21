@@ -1,5 +1,10 @@
 # Continuidade — onde paramos
 
+## Catálogo comercial
+
+- Cadastrados e verificados em produção os planos Essencial (R$ 99,90), Profissional (R$ 199,90), Avançado (R$ 399,90) e Premium (R$ 699,90). Eventos de criação registrados por SQL administrativo.
+- As cotas propostas ainda dependem de implementação. Nenhum contrato ou cobrança foi criado.
+
 ## Acabamento do console
 
 - Corrigida a altura das abas de Cobranças e removida a frase do rodapé. Build e lint aprovados.
