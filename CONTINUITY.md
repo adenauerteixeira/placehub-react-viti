@@ -3,7 +3,8 @@
 ## Detalhes dos planos
 
 - Cadastro e edição local de descrição, itens incluídos e itens excluídos. Planos existentes mantêm os valores e contratos.
-- Build, lint, 54 testes unitários e testes SQL de autorização passaram. A migration 20261220140000 aguarda autorização para produção.
+- Build, lint, 54 testes unitários e testes SQL de autorização passaram. A migration 20261220140000 foi aplicada em produção mediante autorização. RLS e permissões verificadas. Os quatro planos e preços foram preservados, com detalhes ainda vazios.
+- Reversão manual preparada em supabase/.temp/rollback-plan-details/restore.sql. Exportar os detalhes antes de qualquer reversão. Frontend permanece local.
 
 ## Catálogo comercial
 
