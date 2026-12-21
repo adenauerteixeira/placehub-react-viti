@@ -29,7 +29,7 @@ Para iniciar o frontend, execute `Iniciar-PlaceHub.bat`. O console local fica em
 - `npm run test:unit` valida os utilitários e os testes unitários.
 - `npm run build` valida TypeScript e Vite.
 - `scripts/test-billing-local.ps1` executa a migration e os testes SQL em um PostgreSQL descartável, sem rede, usando a imagem local `postgres:16-alpine`. O teste simula autenticação e agendamento do Supabase. Para validar a integração completa, execute também `supabase/tests/tenant_billing.sql` em um Supabase local com todas as migrations.
-- O módulo não foi aplicado ao Supabase remoto nesta entrega.
+- A migration 20261220130000 foi aplicada ao Supabase remoto de produção em 2026-12-20. O plano de reversão está em `supabase/.temp/rollback-billing-20261220/restore.sql` e exige backup e autorização antes de qualquer execução.
 
 ## Limites
 

@@ -4,7 +4,7 @@
 
 - Implementação local na branch codex/cobrancas-tenants. Consulte COBRANCAS-TENANTS.md para operação e limites.
 - Build e testes unitários aprovados. A migration e os testes de autorização passaram em PostgreSQL descartável com autenticação e cron simulados.
-- Ainda falta validar em Supabase local completo e autorizar a aplicação da migration no ambiente de destino. Nenhuma alteração foi aplicada à produção.
+- Em 2026-12-20, a migration 20261220130000 foi aplicada ao Supabase de produção autorizado. Verificados histórico, RLS nas cinco tabelas e cron ativo. Não foram criados planos ou cobranças de teste. O frontend permanece local.
 
 
 ## Release v0.0.9

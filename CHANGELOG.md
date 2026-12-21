@@ -6,6 +6,7 @@
 
 - Adicionados planos, contratos, geração mensal, Pix local, baixa manual e auditoria no React + Supabase.
 - Incluídas telas para plataforma e administrador da imobiliária, RLS e testes isolados.
+- Migration 20261220130000 aplicada ao Supabase de produção em 2026-12-20. RLS e cron verificados.
 
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Datas no
