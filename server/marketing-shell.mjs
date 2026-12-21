@@ -16,10 +16,10 @@ export function marketingShell(shell) {
 <meta property="og:url" content="${origin}/">
 <meta property="og:image" content="${origin}/marketing/placehub-hub-hero.webp">
 <meta name="twitter:card" content="summary_large_image">`
-  const body = `<div style="background:#101e32;color:#f6f3ec;padding:clamp(24px,6vw,90px);font-family:system-ui">
-<header><img src="/placehub-mark-dark.svg" alt="" width="48"> <strong>PlaceHub</strong></header>
+  const body = `<div style="background:#17447e;color:#ffffff;padding:clamp(24px,6vw,90px);font-family:system-ui">
+<header><img src="/placehub-horizontal.webp" alt="PlaceHub" width="150" style="background:#fff;border-radius:8px;padding:4px 8px"></header>
 <main><p>Central tecnológica imobiliária</p><h1>Imobiliárias conectadas. Negócios em movimento.</h1>
-<p>${description}</p><a href="https://app.placehubapp.com.br/login">Acessar plataforma</a>
+<p>${description}</p><a style="color:#00b989" href="https://app.placehubapp.com.br/login">Acessar plataforma</a>
 <h2>Uma central para a operação imobiliária</h2><p>Vitrine de imóveis, relacionamento e gestão comercial.</p></main></div>`
   return shell.replace(/<title>[\s\S]*?<\/title>/i, `<title>${title}</title>${head}`)
     .replace('<div id="root"></div>', `<div id="root">${body}</div>`)

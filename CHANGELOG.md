@@ -2,6 +2,8 @@
 
 ## Não lançado
 
+- Enriquecida toda a apresentação com ilustrações da marca e cartões expansíveis. Planos exibem benefícios e limites do catálogo comercial.
+
 - Ajustada a apresentação à paleta azul, verde e branca, com superfícies de vidro, luz e grade discretas. A imagem de abertura usa tons da marca.
 
 - Aplicadas as imagens oficiais da marca PlaceHub na apresentação, no login, no console e no ícone do navegador.

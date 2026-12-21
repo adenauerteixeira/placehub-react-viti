@@ -1,5 +1,11 @@
 # Continuidade — onde paramos
 
+## Apresentação comercial e ilustrações
+
+- Criadas ilustrações vetoriais para as seções e cartões, com movimento suave, vidro e interação por ponteiro e teclado. A abertura mantém a maquete na paleta PlaceHub.
+- Planos mostram os itens incluídos e os limites do catálogo em scripts/billing-plan-commercial-details.sql. Recursos previstos continuam identificados como previstos. O catálogo da página é uma cópia comercial local e deve ser atualizado quando o cadastro mudar.
+- Build e lint dos arquivos alterados aprovados. Prévia desktop e celular conferida, incluindo abertura de cartões pelo ponteiro e teclado. Sem publicação.
+
 ## Paleta e efeitos da apresentação
 
 - Centralizadas as cores da apresentação no azul #17447E, verde #00B989 e branco, com tons derivados. Aplicados vidro translúcido, desfoque, grade e luz suave. A imagem de abertura usa luminosidade em tons da marca.

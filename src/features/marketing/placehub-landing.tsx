@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { ArrowDown, ArrowRight, ArrowUpRight, BarChart3, Building2, Check, ChevronRight, CircleUserRound, LayoutDashboard, Menu, MessageSquare, Network, PanelsTopLeft, X } from 'lucide-react'
 import { platformUrl } from '@/lib/subdomain'
 import { PlaceHubBrand } from '@/features/platform-branding/placehub-brand'
+import { PlaceHubIllustration, type IllustrationKind } from './placehub-illustration'
+import { commercialPlans } from './placehub-commercial-catalog'
 import './placehub-landing.css'
 import './placehub-motion.css'
 
@@ -10,18 +12,34 @@ const navigation = [
 ] as const
 
 const features = [
-  { icon: PanelsTopLeft, title: 'Vitrine imobiliária', text: 'Organize os anúncios e apresente a carteira da imobiliária em um portal com identidade própria.' },
-  { icon: MessageSquare, title: 'Relacionamento', text: 'Centralize os contatos de interessados e acompanhe as oportunidades da equipe.' },
-  { icon: LayoutDashboard, title: 'Gestão comercial', text: 'Acompanhe negociações, propostas, reservas e vendas em um ambiente integrado.' },
-  { icon: BarChart3, title: 'Visão do negócio', text: 'Consulte indicadores e relatórios para acompanhar a operação imobiliária.' },
-]
+  { icon: PanelsTopLeft, art: 'listings', title: 'Vitrine imobiliária', text: 'Organize os anúncios e apresente a carteira da imobiliária em um portal com identidade própria.', more: 'Cadastre informações, fotos e características dos imóveis para apresentar a carteira aos interessados.' },
+  { icon: MessageSquare, art: 'people', title: 'Relacionamento', text: 'Centralize os contatos de interessados e acompanhe as oportunidades da equipe.', more: 'Organize leads e acompanhe os próximos contatos com os retornos agendados.' },
+  { icon: LayoutDashboard, art: 'management', title: 'Gestão comercial', text: 'Acompanhe negociações, propostas, reservas e vendas em um ambiente integrado.', more: 'Veja a evolução de cada oportunidade e consulte os dados das vendas e comissões.' },
+  { icon: BarChart3, art: 'reports', title: 'Visão do negócio', text: 'Consulte indicadores e relatórios para acompanhar a operação imobiliária.', more: 'Acompanhe os resultados da operação pelos indicadores disponíveis no painel da plataforma.' },
+] satisfies { icon: typeof Building2; art: IllustrationKind; title: string; text: string; more: string }[]
 
-const plans = [
-  { name: 'Essencial', price: '99,90', slots: 30, text: 'Para começar a presença digital da imobiliária.' },
-  { name: 'Profissional', price: '199,90', slots: 100, text: 'Para carteiras em crescimento.' },
-  { name: 'Avançado', price: '399,90', slots: 300, text: 'Para operações com uma carteira maior.' },
-  { name: 'Premium', price: '699,90', slots: 700, text: 'Para grandes operações imobiliárias.' },
-]
+const differentials = [
+  { icon: Building2, art: 'identity', title: 'Identidade da imobiliária', text: 'Personalize a apresentação da sua imobiliária e mantenha sua vitrine reconhecível.', more: 'A identidade visual pode ser configurada no ambiente da imobiliária, conforme os recursos do plano.' },
+  { icon: Network, art: 'workspace', title: 'Ambiente dedicado', text: 'Cada imobiliária conta com seu próprio espaço para organizar equipe, imóveis e operação.', more: 'O acesso da equipe é organizado no ambiente da imobiliária com permissões de uso.' },
+  { icon: LayoutDashboard, art: 'journey', title: 'Continuidade comercial', text: 'Acompanhe contatos, negociações, propostas e vendas ao longo da jornada comercial.', more: 'Os registros conectam o atendimento às etapas comerciais para facilitar o acompanhamento.' },
+] satisfies { icon: typeof Building2; art: IllustrationKind; title: string; text: string; more: string }[]
+
+const steps = [
+  { number: '01', art: 'register', title: 'Cadastre a imobiliária', text: 'A plataforma organiza o acesso e o ambiente da imobiliária.', more: 'Configure os dados da imobiliária e organize o acesso da equipe ao console.' },
+  { number: '02', art: 'publish', title: 'Publique a carteira', text: 'Cadastre os imóveis e apresente sua vitrine aos interessados.', more: 'Preencha os dados e a mídia dos anúncios para disponibilizá-los na vitrine.' },
+  { number: '03', art: 'follow', title: 'Acompanhe as oportunidades', text: 'Gerencie contatos e negociações com sua equipe.', more: 'Registre os retornos e acompanhe propostas, reservas e vendas no fluxo comercial.' },
+] satisfies { number: string; art: IllustrationKind; title: string; text: string; more: string }[]
+
+function CardMore({ children, title }: { children: string; title: string }) {
+  return <details className="ph-card-more">
+    <summary aria-label={'Saiba mais sobre ' + title}>Saiba mais <ArrowRight size={15} aria-hidden="true" /></summary>
+    <p>{children}</p>
+  </details>
+}
+
+function SectionArt({ kind }: { kind: IllustrationKind }) {
+  return <div className="ph-section-art" aria-hidden="true"><PlaceHubIllustration kind={kind} /></div>
+}
 
 function SectionNext({ number, href, label }: { number: string; href: string; label: string }) {
   return <div className="ph-section-next">
@@ -131,6 +149,7 @@ export function PlaceHubLandingPage() {
       </div>
 
       <section className="ph-section ph-platform" id="plataforma">
+        <SectionArt kind="workspace" />
         <div className="ph-container">
           <p className="ph-kicker">A plataforma</p>
           <div className="ph-section-intro">
@@ -138,9 +157,10 @@ export function PlaceHubLandingPage() {
             <p>Da publicação dos imóveis ao acompanhamento das oportunidades, cada área trabalha em conjunto para apoiar a imobiliária.</p>
           </div>
           <div className="ph-feature-grid">
-            {features.map(({ icon: Icon, title, text }, index) => <article className="ph-feature" key={title}>
+            {features.map(({ icon: Icon, art, title, text, more }, index) => <article className="ph-feature" key={title}>
               <div className="ph-feature-top"><span className="ph-feature-icon"><Icon size={24} /></span><span className="ph-number">0{index + 1}</span></div>
-              <h3>{title}</h3><p>{text}</p>
+              <div className="ph-card-art"><PlaceHubIllustration kind={art} /></div>
+              <h3>{title}</h3><p>{text}</p><CardMore title={title}>{more}</CardMore>
             </article>)}
           </div>
           <SectionNext number="01" href="#diferenciais" label="Diferenciais" />
@@ -148,6 +168,7 @@ export function PlaceHubLandingPage() {
       </section>
 
       <section className="ph-section ph-differentials" id="diferenciais">
+        <SectionArt kind="identity" />
         <div className="ph-container">
           <p className="ph-kicker">Diferenciais</p>
           <div className="ph-section-intro">
@@ -155,29 +176,24 @@ export function PlaceHubLandingPage() {
             <p>O PlaceHub reúne as áreas da imobiliária em uma experiência organizada para sua equipe.</p>
           </div>
           <div className="ph-diff-grid">
-            {[
-              { icon: Building2, title: 'Identidade da imobiliária', text: 'Personalize a apresentação da sua imobiliária e mantenha sua vitrine reconhecível.' },
-              { icon: Network, title: 'Ambiente dedicado', text: 'Cada imobiliária conta com seu próprio espaço para organizar equipe, imóveis e operação.' },
-              { icon: LayoutDashboard, title: 'Continuidade comercial', text: 'Acompanhe contatos, negociações, propostas e vendas ao longo da jornada comercial.' },
-            ].map(({ icon: Icon, title, text }, index) => <article className="ph-diff-card" key={title}>
+            {differentials.map(({ icon: Icon, art, title, text, more }, index) => <article className="ph-diff-card" key={title}>
               <div className="ph-diff-top"><Icon size={25} /><span>0{index + 1}</span></div>
-              <h3>{title}</h3><p>{text}</p>
+              <div className="ph-card-art"><PlaceHubIllustration kind={art} /></div>
+              <h3>{title}</h3><p>{text}</p><CardMore title={title}>{more}</CardMore>
             </article>)}
           </div>
           <SectionNext number="02" href="#como-funciona" label="Como funciona" />
         </div>
       </section>
       <section className="ph-section ph-process" id="como-funciona">
+        <SectionArt kind="journey" />
         <div className="ph-container">
           <p className="ph-kicker">Como funciona</p>
           <h2>Da entrada à operação.</h2>
           <div className="ph-steps">
-            {[
-              ['01', 'Cadastre a imobiliária', 'A plataforma organiza o acesso e o ambiente da imobiliária.'],
-              ['02', 'Publique a carteira', 'Cadastre os imóveis e apresente sua vitrine aos interessados.'],
-              ['03', 'Acompanhe as oportunidades', 'Gerencie contatos e negociações com sua equipe.'],
-            ].map(([number, title, text]) => <article className="ph-step" key={number}>
-              <span>{number}</span><h3>{title}</h3><p>{text}</p>
+            {steps.map(({ number, art, title, text, more }) => <article className="ph-step" key={number}>
+              <span>{number}</span><div className="ph-card-art"><PlaceHubIllustration kind={art} /></div>
+              <h3>{title}</h3><p>{text}</p><CardMore title={title}>{more}</CardMore>
             </article>)}
           </div>
           <SectionNext number="03" href="#planos" label="Planos" />
@@ -185,15 +201,23 @@ export function PlaceHubLandingPage() {
       </section>
 
       <section className="ph-section ph-pricing" id="planos">
+        <SectionArt kind="plan" />
         <div className="ph-container">
           <p className="ph-kicker">Planos</p><h2>Uma opção para cada carteira.</h2>
-          <p className="ph-pricing-intro">Conheça as mensalidades e as cotas comerciais previstas para cada plano.</p>
+          <p className="ph-pricing-intro">Compare os benefícios e escolha o plano que acompanha a sua operação.</p>
           <div className="ph-plan-grid">
-            {plans.map((plan) => <article className={'ph-plan' + (plan.name === 'Profissional' ? ' is-recommended' : '')} key={plan.name}>
+            {commercialPlans.map((plan, index) => <article className={'ph-plan' + (plan.name === 'Profissional' ? ' is-recommended' : '')} key={plan.name}>
               {plan.name === 'Profissional' && <span className="ph-recommended">Recomendado</span>}
-              <h3>{plan.name}</h3><p>{plan.text}</p>
+              <div className="ph-card-art"><PlaceHubIllustration kind="plan" level={index} /></div>
+              <h3>{plan.name}</h3><p>{plan.description}</p>
               <div className="ph-price"><strong>R$ {plan.price}</strong><span>/ mês</span></div>
-              <div className="ph-plan-quota"><Check size={16} /> Até {plan.slots} anúncios previstos</div>
+              <ul className="ph-plan-benefits">
+                {plan.included.map(item => <li key={item}><Check size={16} aria-hidden="true" /><span>{item}</span></li>)}
+              </ul>
+              <details className="ph-card-more">
+                <summary aria-label={'Ver limites do plano ' + plan.name}>Ver limites do plano <ArrowRight size={15} aria-hidden="true" /></summary>
+                <ul className="ph-plan-limits">{plan.excluded.map(item => <li key={item}>{item}</li>)}</ul>
+              </details>
             </article>)}
           </div>
           <p className="ph-pricing-note">As cotas e os recursos comerciais previstos dependem de habilitação operacional.</p>
@@ -202,6 +226,7 @@ export function PlaceHubLandingPage() {
       </section>
 
       <section className="ph-final" id="acesso">
+        <SectionArt kind="access" />
         <div className="ph-container ph-final-inner">
           <div><p className="ph-kicker">PlaceHub</p><h2>Sua imobiliária em uma central conectada.</h2></div>
           <a className="ph-primary" href={login}>Acessar plataforma <ArrowUpRight size={18} /></a>
