@@ -1,5 +1,10 @@
 # Continuidade — onde paramos
 
+## Primeira tela no celular
+
+- Corrigida a altura mínima da abertura para incluir cabeçalho, capa e três destaques na primeira tela. A seção A plataforma começa após a dobra.
+- Conferidos 363x838, 390x844, 430x932 e 600x800. Em telas muito baixas, a abertura pode exigir rolagem para preservar a leitura. Desktop preservado. Sem publicação.
+
 ## Capa e material comercial
 
 - O botão da capa usa vidro translúcido sobre a imagem. Reduzido o espaço antes da seção A plataforma no celular.

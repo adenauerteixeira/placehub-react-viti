@@ -2,6 +2,8 @@
 
 ## Não lançado
 
+- Corrigida a capa móvel para ocupar a primeira tela inteira, sem exibir um trecho da seção seguinte.
+
 - Refinado o botão da capa com vidro e reduzido o espaço inicial da seção no celular. Criados textos e PDFs comerciais para os quatro planos.
 
 - Ajustada a capa móvel com texto sobre a imagem e três áreas da plataforma em uma faixa compacta.
