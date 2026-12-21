@@ -2,6 +2,9 @@
 
 ## Não lançado
 
+- Corrigida a prévia institucional no endereço local do console.
+
+
 - Reorganizada a apresentação institucional em seções com navegação e área dedicada aos diferenciais, preservando a imagem e os preços.
 
 

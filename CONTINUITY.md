@@ -1,5 +1,10 @@
 # Continuidade — onde paramos
 
+## Rota da prévia local
+
+- A rota /apresentacao também funciona em https://app.localhost:5174. HTTPS e login do console verificados no navegador.
+
+
 ## Estrutura da apresentação
 
 - Seções de desktop ocupam a área útil da tela, com navegação para o próximo assunto. Em telas menores, o conteúdo segue o fluxo natural.
