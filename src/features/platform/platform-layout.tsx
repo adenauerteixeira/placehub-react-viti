@@ -73,7 +73,7 @@ export function PlatformLayout({ profile }: { profile: Profile }) {
         </>
       }
       footer={<AppFooter className={cn('platform-footer', directoryStyle && 'tenant-directory-footer')}>
-        <span className="platform-footer-line">© {new Date().getFullYear()} <span className="platform-footer-brand"><PlaceHubBrand /></span><span className="platform-footer-tagline">— Conectando imóveis, corretores e oportunidades.</span></span>
+        <span className="platform-footer-line">© {new Date().getFullYear()} <span className="platform-footer-brand"><PlaceHubBrand /></span></span>
       </AppFooter>}
     >
       <div className="flex flex-col gap-4">

@@ -1,5 +1,9 @@
 # Continuidade — onde paramos
 
+## Acabamento do console
+
+- Corrigida a altura das abas de Cobranças e removida a frase do rodapé. Build e lint aprovados.
+
 ## Ajustes visuais de Cobranças · 2026-12-20
 
 - Aplicada a identidade do diretório de Imobiliárias, com menu de conta responsivo e rodapé institucional do console.

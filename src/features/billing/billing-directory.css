@@ -28,7 +28,8 @@
 .billing-directory [data-slot="card-description"],
 .billing-directory .text-muted-foreground { color: var(--directory-muted); }
 
-.billing-directory [data-slot="tabs-list"] {
+.billing-directory [data-slot="tabs-list"][role="tablist"] {
+  height: auto;
   gap: .25rem;
   padding: .3rem;
   border: 1px solid var(--directory-border);
@@ -37,6 +38,7 @@
 }
 
 .billing-directory [data-slot="tabs-trigger"] {
+  height: auto;
   min-height: 2.35rem;
   padding-inline: .9rem;
   border-radius: .65rem;
@@ -88,6 +90,14 @@
 }
 
 @media (max-width: 700px) {
-  .billing-directory [data-slot="tabs-list"] { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; height: auto; }
-  .billing-directory [data-slot="tabs-trigger"] { min-width: 0; padding-inline: .4rem; font-size: .8rem; }
+  .billing-directory [data-slot="tabs-list"][role="tablist"] {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+  }
+  .billing-directory [data-slot="tabs-trigger"] {
+    min-width: 0;
+    padding-inline: .4rem;
+    font-size: .8rem;
+  }
 }

@@ -2,6 +2,10 @@
 
 ## Não lançado
 
+### Ajustes visuais
+
+- Corrigida a altura das abas de Cobranças e removida a frase do rodapé do console.
+
 ### Aparência do console
 
 - Cobranças adota a paleta, o cabeçalho e os efeitos visuais de Imobiliárias.
