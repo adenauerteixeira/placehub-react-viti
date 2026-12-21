@@ -2,6 +2,9 @@
 
 ## Não lançado
 
+- Corrigido o símbolo Place Hub a partir das referências originais e unificada a marca no cabeçalho institucional e no console.
+
+
 - Atualizada a marca PlaceHub para a casa de duas linhas azul e verde, com aplicação na apresentação e no console.
 
 

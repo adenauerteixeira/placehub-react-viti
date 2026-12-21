@@ -2,8 +2,8 @@
   --ph-navy: #101e32;
   --ph-deep: #0b1627;
   --ph-blue: #1b304b;
-  --ph-accent: #58dba5;
-  --ph-highlight: #8ae8bb;
+  --ph-accent: #00b989;
+  --ph-highlight: #00b989;
   --ph-ivory: #f2f7fb;
   --ph-ink: #17283f;
   --ph-muted: #546479;
@@ -229,5 +229,5 @@
 .ph-footer .ph-logo img { width: 30px; height: 30px; }
 .ph-hero h1 em { color: var(--ph-highlight); }
 
-.ph-primary { background: #176bb3; color: #fff; box-shadow: 0 5px 22px #176bb330; }
-.ph-primary:hover { background: #125a99; }
+.ph-primary { background: #17447e; color: #fff; box-shadow: 0 5px 22px #176bb330; }
+.ph-primary:hover { background: #123666; }

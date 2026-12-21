@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ArrowDown, ArrowRight, ArrowUpRight, BarChart3, Building2, Check, ChevronRight, CircleUserRound, LayoutDashboard, Menu, MessageSquare, Network, PanelsTopLeft, X } from 'lucide-react'
 import { platformUrl } from '@/lib/subdomain'
+import { PlaceHubBrand } from '@/features/platform-branding/placehub-brand'
 import './placehub-landing.css'
 
 const navigation = [
@@ -48,7 +49,7 @@ export function PlaceHubLandingPage() {
     <header className="ph-header">
       <div className="ph-header-inner">
         <a className="ph-logo" href="#inicio" aria-label="PlaceHub, início">
-          <img src="/placehub-mark-dark.svg" alt="" width="48" height="35" /><strong>PlaceHub</strong>
+          <PlaceHubBrand />
         </a>
         <nav className={'ph-nav' + (menuOpen ? ' is-open' : '')} aria-label="Navegação principal">
           {navigation.map(([href, label]) => <a key={href} href={href} aria-current={activeSection === href.slice(1) ? 'location' : undefined} onClick={() => setMenuOpen(false)}>{label}</a>)}
@@ -168,7 +169,7 @@ export function PlaceHubLandingPage() {
       </section>
     </main>
     <footer className="ph-footer"><div className="ph-container ph-footer-inner">
-      <a className="ph-logo" href="#inicio"><img src="/placehub-mark-dark.svg" alt="" width="40" height="30" /><strong>PlaceHub</strong></a>
+      <a className="ph-logo" href="#inicio"><PlaceHubBrand /></a>
       <span>© {new Date().getFullYear()} PlaceHub</span>
       <a href="#inicio">Voltar ao topo <ChevronRight size={15} /></a>
     </div></footer>

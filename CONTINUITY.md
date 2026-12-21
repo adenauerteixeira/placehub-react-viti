@@ -1,5 +1,12 @@
 # Continuidade — onde paramos
 
+## Correção da marca Place Hub
+
+- Localizada a conversa original e preservadas as três referências em docs/brand/placehub.
+- Substituída a casa genérica pelo símbolo de duas estruturas encaixadas, traçado da referência horizontal. Marca compartilhada com apresentação e login.
+- Build e lint aprovados. Marca conferida no navegador. O SVG é uma reconstrução plana da imagem raster e aguarda eventual arquivo mestre.
+
+
 ## Marca azul e verde
 
 - Recriada em SVG a casa de duas linhas descrita para a marca PlaceHub. O arquivo original do desenho não estava no repositório.

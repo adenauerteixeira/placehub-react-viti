@@ -10,6 +10,6 @@ export function PlaceHubBrand() {
   const customLogo = usePlatformLogoUrl(dark)
   return <span className="placehub-brand">
     <img src={usesCustomPlatformBrand && customLogo ? customLogo : dark ? '/placehub-mark-dark.svg' : '/placehub-mark-light.svg'} alt="" />
-    <strong>PlaceHub</strong>
+    <strong><span className="placehub-place">Place</span>{' '}<span className="placehub-hub">Hub</span></strong>
   </span>
 }

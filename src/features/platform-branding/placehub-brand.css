@@ -9,16 +9,16 @@
 
 /* A identidade da plataforma permanece isolada dos temas das imobiliárias. */
 .placehub-platform-scope {
-  --primary: #176bb3;
+  --primary: #17447e;
   --primary-foreground: #ffffff;
   --accent: #dcf5e9;
   --accent-foreground: #096747;
-  --ring: #176bb3;
-  --sidebar-primary: #176bb3;
+  --ring: #17447e;
+  --sidebar-primary: #17447e;
   --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: #dcf5e9;
   --sidebar-accent-foreground: #096747;
-  --sidebar-ring: #176bb3;
+  --sidebar-ring: #17447e;
 }
 .dark .placehub-platform-scope {
   --primary: #64b5f6;
@@ -43,8 +43,12 @@
 .platform-login .login-intro-footer svg { stroke: #58dba5; color: #58dba5; }
 .platform-login .login-kicker { color: #8ae8bb; }
 .platform-login .login-kicker .login-kicker-rule { background: #58dba5; }
-.platform-login .login-form-icon, .platform-login .login-submit { background: #176bb3; color: #fff; }
-.platform-login .login-submit:hover { background: #125a99; }
+.platform-login .login-form-icon, .platform-login .login-submit { background: #17447e; color: #fff; }
+.platform-login .login-submit:hover { background: #123666; }
 .platform-login .login-form-content [data-slot="input"]:focus-visible {
   outline-color: #16835d66;
 }
+.placehub-place { color: #17447e; }
+.placehub-hub { color: #00b989; }
+.dark .placehub-place, .ph-landing .placehub-place { color: #fff; }
+.placehub-brand strong { font-family: Arial, Helvetica, sans-serif; font-weight: 700; letter-spacing: -.035em; }
