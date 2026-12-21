@@ -492,3 +492,24 @@
 .ph-plan-contact:hover { background: var(--ph-navy); transform: translateY(-2px); }
 .ph-landing .ph-plan.is-recommended .ph-plan-contact { background: var(--ph-green); color: var(--ph-deep); }
 .ph-landing .ph-plan.is-recommended .ph-plan-contact:hover { background: var(--ph-green-ink); color: white; }
+
+/* Ação da capa sobre a imagem. */
+.ph-landing .ph-hero .ph-primary {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--ph-blue) 68%, transparent), color-mix(in srgb, var(--ph-deep) 76%, transparent));
+  color: white;
+  border: 1px solid color-mix(in srgb, var(--ph-green) 65%, transparent);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--ph-deep) 45%, transparent),
+    inset 0 1px 0 color-mix(in srgb, white 24%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.ph-landing .ph-hero .ph-primary svg { color: var(--ph-green); }
+.ph-landing .ph-hero .ph-primary:hover {
+  background: color-mix(in srgb, var(--ph-blue) 80%, transparent);
+  border-color: var(--ph-green);
+}
+@media (max-width: 600px) {
+  .ph-landing .ph-hero-actions { margin-top: clamp(28px, 7svh, 60px); }
+  .ph-landing .ph-hero-inner { padding-bottom: 54px; }
+  .ph-landing .ph-platform { padding-top: 28px; }
+}

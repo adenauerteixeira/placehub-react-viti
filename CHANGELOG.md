@@ -2,6 +2,8 @@
 
 ## Não lançado
 
+- Refinado o botão da capa com vidro e reduzido o espaço inicial da seção no celular. Criados textos e PDFs comerciais para os quatro planos.
+
 - Ajustada a capa móvel com texto sobre a imagem e três áreas da plataforma em uma faixa compacta.
 
 - Adicionados links de interesse por plano e contato comercial direto pelo WhatsApp na apresentação. Simplificada a chamada inicial para explorar planos.

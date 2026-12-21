@@ -1,5 +1,11 @@
 # Continuidade — onde paramos
 
+## Capa e material comercial
+
+- O botão da capa usa vidro translúcido sobre a imagem. Reduzido o espaço antes da seção A plataforma no celular.
+- Textos para WhatsApp em output/commercial/whatsapp-placehub.md e PDFs individuais em output/pdf/. Gerados a partir do catálogo local da apresentação com node scripts/generate-commercial-material.mjs. Requer Chromium do Playwright instalado.
+- PDFs conferidos visualmente, com uma página e link comercial cada. Recursos previstos permanecem identificados. Envio manual pelo WhatsApp. Sem publicação.
+
 ## Capa da apresentação no celular
 
 - A imagem fica integrada ao fundo da capa, com gradientes para leitura. Vitrine de imóveis, Relacionamento e Gestão integrada aparecem em três colunas compactas. O desktop permanece com o layout existente.
