@@ -1,5 +1,10 @@
 # Continuidade — onde paramos
 
+## Nova imagem da capa
+
+- Criada com a ferramenta integrada de imagens uma cena com uma única imobiliária, clientes e imóveis. Versões WebP em public/marketing/placehub-agency-hero.webp e placehub-agency-hero-mobile.webp. Prompt em docs/placehub-hero-image-prompt.md.
+- Aplicado tratamento de cor na paleta PlaceHub. Prévias desktop e celular conferidas sem rolagem horizontal. Imagem anterior preservada no repositório. Sem publicação.
+
 ## Mensagem da capa
 
 - Aplicada a chamada aprovada e o texto de apoio sobre a conexão entre imobiliária, clientes e oportunidades em ambiente próprio. Atualizados o conteúdo sem JavaScript e a descrição de busca.

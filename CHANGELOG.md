@@ -2,6 +2,8 @@
 
 ## Não lançado
 
+- Substituída a imagem da capa por uma imobiliária conectada aos seus clientes e imóveis, com versões para desktop e celular.
+
 - Atualizada a chamada da capa para Sua imobiliária. Seus clientes. Mais oportunidades., destacando o ambiente próprio.
 
 - Reforçado o glassmorfismo da apresentação com ilustrações contextuais atrás dos cartões e desfoque menor.

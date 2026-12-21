@@ -319,9 +319,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: url('/marketing/placehub-hub-hero.webp') right center / auto 100% no-repeat;
-  filter: grayscale(1) contrast(1.08);
-  mix-blend-mode: luminosity;
+  background: url('/marketing/placehub-agency-hero.webp') right center / auto 100% no-repeat;
 }
 .ph-landing .ph-hero-art::after {
   content: '';
@@ -333,14 +331,16 @@
 @media (max-width: 600px) {
   .ph-landing .ph-hero-art { inset: 0; width: 100%; height: 100%; opacity: 1; }
   .ph-landing .ph-hero-art::before {
-    background-size: auto 65%;
-    background-position: right bottom;
-    mask-image: linear-gradient(180deg, transparent 34%, black 54%);
+    inset: auto 0 0;
+    height: auto;
+    aspect-ratio: 1037 / 941;
+    background-image: url('/marketing/placehub-agency-hero-mobile.webp');
+    background-size: contain;
+    background-position: center bottom;
+    mask-image: linear-gradient(180deg, transparent, black 24%);
   }
   .ph-landing .ph-hero-art::after {
-    background:
-      linear-gradient(90deg, color-mix(in srgb, var(--ph-deep) 45%, transparent), transparent 68%),
-      linear-gradient(180deg, var(--ph-deep) 0%, color-mix(in srgb, var(--ph-deep) 88%, transparent) 39%, transparent 78%);
+    background: linear-gradient(180deg, var(--ph-deep) 0%, color-mix(in srgb, var(--ph-deep) 88%, transparent) 36%, transparent 68%);
   }
 }
 @media (hover: hover) and (pointer: fine) {
