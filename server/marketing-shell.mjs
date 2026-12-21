@@ -14,7 +14,7 @@ export function marketingShell(shell) {
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${description}">
 <meta property="og:url" content="${origin}/">
-<meta property="og:image" content="${origin}/marketing/placehub-agency-hero.webp">
+<meta property="og:image" content="${origin}/marketing/placehub-agency-hero-v2.webp">
 <meta name="twitter:card" content="summary_large_image">`
   const body = `<div style="background:#17447e;color:#ffffff;padding:clamp(24px,6vw,90px);font-family:system-ui">
 <header><img src="/placehub-header-logo.png" alt="PlaceHub" width="168" style="filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 8px #ffffff94)"></header>

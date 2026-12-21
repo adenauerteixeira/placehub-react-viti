@@ -1,5 +1,10 @@
 # Continuidade — onde paramos
 
+## Capa com maquete
+
+- A mesma imobiliária agora mostra pessoas escolhendo uma unidade na maquete. Adicionados cards de lote vago e fachada de condomínio fechado.
+- Versões WebP v2 para desktop e celular em public/marketing/. Versão anterior preservada. Prompt em docs/placehub-hero-image-prompt.md. Prévias conferidas no navegador. Sem publicação.
+
 ## Nova imagem da capa
 
 - Criada com a ferramenta integrada de imagens uma cena com uma única imobiliária, clientes e imóveis. Versões WebP em public/marketing/placehub-agency-hero.webp e placehub-agency-hero-mobile.webp. Prompt em docs/placehub-hero-image-prompt.md.

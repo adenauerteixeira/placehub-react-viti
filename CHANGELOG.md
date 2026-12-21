@@ -2,6 +2,8 @@
 
 ## Não lançado
 
+- Atualizada a cena da capa com clientes escolhendo uma unidade na maquete e cards de lote e condomínio fechado.
+
 - Substituída a imagem da capa por uma imobiliária conectada aos seus clientes e imóveis, com versões para desktop e celular.
 
 - Atualizada a chamada da capa para Sua imobiliária. Seus clientes. Mais oportunidades., destacando o ambiente próprio.
