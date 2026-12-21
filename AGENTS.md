@@ -1,5 +1,9 @@
 # Acordo de trabalho
 
+## Projeto ativo
+
+O repositório atual do PlaceHub é C:\Desenv\VSCode\ProjetosReact\placehub (React + Supabase). A versão Laravel é legada e deve permanecer fora do fluxo de desenvolvimento atual.
+
 Estas regras valem para toda tarefa neste projeto e devem ser preservadas ao
 levar este arquivo para outro repositório.
 

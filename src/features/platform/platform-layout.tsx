@@ -1,5 +1,5 @@
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
-import { ArrowLeft, Building2, ChevronDown, Palette, UsersRound, ScrollText, Settings2, ChevronRight } from 'lucide-react'
+import { ArrowLeft, Building2, ChevronDown, Palette, UsersRound, ScrollText, Settings2, ChevronRight, ReceiptText } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { AppFooter, AppShell } from '@/components/app-shell'
 import { MobileNav, type MobileNavEntry } from '@/components/mobile-nav'
@@ -24,6 +24,7 @@ export function PlatformLayout({ profile }: { profile: Profile }) {
 
   const mobileEntries: MobileNavEntry[] = [
     { type: 'link', to: '/tenants', label: 'Imobiliárias' },
+    { type: 'link', to: '/cobrancas', label: 'Cobranças' },
     { type: 'group', label: 'Configurações', items: adminItems },
   ]
 
@@ -41,6 +42,7 @@ export function PlatformLayout({ profile }: { profile: Profile }) {
             </div>
             <nav className="platform-console-nav" aria-label="Navegação do console">
               <PlatformNavLink to="/tenants">Imobiliárias</PlatformNavLink>
+              <PlatformNavLink to="/cobrancas" billing>Cobranças</PlatformNavLink>
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <button type="button" className={cn('platform-nav-trigger', adminItems.some((item) => location.pathname.startsWith(item.to)) && 'is-active')}>
@@ -85,7 +87,7 @@ export function PlatformLayout({ profile }: { profile: Profile }) {
   )
 }
 
-function PlatformNavLink({ to, children }: { to: string; children: React.ReactNode }) {
+function PlatformNavLink({ to, children, billing = false }: { to: string; children: React.ReactNode; billing?: boolean }) {
   return (
     <NavLink
       to={to}
@@ -96,7 +98,7 @@ function PlatformNavLink({ to, children }: { to: string; children: React.ReactNo
         )
       }
     >
-      <Building2 size={17} aria-hidden="true" /> {children}
+      {billing ? <ReceiptText size={17} aria-hidden="true" /> : <Building2 size={17} aria-hidden="true" />} {children}
     </NavLink>
   )
 }

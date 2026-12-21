@@ -38,6 +38,8 @@ const PartnersListPage = lazy(async () => ({ default: (await import('@/features/
 const PlatformBrandingPage = lazy(async () => ({ default: (await import('@/features/platform-branding/platform-branding-page')).PlatformBrandingPage }))
 const PlatformUsersPage = lazy(async () => ({ default: (await import('@/features/platform-users/platform-users-page')).PlatformUsersPage }))
 const ReportsPage = lazy(async () => ({ default: (await import('@/features/reports/reports-page')).ReportsPage }))
+const PlatformBillingPage = lazy(async () => ({ default: (await import('@/features/billing/platform-billing-page')).PlatformBillingPage }))
+const TenantBillingPage = lazy(async () => ({ default: (await import('@/features/billing/tenant-billing-page')).TenantBillingPage }))
 const TenantsListPage = lazy(async () => ({ default: (await import('@/features/platform/tenants-list-page')).TenantsListPage }))
 const PublicAnnouncementDetailPage = lazy(async () => ({ default: (await import('@/features/tenant/public-announcement-detail-page')).PublicAnnouncementDetailPage }))
 const PublicBrokerDetailPage = lazy(async () => ({ default: (await import('@/features/tenant/public-broker-detail-page')).PublicBrokerDetailPage }))
@@ -106,6 +108,7 @@ function TenantApp({ slug }: { slug: string }) {
       <Route path="/login" element={<TenantLoginRoute slug={slug} />} />
       <Route element={<TenantProtectedShell slug={slug} />}>
         <Route path="/dashboard" element={<TenantDashboardPage />} />
+        <Route path="/cobrancas" element={<RequireTenantAdmin><TenantBillingPage /></RequireTenantAdmin>} />
         <Route
           path="/treinamento"
           element={
@@ -483,6 +486,7 @@ function PlatformApp() {
       <Route element={<PlatformProtectedShell />}>
         <Route path="/" element={<Navigate to="/tenants" replace />} />
         <Route path="/tenants" element={<TenantsListPage />} />
+        <Route path="/cobrancas" element={<PlatformBillingPage />} />
         <Route path="/branding" element={<PlatformBrandingPage />} />
         <Route path="/platform-users" element={<PlatformUsersPage />} />
         <Route path="/changelog" element={<ChangelogPage />} />

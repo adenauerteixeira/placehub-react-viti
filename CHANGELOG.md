@@ -1,5 +1,13 @@
 # Changelog
 
+## Não lançado
+
+### Cobranças de tenants
+
+- Adicionados planos, contratos, geração mensal, Pix local, baixa manual e auditoria no React + Supabase.
+- Incluídas telas para plataforma e administrador da imobiliária, RLS e testes isolados.
+
+
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Datas no
 formato AAAA-MM-DD.
 

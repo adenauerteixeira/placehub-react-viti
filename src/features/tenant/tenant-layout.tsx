@@ -46,6 +46,7 @@ const groups: { label: string; entries: Entry[] }[] = [
     { to: '/brokers', label: 'Corretores', icon: Users, permission: 'brokers' },
     { to: '/partners', label: 'Parceiros', icon: Handshake, permission: 'partners' },
     { to: '/users', label: 'Usuários', icon: UserRound, admin: true },
+    { to: '/cobrancas', label: 'Cobranças PlaceHub', icon: Wallet, admin: true },
     { to: '/treinamento', label: 'Treinamento', icon: BookOpen, training: true },
   ] },
   { label: 'Configurações', entries: [

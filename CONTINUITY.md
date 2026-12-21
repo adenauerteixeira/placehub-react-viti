@@ -1,5 +1,12 @@
 # Continuidade — onde paramos
 
+## Cobranças de tenants · 2026-12-20
+
+- Implementação local na branch codex/cobrancas-tenants. Consulte COBRANCAS-TENANTS.md para operação e limites.
+- Build e testes unitários aprovados. A migration e os testes de autorização passaram em PostgreSQL descartável com autenticação e cron simulados.
+- Ainda falta validar em Supabase local completo e autorizar a aplicação da migration no ambiente de destino. Nenhuma alteração foi aplicada à produção.
+
+
 ## Release v0.0.9
 
 - Entrega na branch codex/links-portal-producao. Inclui as correções de rodapé, login, administração e links do portal. A emissão de certificados é exclusiva do desenvolvimento. Publicada na Vercel em 2026-12-20. Os domínios app.placehubapp.com.br, casarossi.placehubapp.com.br e casah.imb.br confirmaram v0.0.9, igual a VERSION.md. Release bc8a057.
