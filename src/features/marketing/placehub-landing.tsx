@@ -51,6 +51,14 @@ function SectionArt({ kind }: { kind: IllustrationKind }) {
   return <div className="ph-section-art" aria-hidden="true"><PlaceHubIllustration kind={kind} /></div>
 }
 
+function GridArt({ kinds }: { kinds: IllustrationKind[] }) {
+  return <div className="ph-grid-art" aria-hidden="true">
+    {kinds.map((kind, index) => <div className={'ph-grid-art-item ph-grid-art-item-' + index} key={kind}>
+      <PlaceHubIllustration kind={kind} />
+    </div>)}
+  </div>
+}
+
 function SectionNext({ number, href, label }: { number: string; href: string; label: string }) {
   return <div className="ph-section-next">
     <span>{number} / 05</span>
@@ -166,6 +174,7 @@ export function PlaceHubLandingPage() {
             <p>Da publicação dos imóveis ao acompanhamento das oportunidades, cada área trabalha em conjunto para apoiar a imobiliária.</p>
           </div>
           <div className="ph-feature-grid">
+            <GridArt kinds={['workspace', 'management', 'listings']} />
             {features.map(({ icon: Icon, art, title, text, more }, index) => <article className="ph-feature" key={title}>
               <div className="ph-feature-top"><span className="ph-feature-icon"><Icon size={24} /></span><span className="ph-number">0{index + 1}</span></div>
               <div className="ph-card-art"><PlaceHubIllustration kind={art} /></div>
@@ -185,6 +194,7 @@ export function PlaceHubLandingPage() {
             <p>O PlaceHub reúne as áreas da imobiliária em uma experiência organizada para sua equipe.</p>
           </div>
           <div className="ph-diff-grid">
+            <GridArt kinds={['identity', 'journey', 'workspace']} />
             {differentials.map(({ icon: Icon, art, title, text, more }, index) => <article className="ph-diff-card" key={title}>
               <div className="ph-diff-top"><Icon size={25} /><span>0{index + 1}</span></div>
               <div className="ph-card-art"><PlaceHubIllustration kind={art} /></div>
@@ -200,6 +210,7 @@ export function PlaceHubLandingPage() {
           <p className="ph-kicker">Como funciona</p>
           <h2>Da entrada à operação.</h2>
           <div className="ph-steps">
+            <GridArt kinds={['register', 'journey', 'follow']} />
             {steps.map(({ number, art, title, text, more }) => <article className="ph-step" key={number}>
               <span>{number}</span><div className="ph-card-art"><PlaceHubIllustration kind={art} /></div>
               <h3>{title}</h3><p>{text}</p><CardMore title={title}>{more}</CardMore>
@@ -215,6 +226,7 @@ export function PlaceHubLandingPage() {
           <p className="ph-kicker">Planos</p><h2>Uma opção para cada carteira.</h2>
           <p className="ph-pricing-intro">Compare os benefícios e escolha o plano que acompanha a sua operação.</p>
           <div className="ph-plan-grid">
+            <GridArt kinds={['plan', 'workspace', 'journey']} />
             {commercialPlans.map((plan, index) => <article className={'ph-plan' + (plan.name === 'Profissional' ? ' is-recommended' : '')} key={plan.name}>
               {plan.name === 'Profissional' && <span className="ph-recommended">Recomendado</span>}
               <div className="ph-card-art"><PlaceHubIllustration kind="plan" level={index} /></div>

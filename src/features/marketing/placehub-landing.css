@@ -519,3 +519,38 @@
   .ph-landing .ph-hero-actions { margin-top: clamp(28px, 7svh, 60px); }
   .ph-landing .ph-platform { padding-top: 28px; }
 }
+
+/* Ilustrações sob os cartões permanecem visíveis através do vidro. */
+.ph-landing .ph-feature-grid, .ph-landing .ph-diff-grid,
+.ph-landing .ph-steps, .ph-landing .ph-plan-grid { position: relative; isolation: isolate; }
+.ph-grid-art { position: absolute; inset: 0; overflow: hidden; z-index: 0; pointer-events: none; }
+.ph-grid-art-item { position: absolute; width: 42%; opacity: .58; }
+.ph-grid-art-item-0 { left: 0; top: -14%; transform: rotate(-8deg); }
+.ph-grid-art-item-1 { right: -3%; top: -2%; transform: rotate(7deg); }
+.ph-grid-art-item-2 { left: 27%; bottom: -39%; opacity: .24; transform: rotate(-5deg); }
+.ph-landing .ph-feature-grid > article, .ph-landing .ph-diff-grid > article,
+.ph-landing .ph-steps > article, .ph-landing .ph-plan-grid > article { z-index: 1; }
+.ph-landing .ph-feature, .ph-landing .ph-diff-card, .ph-landing .ph-plan {
+  background: linear-gradient(145deg, rgb(255 255 255 / 72%), rgb(255 255 255 / 52%));
+  border-color: rgb(255 255 255 / 85%);
+  box-shadow: 0 12px 30px rgb(23 68 126 / 13%), inset 0 1px 0 rgb(255 255 255 / 90%);
+  backdrop-filter: blur(3px) saturate(1.2);
+  -webkit-backdrop-filter: blur(3px) saturate(1.2);
+}
+.ph-landing .ph-process .ph-step {
+  background: linear-gradient(145deg, rgb(255 255 255 / 18%), rgb(23 68 126 / 14%));
+  border-color: rgb(255 255 255 / 35%);
+  box-shadow: 0 12px 30px rgb(10 30 55 / 20%), inset 0 1px 0 rgb(255 255 255 / 25%);
+  backdrop-filter: blur(3px) saturate(1.2);
+  -webkit-backdrop-filter: blur(3px) saturate(1.2);
+}
+.ph-landing .ph-process .ph-grid-art-item { filter: brightness(1.15); }
+@media (max-width: 600px) {
+  .ph-grid-art-item { width: 90%; }
+  .ph-grid-art-item-0 { top: 0; }
+  .ph-grid-art-item-1 { top: 35%; }
+  .ph-grid-art-item-2 { bottom: 0; }
+}
+@supports not (backdrop-filter: blur(1px)) {
+  .ph-landing .ph-feature, .ph-landing .ph-diff-card, .ph-landing .ph-plan { background: #f4f8fc; }
+}

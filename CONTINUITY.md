@@ -1,5 +1,10 @@
 # Continuidade — onde paramos
 
+## Vidro dos cartões
+
+- As grades da apresentação recebem ilustrações contextuais ao fundo. Superfícies translúcidas e desfoque de 3 px deixam as artes visíveis.
+- Prévias de A plataforma, Diferenciais, Como funciona e Planos conferidas no navegador. Ajustada a posição das artes para preservar a leitura. Sem publicação.
+
 ## Primeira tela no celular
 
 - Corrigida a altura mínima da abertura para incluir cabeçalho, capa e três destaques na primeira tela. A seção A plataforma começa após a dobra.

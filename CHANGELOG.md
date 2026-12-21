@@ -2,6 +2,8 @@
 
 ## Não lançado
 
+- Reforçado o glassmorfismo da apresentação com ilustrações contextuais atrás dos cartões e desfoque menor.
+
 - Corrigida a capa móvel para ocupar a primeira tela inteira, sem exibir um trecho da seção seguinte.
 
 - Refinado o botão da capa com vidro e reduzido o espaço inicial da seção no celular. Criados textos e PDFs comerciais para os quatro planos.
