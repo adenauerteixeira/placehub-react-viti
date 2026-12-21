@@ -209,7 +209,7 @@ export function PlaceHubLandingPage() {
       </section>
     </main>
     <footer className="ph-footer"><div className="ph-container ph-footer-inner">
-      <a className="ph-logo" href="#inicio"><PlaceHubBrand /></a>
+      <a className="ph-logo" href="#inicio"><PlaceHubBrand variant="vertical" /></a>
       <span>© {new Date().getFullYear()} PlaceHub</span>
       <a href="#inicio">Voltar ao topo <ChevronRight size={15} /></a>
     </div></footer>

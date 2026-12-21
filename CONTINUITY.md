@@ -1,5 +1,11 @@
 # Continuidade — onde paramos
 
+## Imagens da marca PlaceHub
+
+- Integradas as versões horizontal, vertical e símbolo fornecidas. Cabeçalhos usam a horizontal, o rodapé da apresentação usa a vertical e a aba do navegador usa o símbolo.
+- Imagens preparadas com transparência e otimizadas para a web. Identidades das imobiliárias preservadas. Sem publicação.
+- Build e lint dos arquivos alterados aprovados. O lint global aponta três declarações duplicadas preexistentes em funções do Supabase, fora desta entrega.
+
 ## Acabamento da apresentação
 
 - Títulos e componentes alinhados ao azul e verde Place Hub. Entradas por rolagem, interações dos cartões, iluminação sutil e progresso de leitura adicionados.

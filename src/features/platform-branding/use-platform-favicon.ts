@@ -2,8 +2,8 @@ import { useEffect } from 'react'
 import { platformBrandingAssetUrl } from './api'
 import { usesCustomPlatformBrand } from './brand-mode'
 
-const DEFAULT_HREF = '/favicon.svg'
-const DEFAULT_TYPE = 'image/svg+xml'
+const DEFAULT_HREF = '/placehub-symbol.png'
+const DEFAULT_TYPE = 'image/png'
 
 const MIME_BY_EXT: Record<string, string> = {
   ico: 'image/x-icon',

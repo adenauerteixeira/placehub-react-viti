@@ -1,12 +1,9 @@
-# Identidade visual Place Hub
+# Identidade visual PlaceHub
 
-As imagens nesta pasta preservam as referências apresentadas na conversa “Definir identidade visual do Place Hub”.
+Referências fornecidas para a marca PlaceHub.
 
-- Horizontal — referência principal para cabeçalhos.
-- Vertical — referência institucional.
-- Símbolo — duas estruturas angulares encaixadas, com bases abertas.
-- Azul de referência — #17447E.
-- Verde de referência — #00B989.
-- Branco — #FFFFFF.
+- `referencia-horizontal.png` — cabeçalhos da plataforma.
+- `referencia-vertical.png` — versão institucional.
+- `referencia-simbolo.png` — símbolo com transparência.
 
-Os SVGs em public foram traçados a partir da referência raster para uso plano. A geometria e a tipografia ainda podem ser conferidas contra um arquivo vetorial mestre quando ele estiver disponível. As imagens de referência mantêm o acabamento original.
+As versões para a web ficam em `public/placehub-horizontal.webp`, `public/placehub-vertical.webp` e `public/placehub-symbol.png`. As versões horizontal e vertical foram recortadas e tiveram o fundo removido para uso nas interfaces. Os arquivos originais permanecem nesta pasta.

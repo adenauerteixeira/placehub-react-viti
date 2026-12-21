@@ -1,10 +1,13 @@
-.placehub-brand { display: inline-flex; align-items: center; gap: 9px; min-width: 0; white-space: nowrap; }
-.placehub-brand img { display: block; height: 34px; width: 34px; max-width: 130px; object-fit: contain; }
-.placehub-brand strong { font-size: 20px; font-weight: 750; letter-spacing: -.045em; line-height: 1; }
+.placehub-brand { display: inline-flex; align-items: center; min-width: 0; flex-shrink: 0; }
+.placehub-brand img { display: block; width: 142px; height: 42px; object-fit: contain; }
+.placehub-brand-vertical img { width: 90px; height: 70px; }
+.dark .placehub-brand, .ph-landing .placehub-brand {
+  background: #fff;
+  padding: 4px 8px;
+  border-radius: 8px;
+}
 @media (max-width: 480px) {
-  .placehub-brand { gap: 6px; }
-  .placehub-brand img { height: 29px; }
-  .placehub-brand strong { font-size: 18px; }
+  .placehub-brand-horizontal img { width: 115px; height: 34px; }
 }
 
 /* A identidade da plataforma permanece isolada dos temas das imobiliárias. */
@@ -48,7 +51,3 @@
 .platform-login .login-form-content [data-slot="input"]:focus-visible {
   outline-color: #16835d66;
 }
-.placehub-place { color: #17447e; }
-.placehub-hub { color: #00b989; }
-.dark .placehub-place, .ph-landing .placehub-place { color: #fff; }
-.placehub-brand strong { font-family: Arial, Helvetica, sans-serif; font-weight: 700; letter-spacing: -.035em; }

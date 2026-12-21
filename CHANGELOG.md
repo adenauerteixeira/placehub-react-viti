@@ -2,6 +2,8 @@
 
 ## Não lançado
 
+- Aplicadas as imagens oficiais da marca PlaceHub na apresentação, no login, no console e no ícone do navegador.
+
 - Harmonizada a apresentação com as cores Place Hub e adicionados efeitos de entrada, interação e progresso de leitura.
 
 
