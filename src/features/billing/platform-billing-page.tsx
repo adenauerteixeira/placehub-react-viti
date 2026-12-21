@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { ReceiptText } from 'lucide-react'
+import './billing-directory.css'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
@@ -30,9 +32,14 @@ export function PlatformBillingPage() {
   if (catalog.isLoading) return <Skeleton className="h-48 w-full" />
   if (catalog.isError || !catalog.data) return <ErrorState onRetry={() => void catalog.refetch()} />
   const { plans, tenants, subscriptions, events } = catalog.data
-  return <div className="flex flex-col gap-5">
-    <div><h1 className="text-2xl font-semibold">Cobranças da plataforma</h1>
-      <p className="text-sm text-muted-foreground">Planos, contratos e recebimentos das imobiliárias.</p></div>
+  return <div className="tenant-directory billing-directory flex flex-col gap-6">
+    <section className="tenant-directory-hero">
+      <div className="tenant-directory-heading">
+        <span className="tenant-eyebrow"><ReceiptText size={15} aria-hidden="true" /> Console da plataforma</span>
+        <h1>Cobranças</h1>
+        <p>Gerencie planos, contratos e recebimentos das imobiliárias.</p>
+      </div>
+    </section>
     <Tabs defaultValue="invoices">
       <TabsList className="h-auto flex-wrap">
         <TabsTrigger value="invoices">Cobranças</TabsTrigger><TabsTrigger value="contracts">Contratos</TabsTrigger>

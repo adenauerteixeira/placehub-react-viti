@@ -11,11 +11,13 @@ import type { Profile } from '@/features/auth/use-profile'
 import { PlaceHubBrand } from '@/features/platform-branding/placehub-brand'
 import { AppVersion } from '@/components/app-version'
 import './platform-menu.css'
+import './tenants-list-page.css'
 
 export function PlatformLayout({ profile }: { profile: Profile }) {
   const { user } = useAuth()
   const location = useLocation()
   const isSecondaryPage = location.pathname !== '/tenants'
+  const directoryStyle = location.pathname === '/tenants' || location.pathname === '/cobrancas'
   const adminItems = [
     { to: '/branding', label: 'Identidade visual', icon: Palette, description: 'Marca e apresentação da plataforma' },
     { to: '/platform-users', label: 'Usuários da plataforma', icon: UsersRound, description: 'Acessos e administradores' },
@@ -31,11 +33,11 @@ export function PlatformLayout({ profile }: { profile: Profile }) {
   return (
     <AppShell
       headerClassName="platform-console-header"
-      mainClassName={!isSecondaryPage ? 'tenant-directory-main' : undefined}
+      mainClassName={directoryStyle ? 'tenant-directory-main' : undefined}
       header={
         <>
-          <div className="flex items-center gap-5">
-            <MobileNav entries={mobileEntries} title="Console PlaceHub" premium />
+          <div className="platform-header-start flex items-center gap-5">
+            <div className="platform-mobile-nav"><MobileNav entries={mobileEntries} title="Console PlaceHub" premium /></div>
             <div className="flex items-center gap-2.5">
               <span className="brand-version-lockup"><PlaceHubBrand /><AppVersion /></span>
               <span className="platform-console-label">Console</span>
@@ -64,13 +66,15 @@ export function PlatformLayout({ profile }: { profile: Profile }) {
               </DropdownMenu>
             </nav>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="platform-header-actions flex items-center gap-2">
             <ThemeToggle className="platform-theme-toggle" />
             <UserMenu name={profile.full_name} email={user?.email} platform />
           </div>
         </>
       }
-      footer={<AppFooter className={!isSecondaryPage ? 'tenant-directory-footer' : undefined}>PlaceHub</AppFooter>}
+      footer={<AppFooter className={cn('platform-footer', directoryStyle && 'tenant-directory-footer')}>
+        <span className="platform-footer-line">© {new Date().getFullYear()} <span className="platform-footer-brand"><PlaceHubBrand /></span><span className="platform-footer-tagline">— Conectando imóveis, corretores e oportunidades.</span></span>
+      </AppFooter>}
     >
       <div className="flex flex-col gap-4">
         {isSecondaryPage && (

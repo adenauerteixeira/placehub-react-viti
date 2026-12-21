@@ -166,3 +166,44 @@
 .brand-version-lockup .app-version { margin-left: 0; margin-bottom: 2px; }
 .platform-console-label { display: none; }
 }
+
+/* Mantém a conta acessível enquanto o cabeçalho reduz a largura. */
+.platform-header-start, .platform-header-actions { min-width: 0; }
+.platform-header-actions, .platform-header-start .brand-version-lockup { flex-shrink: 0; }
+.platform-mobile-nav { display: none; }
+.platform-account-trigger { flex-shrink: 0; }
+
+.platform-footer-line {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .35rem;
+  line-height: 1.25;
+}
+.platform-footer-brand .placehub-brand { gap: .3rem; }
+.platform-footer-brand .placehub-brand img { height: 19px; max-width: 65px; }
+.platform-footer-brand .placehub-brand strong { font-size: .875rem; letter-spacing: -.035em; }
+.platform-footer-tagline { color: inherit; }
+
+@media (max-width: 1100px) {
+  .platform-console-label { display: none; }
+  .platform-header-start { gap: .75rem; }
+  .platform-console-nav { gap: .15rem; }
+  .platform-console-nav .platform-nav-trigger { padding-inline: .6rem; }
+  .platform-account-trigger { padding: .25rem .4rem; border-radius: .75rem; gap: .25rem; }
+  .platform-account-trigger > span:not([data-slot="avatar"]) { display: none; }
+  .platform-account-trigger > svg { display: block; }
+}
+
+@media (max-width: 850px) {
+  .platform-console-nav { display: none; }
+  .platform-mobile-nav { display: block; flex-shrink: 0; }
+  .platform-mobile-nav button[aria-label="Abrir menu"] { display: inline-flex; }
+  .platform-console-header > div { gap: .5rem; }
+  .platform-header-start { gap: .35rem; }
+}
+
+@media (max-width: 480px) {
+  .platform-footer-line { flex-wrap: wrap; gap: .15rem .3rem; }
+  .platform-footer-tagline { flex-basis: 100%; font-size: .65rem; }
+}

@@ -1,5 +1,12 @@
 # Continuidade — onde paramos
 
+## Ajustes visuais de Cobranças · 2026-12-20
+
+- Aplicada a identidade do diretório de Imobiliárias, com menu de conta responsivo e rodapé institucional do console.
+- Build e lint dos componentes alterados passaram. Renderização conferida com Playwright e Supabase simulado em 1400, 900 e 390 pixels, nos temas escuro e claro.
+- Nenhuma alteração no banco ou publicação realizada.
+
+
 ## Cobranças de tenants · 2026-12-20
 
 - Implementação local na branch codex/cobrancas-tenants. Consulte COBRANCAS-TENANTS.md para operação e limites.

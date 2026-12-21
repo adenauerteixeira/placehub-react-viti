@@ -2,6 +2,12 @@
 
 ## Não lançado
 
+### Aparência do console
+
+- Cobranças adota a paleta, o cabeçalho e os efeitos visuais de Imobiliárias.
+- O menu da conta usa avatar e chevron em larguras menores. O rodapé exibe ano atual e logomarca PlaceHub.
+
+
 ### Cobranças de tenants
 
 - Adicionados planos, contratos, geração mensal, Pix local, baixa manual e auditoria no React + Supabase.
