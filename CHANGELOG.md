@@ -2,6 +2,8 @@
 
 ## Não lançado
 
+- Ajustada a capa móvel com texto sobre a imagem e três áreas da plataforma em uma faixa compacta.
+
 - Adicionados links de interesse por plano e contato comercial direto pelo WhatsApp na apresentação. Simplificada a chamada inicial para explorar planos.
 
 - Expandida a logo transparente PlaceHub ao login, console e rodapés, com sombra clara e ajuste para celular.

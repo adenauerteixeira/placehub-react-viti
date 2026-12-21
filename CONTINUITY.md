@@ -1,5 +1,10 @@
 # Continuidade — onde paramos
 
+## Capa da apresentação no celular
+
+- A imagem fica integrada ao fundo da capa, com gradientes para leitura. Vitrine de imóveis, Relacionamento e Gestão integrada aparecem em três colunas compactas. O desktop permanece com o layout existente.
+- Prévia conferida em 320, 390, 600 e 1024 pixels, sem rolagem horizontal. Sem publicação.
+
 ## Contato comercial na apresentação
 
 - Cada plano oferece Tenho interesse com mensagem pré-preenchida para o WhatsApp comercial +55 62 98210-7150. A seção final oferece contato geral. Removida a chamada Conhecer a plataforma.

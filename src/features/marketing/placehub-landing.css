@@ -138,16 +138,15 @@
   .ph-mobile-access { display: inline-flex !important; justify-content: start; color: var(--ph-highlight) !important; }
 
 
-  .ph-hero { display: flex; flex-direction: column-reverse; }
-  .ph-hero-inner { min-height: 0; padding-block: 40px 0; }
+  .ph-hero { display: block; }
+  .ph-hero-inner { min-height: clamp(470px, 66svh, 610px); padding-block: 34px 100px; align-items: start; }
   .ph-hero-copy { width: 100%; }
-  .ph-hero h1 { font-size: clamp(2.5rem, 10vw, 3.6rem); margin-block: 20px 14px; }
+  .ph-hero h1 { font-size: clamp(1.95rem, 8.5vw, 3rem); margin-block: 20px 14px; }
   .ph-hero-description { font-size: .96rem; line-height: 1.65; }
   .ph-hero-actions { gap: 12px 18px; margin-top: 22px; }
-  .ph-hero-art { position: relative; inset: auto; width: 100%; height: auto; aspect-ratio: 1.75; opacity: 1;  }
-  .ph-pillar-inner { grid-template-columns: 1fr; padding-block: 8px; }
-  .ph-pillar { min-height: 42px; justify-content: start; }
-  .ph-pillar + .ph-pillar { border-left: 0; border-top: 1px solid color-mix(in srgb, var(--ph-white) 9%, transparent); }
+  .ph-pillar-inner { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ph-pillar { min-height: 76px; flex-direction: column; gap: 5px; padding: 10px 4px; text-align: center; font-size: .72rem; line-height: 1.3; }
+  .ph-pillar + .ph-pillar { border-left: 1px solid color-mix(in srgb, var(--ph-white) 13%, transparent); }
   .ph-feature-grid, .ph-plan-grid, .ph-steps { grid-template-columns: 1fr; }
   .ph-feature { min-height: auto; }
   .ph-feature-top { margin-bottom: 14px; }
@@ -332,9 +331,17 @@
   background: linear-gradient(90deg, var(--ph-deep) 0%, color-mix(in srgb, var(--ph-deep) 88%, transparent) 25%, transparent 55%);
 }
 @media (max-width: 600px) {
-  .ph-landing .ph-hero-art { inset: auto; }
-  .ph-landing .ph-hero-art::before { background-size: cover; background-position: center; }
-  .ph-landing .ph-hero-art::after { background: linear-gradient(180deg, var(--ph-deep), transparent 30%); }
+  .ph-landing .ph-hero-art { inset: 0; width: 100%; height: 100%; opacity: 1; }
+  .ph-landing .ph-hero-art::before {
+    background-size: auto 65%;
+    background-position: right bottom;
+    mask-image: linear-gradient(180deg, transparent 34%, black 54%);
+  }
+  .ph-landing .ph-hero-art::after {
+    background:
+      linear-gradient(90deg, color-mix(in srgb, var(--ph-deep) 45%, transparent), transparent 68%),
+      linear-gradient(180deg, var(--ph-deep) 0%, color-mix(in srgb, var(--ph-deep) 88%, transparent) 39%, transparent 78%);
+  }
 }
 @media (hover: hover) and (pointer: fine) {
   .ph-landing .ph-feature:hover, .ph-landing .ph-diff-card:hover, .ph-landing .ph-plan:hover {
