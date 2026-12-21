@@ -2,6 +2,9 @@
 
 ## Não lançado
 
+- Reorganizada a apresentação institucional em seções com navegação e área dedicada aos diferenciais, preservando a imagem e os preços.
+
+
 - Adicionada rota local /apresentacao para prévia com o certificado localhost.
 
 - Criada apresentação institucional do PlaceHub com identidade visual própria e integração do domínio www. Domínio vinculado na Vercel.

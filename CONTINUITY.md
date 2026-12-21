@@ -1,5 +1,12 @@
 # Continuidade — onde paramos
 
+## Estrutura da apresentação
+
+- Seções de desktop ocupam a área útil da tela, com navegação para o próximo assunto. Em telas menores, o conteúdo segue o fluxo natural.
+- Diferenciais têm seção própria. A imagem e a exibição de preços foram preservadas.
+- Build, lint, 58 testes e navegação em navegador em 1850, 1440 e 390 pixels aprovados. Sem publicação ou alteração de banco.
+
+
 ## Prévia local institucional
 
 - Corrigido acesso local para https://localhost:5174/apresentacao, coberto pelo certificado existente. Testado em navegador com TLS validado. Build e lint aprovados.
