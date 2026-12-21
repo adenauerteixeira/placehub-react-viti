@@ -14,7 +14,7 @@ try {
     Start-Sleep -Seconds 1
   }
   if (-not $ready) { throw 'PostgreSQL não iniciou.' }
-  $files = @('scripts/test-billing-postgres-bootstrap.sql', 'supabase/migrations/20261220130000_tenant_billing.sql', 'supabase/tests/tenant_billing.sql', 'supabase/migrations/20261220140000_billing_plan_details.sql', 'supabase/tests/billing_plan_details.sql')
+  $files = @('scripts/test-billing-postgres-bootstrap.sql', 'supabase/migrations/20261220130000_tenant_billing.sql', 'supabase/tests/tenant_billing.sql', 'supabase/migrations/20261220140000_billing_plan_details.sql', 'supabase/tests/billing_plan_details.sql', 'supabase/migrations/20261220150000_billing_delete_plan.sql', 'supabase/tests/billing_delete_plan.sql')
   foreach ($file in $files) {
     & $docker cp (Join-Path $root $file) "${id}:/tmp/billing-test.sql"
     if ($LASTEXITCODE -ne 0) { throw 'Falha ao copiar SQL.' }

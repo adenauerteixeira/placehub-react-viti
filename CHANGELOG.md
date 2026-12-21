@@ -2,6 +2,8 @@
 
 ## Não lançado
 
+- Reorganizado o catálogo de planos em tabela com cadastro em janela, ações de disponibilidade e exclusão protegida.
+
 - Migration 20261220140000 aplicada no Supabase de produção. Verificadas permissões e preservação dos planos.
 
 - Adicionados descrição e itens incluídos e excluídos ao cadastro e à edição dos planos.

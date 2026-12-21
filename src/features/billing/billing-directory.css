@@ -101,3 +101,113 @@
     font-size: .8rem;
   }
 }
+
+/* Catálogo comercial */
+.plan-catalog {
+  border: 1px solid var(--directory-border);
+  border-radius: 1.4rem;
+  background: var(--directory-surface);
+  box-shadow: 0 12px 32px #101e3210;
+  overflow: hidden;
+}
+.plan-catalog-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(1rem, 2.2vw, 1.75rem);
+  padding-bottom: .65rem;
+}
+.plan-catalog-heading, .plan-name-cell { display: flex; align-items: center; gap: .85rem; }
+.plan-catalog-icon, .plan-monogram {
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: var(--directory-gold-text);
+  background: var(--directory-gold-soft);
+  border: 1px solid color-mix(in srgb, var(--directory-gold) 38%, transparent);
+}
+.plan-catalog-icon { width: 3.1rem; height: 3.1rem; border-radius: 1rem; }
+.plan-catalog-eyebrow {
+  color: var(--directory-gold-text);
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.plan-catalog-heading h2 { font-size: clamp(1.25rem, 2vw, 1.65rem); font-weight: 700; letter-spacing: -.045em; }
+.plan-catalog-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .6rem;
+  padding: 0 clamp(1rem, 2.2vw, 1.75rem) 1.4rem;
+  color: var(--directory-muted);
+  font-size: .875rem;
+}
+.plan-catalog-meta span, .plan-status {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  font-size: .75rem;
+  font-weight: 600;
+}
+.plan-catalog-meta span { border: 1px solid var(--directory-border); padding: .3rem .65rem; }
+.plan-catalog-meta i { width: .45rem; height: .45rem; border-radius: 50%; background: #42ad87; }
+.plan-table-wrap { padding: 0 clamp(.7rem, 2.2vw, 1.75rem) clamp(1rem, 2.2vw, 1.75rem); }
+.plan-table-wrap [data-slot="table-container"] { border: 1px solid var(--directory-border); border-radius: 1rem; }
+.plan-table { min-width: 760px; }
+.plan-table [data-slot="table-header"] { background: var(--directory-soft); }
+.plan-table [data-slot="table-head"] {
+  padding: .8rem .9rem;
+  color: var(--directory-muted);
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .055em;
+  text-transform: uppercase;
+}
+.plan-table [data-slot="table-cell"] { padding: 1rem .9rem; }
+.plan-table [data-slot="table-row"] { border-color: var(--directory-border); }
+.plan-table [data-slot="table-body"] [data-slot="table-row"]:hover { background: var(--directory-soft); }
+.plan-name-cell { min-width: 10rem; }
+.plan-monogram { width: 2.5rem; height: 2.5rem; border-radius: .8rem; font-size: 1rem; font-weight: 700; }
+.plan-name-cell strong, .plan-table strong { color: var(--directory-ink); }
+.plan-name-cell small {
+  display: -webkit-box;
+  max-width: 14rem;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  white-space: normal;
+  color: var(--directory-muted);
+  font-size: .75rem;
+}
+.plan-period { display: block; color: var(--directory-muted); font-size: .72rem; margin-top: .15rem; }
+.plan-status { padding: .3rem .6rem; border: 1px solid var(--directory-border); }
+.plan-status.is-active { color: #48b791; background: #36a47e16; border-color: #36a47e45; }
+.plan-status.is-inactive { color: var(--directory-muted); background: var(--directory-soft); }
+.plan-benefit-link { color: var(--directory-gold-text); text-decoration: underline; text-underline-offset: 3px; font-size: .8rem; }
+.plan-delete:hover:not(:disabled) { color: #e46a70 !important; border-color: #e46a7080 !important; background: #e46a7015 !important; }
+.plan-empty { text-align: center; color: var(--directory-muted); }
+.plan-table [data-slot="table-body"] [data-slot="table-row"]:not(:last-child) {
+  border-bottom: 1px solid var(--directory-border);
+}
+.plan-table [data-slot="table-cell"] [data-slot="button"] {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: .7rem;
+}
+.plan-table [data-slot="table-cell"] [data-slot="button"]:hover:not(:disabled) {
+  border-color: var(--directory-gold);
+  background: var(--directory-gold-soft);
+  color: var(--directory-gold-text);
+}
+.plan-table [data-slot="table-cell"] .plan-delete:hover:not(:disabled) {
+  color: #e46a70 !important;
+  border-color: #e46a7080 !important;
+  background: #e46a7015 !important;
+}

@@ -1,5 +1,10 @@
 # Continuidade — onde paramos
 
+## Catálogo de planos em tabela
+
+- Aba Planos redesenhada com tabela, status, ações e janela de cadastro. Exclusão protegida para planos sem vínculos ou histórico.
+- Build, lint, testes SQL isolados e prévia em navegador aprovados. Migration 20261220150000 e frontend permanecem locais, aguardando autorização para produção.
+
 ## Detalhes dos planos
 
 - Cadastro e edição local de descrição, itens incluídos e itens excluídos. Planos existentes mantêm os valores e contratos.
