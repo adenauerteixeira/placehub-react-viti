@@ -1,5 +1,9 @@
 # Continuidade — onde paramos
 
+## Prévia local institucional
+
+- Corrigido acesso local para https://localhost:5174/apresentacao, coberto pelo certificado existente. Testado em navegador com TLS validado. Build e lint aprovados.
+
 ## Apresentação institucional PlaceHub
 
 - Criada página institucional responsiva com identidade azul e dourada, maquete digital original, plataforma, diferenciais, etapas e planos.

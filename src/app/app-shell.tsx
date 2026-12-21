@@ -67,7 +67,10 @@ const TenantUsersPage = lazy(async () => ({ default: (await import('@/features/t
 export function AppShell() {
   const { loading } = useAuth()
   const context = resolveSubdomainContext()
-  if (context.kind === 'marketing') return <PlaceHubLandingPage />
+  const localMarketingPreview = import.meta.env.DEV
+    && ['localhost', '127.0.0.1'].includes(window.location.hostname)
+    && window.location.pathname.replace(/\/$/, '') === '/apresentacao'
+  if (localMarketingPreview || context.kind === 'marketing') return <PlaceHubLandingPage />
   if (loading) return <FullscreenSpinner />
 
   if (context.kind === 'tenant') return <TenantApp slug={context.slug} />
