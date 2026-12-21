@@ -107,7 +107,7 @@ export function PlaceHubLandingPage() {
     <header className="ph-header">
       <div className="ph-header-inner">
         <a className="ph-logo ph-header-logo" href="#inicio" aria-label="PlaceHub, início">
-          <img src="/placehub-header-logo.png" alt="" width="900" height="256" />
+          <PlaceHubBrand />
         </a>
         <nav className={'ph-nav' + (menuOpen ? ' is-open' : '')} aria-label="Navegação principal">
           {navigation.map(([href, label]) => <a key={href} href={href} aria-current={activeSection === href.slice(1) ? 'location' : undefined} onClick={() => setMenuOpen(false)}>{label}</a>)}
@@ -234,7 +234,7 @@ export function PlaceHubLandingPage() {
       </section>
     </main>
     <footer className="ph-footer"><div className="ph-container ph-footer-inner">
-      <a className="ph-logo" href="#inicio"><PlaceHubBrand variant="vertical" /></a>
+      <a className="ph-logo" href="#inicio"><PlaceHubBrand /></a>
       <span>© {new Date().getFullYear()} PlaceHub</span>
       <a href="#inicio">Voltar ao topo <ChevronRight size={15} /></a>
     </div></footer>

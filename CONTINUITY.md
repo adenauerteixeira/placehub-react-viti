@@ -1,5 +1,10 @@
 # Continuidade — onde paramos
 
+## Logo transparente em toda a plataforma
+
+- A logo aprovada no cabeçalho passou a ser usada pelo componente compartilhado, no login, no console e nos rodapés da apresentação. Logos próprias das imobiliárias e configuração de marca personalizada preservadas.
+- Build e lint dos arquivos alterados aprovados. Conferidas prévias do login claro e escuro e do rodapé móvel. Sem publicação.
+
 ## Logo do cabeçalho
 
 - Aplicada a imagem transparente no cabeçalho da apresentação com sombra clara. No celular, ampliada a logo e reduzido o desfoque da sombra para melhorar a leitura de Hub.

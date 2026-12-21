@@ -456,23 +456,11 @@
     opacity: .14;
   }
 }
-/* Logo transparente no cabeçalho institucional. */
-.ph-landing .ph-header-logo img {
-  display: block;
-  width: clamp(150px, 14vw, 190px);
-  height: auto;
-  filter: drop-shadow(0 0 2px rgb(255 255 255 / .95))
-    drop-shadow(0 0 8px rgb(255 255 255 / .58));
-}
+/* Dimensões da marca no cabeçalho institucional. */
+.ph-landing .ph-header-logo .placehub-brand-default img { width: clamp(150px, 14vw, 190px); }
 @media (max-width: 600px) {
-  .ph-landing .ph-header-logo img {
-    width: 168px;
-    filter: brightness(1.12) contrast(1.06)
-      drop-shadow(0 0 1px rgb(255 255 255 / .9))
-      drop-shadow(0 0 4px rgb(255 255 255 / .38));
-  }
+  .ph-landing .ph-header-logo .placehub-brand-default img { width: 168px; }
 }
-
 @media (max-width: 360px) {
-  .ph-landing .ph-header-logo img { width: 154px; }
+  .ph-landing .ph-header-logo .placehub-brand-default img { width: 154px; }
 }

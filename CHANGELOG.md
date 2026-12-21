@@ -2,6 +2,8 @@
 
 ## Não lançado
 
+- Expandida a logo transparente PlaceHub ao login, console e rodapés, com sombra clara e ajuste para celular.
+
 - Aplicada a logo transparente ao cabeçalho institucional, com maior definição em celulares.
 
 - Enriquecida toda a apresentação com ilustrações da marca e cartões expansíveis. Planos exibem benefícios e limites do catálogo comercial.

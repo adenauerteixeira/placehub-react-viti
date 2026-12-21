@@ -4,11 +4,11 @@ import './placehub-brand.css'
 
 import { usesCustomPlatformBrand } from './brand-mode'
 
-export function PlaceHubBrand({ variant = 'horizontal' }: { variant?: 'horizontal' | 'vertical' }) {
+export function PlaceHubBrand() {
   const { resolvedTheme } = useTheme()
-  const dark = resolvedTheme === 'dark'
-  const customLogo = usePlatformLogoUrl(dark)
-  return <span className={`placehub-brand placehub-brand-${variant}`}>
-    <img src={usesCustomPlatformBrand && customLogo ? customLogo : `/placehub-${variant}.webp`} alt="PlaceHub" />
+  const customLogo = usePlatformLogoUrl(resolvedTheme === 'dark')
+  const useCustomLogo = usesCustomPlatformBrand && !!customLogo
+  return <span className={'placehub-brand ' + (useCustomLogo ? 'placehub-brand-custom' : 'placehub-brand-default')}>
+    <img src={useCustomLogo ? customLogo : '/placehub-header-logo.png'} alt="PlaceHub" />
   </span>
 }

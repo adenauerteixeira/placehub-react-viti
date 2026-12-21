@@ -180,7 +180,8 @@
   gap: .35rem;
   line-height: 1.25;
 }
-.platform-footer-brand .placehub-brand img { width: 92px; height: 27px; }
+.platform-footer-brand .placehub-brand-default img { width: 112px; height: auto; }
+.platform-footer-brand .placehub-brand-custom img { width: 92px; height: 27px; }
 
 @media (max-width: 1100px) {
   .platform-console-label { display: none; }
