@@ -1,11 +1,21 @@
 import { useEffect, useState } from 'react'
-import { ArrowDown, ArrowRight, ArrowUpRight, BarChart3, Building2, Check, ChevronRight, CircleUserRound, LayoutDashboard, Menu, MessageSquare, Network, PanelsTopLeft, X } from 'lucide-react'
+import { ArrowDown, ArrowRight, ArrowUpRight, BarChart3, Building2, Check, ChevronRight, CircleUserRound, LayoutDashboard, Menu, MessageCircle, MessageSquare, Network, PanelsTopLeft, X } from 'lucide-react'
 import { platformUrl } from '@/lib/subdomain'
+import { whatsappUrl } from '@/lib/whatsapp'
 import { PlaceHubBrand } from '@/features/platform-branding/placehub-brand'
 import { PlaceHubIllustration, type IllustrationKind } from './placehub-illustration'
 import { commercialPlans } from './placehub-commercial-catalog'
 import './placehub-landing.css'
 import './placehub-motion.css'
+
+const salesWhatsApp = '5562982107150'
+
+function salesContactUrl(plan?: string) {
+  const message = plan
+    ? 'Olá! Tenho interesse no plano ' + plan + ' do PlaceHub. Gostaria de saber como aderir.'
+    : 'Olá! Conheci o PlaceHub e gostaria de saber mais sobre a plataforma.'
+  return whatsappUrl(salesWhatsApp, message)
+}
 
 const navigation = [
   ['#plataforma', 'Plataforma'], ['#diferenciais', 'Diferenciais'], ['#como-funciona', 'Como funciona'], ['#planos', 'Planos'],
@@ -129,8 +139,7 @@ export function PlaceHubLandingPage() {
             <h1>Imobiliárias conectadas.<br /><em>Negócios em movimento.</em></h1>
             <p className="ph-hero-description">O PlaceHub reúne vitrine de imóveis, relacionamento e gestão comercial em uma central digital para imobiliárias.</p>
             <div className="ph-hero-actions">
-              <a className="ph-primary" href="#plataforma">Conhecer a plataforma <ArrowRight size={18} /></a>
-              <a className="ph-text-link" href="#planos">Explorar planos <ArrowDown size={16} /></a>
+              <a className="ph-primary" href="#planos">Explorar planos <ArrowDown size={18} /></a>
             </div>
           </div>
         </div>
@@ -218,10 +227,14 @@ export function PlaceHubLandingPage() {
                 <summary aria-label={'Ver limites do plano ' + plan.name}>Ver limites do plano <ArrowRight size={15} aria-hidden="true" /></summary>
                 <ul className="ph-plan-limits">{plan.excluded.map(item => <li key={item}>{item}</li>)}</ul>
               </details>
+              <a className="ph-plan-contact" href={salesContactUrl(plan.name)} target="_blank" rel="noopener noreferrer"
+                aria-label={'Tenho interesse no plano ' + plan.name + ' pelo WhatsApp'}>
+                <MessageCircle size={17} aria-hidden="true" /> Tenho interesse
+              </a>
             </article>)}
           </div>
           <p className="ph-pricing-note">As cotas e os recursos comerciais previstos dependem de habilitação operacional.</p>
-          <SectionNext number="04" href="#acesso" label="Acessar plataforma" />
+          <SectionNext number="04" href="#acesso" label="Falar com a equipe" />
         </div>
       </section>
 
@@ -229,7 +242,9 @@ export function PlaceHubLandingPage() {
         <SectionArt kind="access" />
         <div className="ph-container ph-final-inner">
           <div><p className="ph-kicker">PlaceHub</p><h2>Sua imobiliária em uma central conectada.</h2></div>
-          <a className="ph-primary" href={login}>Acessar plataforma <ArrowUpRight size={18} /></a>
+          <a className="ph-primary" href={salesContactUrl()} target="_blank" rel="noopener noreferrer">
+            Falar pelo WhatsApp <MessageCircle size={18} aria-hidden="true" />
+          </a>
         </div>
       </section>
     </main>

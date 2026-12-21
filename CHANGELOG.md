@@ -2,6 +2,8 @@
 
 ## Não lançado
 
+- Adicionados links de interesse por plano e contato comercial direto pelo WhatsApp na apresentação. Simplificada a chamada inicial para explorar planos.
+
 - Expandida a logo transparente PlaceHub ao login, console e rodapés, com sombra clara e ajuste para celular.
 
 - Aplicada a logo transparente ao cabeçalho institucional, com maior definição em celulares.

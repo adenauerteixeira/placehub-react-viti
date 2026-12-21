@@ -464,3 +464,24 @@
 @media (max-width: 360px) {
   .ph-landing .ph-header-logo .placehub-brand-default img { width: 154px; }
 }
+
+/* Contato comercial dos planos */
+.ph-landing .ph-plan .ph-card-more:not([open]) summary::after { content: none; }
+.ph-landing .ph-plan:has(.ph-card-more:not([open])) { cursor: auto; }
+.ph-plan-contact {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+  padding: 11px 16px;
+  border-radius: 999px;
+  background: var(--ph-blue);
+  color: white;
+  font-size: .88rem;
+  font-weight: 700;
+  transition: background .2s ease, transform .2s ease;
+}
+.ph-plan-contact:hover { background: var(--ph-navy); transform: translateY(-2px); }
+.ph-landing .ph-plan.is-recommended .ph-plan-contact { background: var(--ph-green); color: var(--ph-deep); }
+.ph-landing .ph-plan.is-recommended .ph-plan-contact:hover { background: var(--ph-green-ink); color: white; }

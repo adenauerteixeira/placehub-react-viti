@@ -1,5 +1,10 @@
 # Continuidade — onde paramos
 
+## Contato comercial na apresentação
+
+- Cada plano oferece Tenho interesse com mensagem pré-preenchida para o WhatsApp comercial +55 62 98210-7150. A seção final oferece contato geral. Removida a chamada Conhecer a plataforma.
+- Build e lint dos arquivos alterados aprovados. Links conferidos em desktop e celular, sem rolagem horizontal. Sem publicação.
+
 ## Logo transparente em toda a plataforma
 
 - A logo aprovada no cabeçalho passou a ser usada pelo componente compartilhado, no login, no console e nos rodapés da apresentação. Logos próprias das imobiliárias e configuração de marca personalizada preservadas.
