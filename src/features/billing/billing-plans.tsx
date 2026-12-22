@@ -8,6 +8,7 @@ import { useBillingSubmit, type BillingPlan, type Subscription } from './api'
 import { formatReais } from './billing-utils'
 import { nextPlanSort, sortPlans, type PlanSort, type PlanSortKey } from './plan-sort'
 import { UnpublishedLimitSettings } from './unpublished-limit-settings'
+import { isCourtesyPlan } from './courtesy-types'
 
 export function PlanCatalog({ plans, subscriptions }: { plans: BillingPlan[]; subscriptions: Subscription[] }) {
   const [sort, setSort] = useState<PlanSort>({ key: 'name', direction: 'asc' })
@@ -38,16 +39,24 @@ export function PlanCatalog({ plans, subscriptions }: { plans: BillingPlan[]; su
     </TableHead>
   }
   const active = plans.filter((plan) => plan.active).length
+  const courtesy = plans.find(isCourtesyPlan)
+  const premium = plans.find((plan) => plan.active && !isCourtesyPlan(plan) && plan.name.trim().toLowerCase() === 'premium')
   return <><UnpublishedLimitSettings /><section className="plan-catalog">
     <header className="plan-catalog-header">
       <div className="plan-catalog-heading">
         <span className="plan-catalog-icon"><Layers3 size={22} aria-hidden="true" /></span>
         <div><p className="plan-catalog-eyebrow">Catálogo comercial</p><h2>Planos da plataforma</h2></div>
       </div>
-      <Button asChild><Link to="/cobrancas/planos/novo"><Plus size={17} /> Adicionar plano</Link></Button>
+      <div className="flex flex-wrap gap-2">
+        {!courtesy && <Button variant="outline" disabled={pending || !premium} onClick={async () => {
+          if (await confirm({ title: 'Criar Cortesia Premium?', description: 'A cortesia terá mensalidade zero e herdará os benefícios do Premium.',
+            confirmLabel: 'Criar cortesia' })) await run('billing_create_premium_courtesy')
+        }}>Criar Cortesia Premium</Button>}
+        <Button asChild><Link to="/cobrancas/planos/novo"><Plus size={17} /> Adicionar plano</Link></Button>
+      </div>
     </header>
     <div className="plan-catalog-meta">
-      <p>Gerencie preços, benefícios e disponibilidade dos planos.</p>
+      <p>{!courtesy && !premium ? 'Habilite um plano chamado Premium para criar a cortesia.' : 'Gerencie preços, benefícios e disponibilidade dos planos.'}</p>
       <span><i /> {active} de {plans.length} disponíveis</span>
     </div>
     <div className="plan-table-wrap">
@@ -61,8 +70,8 @@ export function PlanCatalog({ plans, subscriptions }: { plans: BillingPlan[]; su
             const linked = subscriptions.some((subscription) => subscription.plan_id === plan.id)
             return <TableRow key={plan.id}>
               <TableCell><div className="plan-name-cell"><span className="plan-monogram">{plan.name.charAt(0).toLocaleUpperCase('pt-BR')}</span>
-                <div><strong>{plan.name}</strong>{plan.description && <small>{plan.description}</small>}</div></div></TableCell>
-              <TableCell><strong>{formatReais(plan.monthly_cents)}</strong><small className="plan-period">por mês</small></TableCell>
+                <div><strong>{plan.name}</strong>{isCourtesyPlan(plan) && <small>Cortesia · benefícios herdados</small>}{plan.description && <small>{plan.description}</small>}</div></div></TableCell>
+              <TableCell><strong>{isCourtesyPlan(plan) ? 'Isento' : formatReais(plan.monthly_cents)}</strong><small className="plan-period">por mês</small></TableCell>
               <TableCell><Link className="plan-benefit-link" to={'/cobrancas/planos/' + plan.id}>
                 {plan.included_items.length ? plan.included_items.length + ' incluídos' : 'Adicionar detalhes'}
               </Link>{plan.excluded_items.length > 0 && <small className="plan-period">{plan.excluded_items.length} excluídos</small>}</TableCell>

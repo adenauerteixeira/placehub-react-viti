@@ -25,6 +25,8 @@ const eventLabels: Record<string, string> = {
   unpublished_limit_saved: 'Limite de não publicados atualizado', plan_upgrade_applied: 'Upgrade aplicado',
   invoice_adjustment_applied: 'Diferença proporcional aplicada',
   receipt_submitted: 'Comprovante recebido', receipt_rejected: 'Comprovante recusado',
+  courtesy_created: 'Cortesia criada', courtesy_benefits_saved: 'Benefícios da cortesia salvos',
+  courtesy_granted: 'Cortesia ativada', courtesy_ended: 'Cortesia encerrada',
 }
 
 export function PlatformBillingPage() {

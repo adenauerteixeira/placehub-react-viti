@@ -10,11 +10,13 @@ import { formatBillingDate, formatReais, invoiceLabel, settingsPixCode, todayBra
 import { PixQr } from './pix-qr'
 import { usePaymentReceipts } from './payment-api'
 import { ReceiptPreview } from './receipt-preview'
+import { isCourtesyPlan } from './courtesy-types'
 
 export function SubscriptionForm({ tenants, plans, subscriptions }: {
   tenants: BillingTenant[]; plans: BillingPlan[]; subscriptions: Subscription[]
 }) {
   const [tenantId, setTenantId] = useState('')
+  const [planId, setPlanId] = useState('')
   const selected = tenantId || tenants[0]?.id || ''
   const subscription = subscriptions.find((s) => s.tenant_id === selected)
   const scheduled = subscription as (Subscription & { pending_plan_id?: string | null; pending_effective_date?: string | null }) | undefined
@@ -26,7 +28,15 @@ export function SubscriptionForm({ tenants, plans, subscriptions }: {
     const data = new FormData(e.currentTarget)
     const plan = plans.find((item) => item.id === data.get('plan'))
     const current = plans.find((item) => item.id === subscription?.plan_id)
-    if (plan && current && plan.id !== current.id) {
+    if (isCourtesyPlan(plan) && plan.id !== current?.id) {
+      if (!await confirm({ title: 'Ativar Cortesia Premium agora?',
+        description: 'A cortesia entra em vigor imediatamente e não gera novas mensalidades. Faturas já emitidas permanecem no histórico e podem ser canceladas manualmente em Cobranças.',
+        confirmLabel: 'Ativar cortesia' })) return
+    } else if (plan && isCourtesyPlan(current) && plan.id !== current.id) {
+      if (!await confirm({ title: 'Encerrar cortesia e ativar plano pago?',
+        description: 'O plano pago entra em vigor agora. O valor proporcional será incluído na próxima mensalidade. Revise antes as faturas já emitidas deste ciclo.',
+        confirmLabel: 'Ativar plano pago' })) return
+    } else if (plan && current && plan.id !== current.id) {
       if (plan.monthly_cents === current.monthly_cents) {
         toast.error('Os planos têm a mesma mensalidade. Revise os preços antes de alterar o contrato.')
         return
@@ -45,20 +55,22 @@ export function SubscriptionForm({ tenants, plans, subscriptions }: {
   }
   return <div className="space-y-3">
     <label className="grid max-w-md gap-1 text-sm">Imobiliária
-      <select className="rounded-lg border bg-background p-2" value={selected} onChange={(e) => setTenantId(e.target.value)}>
+      <select className="rounded-lg border bg-background p-2" value={selected} onChange={(e) => { setTenantId(e.target.value); setPlanId('') }}>
         {tenants.map((tenant) => <option key={tenant.id} value={tenant.id}>{tenant.name}</option>)}
       </select>
     </label>
     {selected && <form key={selected + ':' + subscription?.plan_id + ':' + subscription?.active + ':' + subscription?.next_due + ':' + scheduled?.pending_plan_id}
       onSubmit={submit} className="flex flex-wrap items-end gap-3">
       <label className="grid gap-1 text-sm">Plano
-        <select name="plan" required defaultValue={subscription?.plan_id ?? ''} className="rounded-lg border bg-background p-2">
+        <select name="plan" required value={planId || subscription?.plan_id || ''} onChange={(e) => setPlanId(e.target.value)} className="rounded-lg border bg-background p-2">
           <option value="" disabled>Selecione</option>
           {plans.filter((p) => p.active || p.id === subscription?.plan_id).map((plan) =>
-            <option key={plan.id} value={plan.id}>{plan.name} · {formatReais(plan.monthly_cents)}</option>)}
+            <option key={plan.id} value={plan.id}>{plan.name} · {isCourtesyPlan(plan) ? 'Isento' : formatReais(plan.monthly_cents)}</option>)}
         </select>
       </label>
-      {subscription ? <p className="text-sm">Próximo vencimento a gerar · {formatBillingDate(subscription.next_due)}</p> :
+      {isCourtesyPlan(plans.find((p) => p.id === (planId || subscription?.plan_id))) ?
+        <p className="text-sm text-muted-foreground">Sem novas mensalidades.</p> :
+        subscription ? <p className="text-sm">Próximo vencimento a gerar · {formatBillingDate(subscription.next_due)}</p> :
         <label className="grid gap-1 text-sm">Primeiro vencimento<Input name="due" type="date" min={todayBrazil()} required /></label>}
       <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="active" defaultChecked={subscription?.active ?? true} /> Ativo</label>
       <Button disabled={pending || !plans.length}>Salvar contrato</Button>
@@ -67,7 +79,7 @@ export function SubscriptionForm({ tenants, plans, subscriptions }: {
       <span>Downgrade para <strong>{scheduledPlan.name}</strong> em {formatBillingDate(scheduled.pending_effective_date)}.</span>
       <Button type="button" variant="outline" disabled={pending} onClick={() => void run('billing_cancel_scheduled_plan', { p_tenant: selected })}>Cancelar mudança</Button>
     </div>}
-    <p className="text-sm text-muted-foreground">Upgrades têm cobrança proporcional. Planos de menor mensalidade entram no próximo ciclo. Pausar interrompe novas cobranças.</p>
+    <p className="text-sm text-muted-foreground">A cortesia entra em vigor imediatamente. Outras reduções de mensalidade entram no próximo ciclo. Upgrades têm cobrança proporcional.</p>
   </div>
 }
 

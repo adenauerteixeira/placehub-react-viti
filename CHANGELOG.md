@@ -2,6 +2,8 @@
 
 ## Não lançado
 
+- Adicionado o plano Cortesia Premium, com isenção de mensalidade, benefícios herdados do Premium e ajustes configuráveis. A ativação em contratos existentes é imediata.
+
 - As migrations de benefícios dos planos e captação de leads foram aplicadas ao Supabase de produção. A publicação do frontend permanece separada.
 
 - A tela de Suporte identifica quando a estrutura do banco ainda precisa ser atualizada e orienta a administração da PlaceHub.

@@ -11,6 +11,8 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { supabase } from '@/lib/supabase'
 import { useBillingSubmit, type BillingPlan } from './api'
 import { formatReais, parseReais } from './billing-utils'
+import { isCourtesyPlan } from './courtesy-types'
+import { CourtesyPlanForm } from './courtesy-plan-form'
 import './plan-editor-page.css'
 
 const catalogPath = '/cobrancas?aba=planos'
@@ -33,7 +35,9 @@ export function PlanEditorPage() {
     {!isNew && plan.isLoading ? <Skeleton className="h-48 w-full" /> :
       !isNew && plan.isError ? <ErrorState onRetry={() => void plan.refetch()} /> :
       !isNew && !plan.data ? <p>Plano não encontrado.</p> :
-      <PlanEditorForm key={planId} plan={isNew ? undefined : plan.data ?? undefined} />}
+      isCourtesyPlan(plan.data ?? undefined) && !isNew ?
+        <CourtesyPlanForm key={planId} plan={plan.data!} /> :
+        <PlanEditorForm key={planId} plan={isNew ? undefined : plan.data ?? undefined} />}
   </div>
 }
 

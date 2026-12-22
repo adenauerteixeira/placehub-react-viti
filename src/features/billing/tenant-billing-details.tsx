@@ -25,7 +25,7 @@ export function ContractDetails({ plan, monthly }: { plan: TenantPlanLimits; mon
       <span className="ph-billing-badge"><BadgeCheck size={15} /> {plan.plan_name}</span>
     </header>
     <div className="ph-billing-table">
-      <DetailRow icon={CircleDollarSign} label="Mensalidade do plano" value={monthly === null ? 'Indisponível' : formatReais(monthly)} />
+      <DetailRow icon={CircleDollarSign} label="Mensalidade do plano" value={monthly === null ? 'Indisponível' : monthly === 0 ? 'Isento' : formatReais(monthly)} />
       <DetailRow icon={List} label="Anúncios ativos" value={plan.active_listing_limit ?? 'A definir'} />
       <DetailRow icon={Image} label="Fotos por anúncio" value={plan.photo_limit} />
       <DetailRow icon={Star} label="Destaques por mês" value={plan.monthly_feature_limit ?? 'A definir'} />
@@ -37,10 +37,11 @@ export function ContractDetails({ plan, monthly }: { plan: TenantPlanLimits; mon
 }
 
 export function PaymentDetailsPanel({ details, settings }: { details: TenantPaymentDetails; settings: PaymentSettings | null }) {
+  const courtesy = details.monthly_cents === 0
   const hasInvoice = !!details.invoice_id && details.amount_cents !== null
   const code = hasInvoice
     ? invoicePixCode({ id: details.invoice_id!, status: 'open', amount_cents: details.amount_cents! }, settings)
-    : settingsPixCode(settings)
+    : courtesy ? null : settingsPixCode(settings)
   const overdue = !!details.due_date && details.due_date < todayBrazil()
   async function copyPix() {
     if (!code) return
@@ -52,7 +53,7 @@ export function PaymentDetailsPanel({ details, settings }: { details: TenantPaym
       <span className="ph-billing-icon"><Wallet size={23} /></span>
       <div><p>Recebimento PlaceHub</p><h2>Dados para pagamento</h2></div>
       <span className={'ph-billing-badge' + (overdue ? ' is-overdue' : '')}>
-        {hasInvoice ? overdue ? 'Vencida' : 'Em aberto' : 'Sem fatura aberta'}
+        {hasInvoice ? overdue ? 'Vencida' : 'Em aberto' : courtesy ? 'Cortesia' : 'Sem fatura aberta'}
       </span>
     </header>
     <div className="ph-payment-grid">
@@ -64,7 +65,7 @@ export function PaymentDetailsPanel({ details, settings }: { details: TenantPaym
         {settings?.beneficiary && <DetailRow icon={BadgeCheck} label="Beneficiário" value={settings.beneficiary} />}
         {settings?.pix_key && <DetailRow icon={Wallet} label="Chave Pix" value={settings.pix_key} />}
         {settings?.bank_instructions && <DetailRow icon={Banknote} label="Dados adicionais" value={settings.bank_instructions} />}
-        <p className="ph-billing-note">{hasInvoice ? 'O valor inclui os ajustes da fatura, quando houver.' : 'A mensalidade é uma referência. O pagamento estará disponível quando houver fatura aberta.'}</p>
+        <p className="ph-billing-note">{hasInvoice ? 'O valor inclui os ajustes da fatura, quando houver.' : courtesy ? 'Plano de cortesia, sem novas mensalidades.' : 'A mensalidade é uma referência. O pagamento estará disponível quando houver fatura aberta.'}</p>
       </div>
       {code && <div className="ph-qr-box">
         <h3>{hasInvoice ? 'QR Code da fatura' : 'QR Code da chave Pix'}</h3>

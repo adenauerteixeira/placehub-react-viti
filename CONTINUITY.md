@@ -1,5 +1,12 @@
 # Continuidade — onde paramos
 
+## Cortesia Premium
+
+- No console, em Cobranças → Planos, crie a Cortesia Premium a partir do plano Premium ativo. Em Contratos, selecione a imobiliária e altere o plano para a cortesia. A mudança é imediata.
+- A cortesia acompanha os limites e benefícios operacionais do Premium. Na edição, cada benefício pode ser personalizado ou restaurado à herança. A apresentação comercial é editável separadamente.
+- A cortesia não gera novas faturas. Faturas anteriores são preservadas e podem ser canceladas manualmente quando cabível. Ao voltar a um plano pago, a diferença proporcional entra na próxima mensalidade. Faturas conflitantes do ciclo precisam ser revisadas antes da mudança.
+- A migration foi aplicada somente ao Supabase local. O teste SQL transacional e o build foram executados localmente. Produção e frontend aguardam autorização de publicação.
+
 ## Diagnóstico do suporte
 
 - A API pública do projeto de produção `pjaghnpdsocvcgfmtcqp` retornou PGRST205 para as tabelas de suporte. O histórico remoto confirmou que `20261222200000_priority_support.sql` está pendente.
