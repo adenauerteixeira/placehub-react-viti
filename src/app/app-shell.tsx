@@ -41,6 +41,7 @@ const PlatformBrandingPage = lazy(async () => ({ default: (await import('@/featu
 const PlatformUsersPage = lazy(async () => ({ default: (await import('@/features/platform-users/platform-users-page')).PlatformUsersPage }))
 const ReportsPage = lazy(async () => ({ default: (await import('@/features/reports/reports-page')).ReportsPage }))
 const PlatformBillingPage = lazy(async () => ({ default: (await import('@/features/billing/platform-billing-page')).PlatformBillingPage }))
+const PlatformNotificationsPage = lazy(async () => ({ default: (await import('@/features/platform/platform-notifications-page')).PlatformNotificationsPage }))
 const PlanEditorPage = lazy(async () => ({ default: (await import('@/features/billing/plan-editor-page')).PlanEditorPage }))
 const TenantBillingPage = lazy(async () => ({ default: (await import('@/features/billing/tenant-billing-page')).TenantBillingPage }))
 const TenantsListPage = lazy(async () => ({ default: (await import('@/features/platform/tenants-list-page')).TenantsListPage }))
@@ -493,6 +494,7 @@ function PlatformApp() {
         <Route path="/" element={<Navigate to="/tenants" replace />} />
         <Route path="/tenants" element={<TenantsListPage />} />
         <Route path="/cobrancas" element={<PlatformBillingPage />} />
+        <Route path="/notificacoes" element={<PlatformNotificationsPage />} />
         <Route path="/cobrancas/planos/:planId" element={<PlanEditorPage />} />
         <Route path="/branding" element={<PlatformBrandingPage />} />
         <Route path="/platform-users" element={<PlatformUsersPage />} />

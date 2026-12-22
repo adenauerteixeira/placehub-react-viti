@@ -8,7 +8,8 @@ import { useConfirm } from '@/hooks/use-confirm'
 import { useBillingSubmit, type BillingPlan, type BillingTenant, type Subscription } from './api'
 import { formatBillingDate, formatReais, invoiceLabel, settingsPixCode, todayBrazil, validPixKey, type BillingInvoice, type PaymentSettings } from './billing-utils'
 import { PixQr } from './pix-qr'
-import { openPaymentReceipt, usePaymentReceipts } from './payment-api'
+import { usePaymentReceipts } from './payment-api'
+import { ReceiptPreview } from './receipt-preview'
 
 export function SubscriptionForm({ tenants, plans, subscriptions }: {
   tenants: BillingTenant[]; plans: BillingPlan[]; subscriptions: Subscription[]
@@ -140,7 +141,7 @@ export function InvoiceDialog({ invoice, tenantName, onClose }: { invoice: Billi
         <p>Comprovante · {formatBillingDate(receipt.submitted_at)} · {receipt.status === 'pending' ? 'Aguardando análise' : receipt.status === 'accepted' ? 'Aceito' : 'Recusado'}</p>
         {receipt.review_reason && <p>{receipt.review_reason}</p>}
         <div className="flex flex-wrap gap-2">
-          <Button type="button" variant="outline" size="sm" onClick={() => void openPaymentReceipt(receipt.object_path)}>Ver comprovante</Button>
+          <ReceiptPreview path={receipt.object_path} />
           {receipt.status === 'pending' && <Button type="button" variant="outline" size="sm" disabled={pending} onClick={() => void rejectReceipt(receipt.id)}>Recusar</Button>}
         </div>
       </div>)}

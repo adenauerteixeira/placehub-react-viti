@@ -65,6 +65,33 @@
 .platform-nav-chevron { transition: transform .15s; }
 .platform-nav-trigger[data-state="open"] .platform-nav-chevron { transform: rotate(180deg); }
 .platform-theme-toggle { color: var(--console-muted); border: 1px solid var(--console-line); border-radius: .75rem; }
+.platform-notification-bell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--console-line);
+  border-radius: .75rem;
+  color: var(--console-muted);
+}
+.platform-notification-bell:hover, .platform-notification-bell[aria-current="page"] {
+  background: var(--console-gold-soft);
+  color: var(--console-gold-ink);
+}
+.platform-notification-bell span {
+  position: absolute;
+  top: -.3rem;
+  right: -.3rem;
+  min-width: 1.15rem;
+  padding: 0 .22rem;
+  border-radius: 999px;
+  background: #dc4c45;
+  color: white;
+  font-size: .65rem;
+  font-weight: 700;
+  text-align: center;
+}
 .platform-account-trigger {
   display: inline-flex;
   align-items: center;

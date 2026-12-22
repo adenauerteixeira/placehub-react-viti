@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
+import { useQuery } from '@tanstack/react-query'
+import { supabase } from '@/lib/supabase'
 import { ReceiptText } from 'lucide-react'
 import './billing-directory.css'
 import { Button } from '@/components/ui/button'
@@ -32,6 +34,25 @@ export function PlatformBillingPage() {
   const catalog = useBillingCatalog()
   const settings = useBillingSettings()
   const [invoice, setInvoice] = useState<BillingInvoice | null>(null)
+  const invoiceId = searchParams.get('fatura')
+  const linkedInvoice = useQuery({
+    queryKey: ['billing', 'linked-invoice', invoiceId],
+    enabled: !!invoiceId && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(invoiceId),
+    queryFn: async (): Promise<BillingInvoice | null> => {
+      const { data, error } = await supabase.from('tenant_billing_invoices').select('*').eq('id', invoiceId!).maybeSingle()
+      if (error) throw error
+      return data as BillingInvoice | null
+    },
+  })
+  const selectedInvoice = invoice ?? linkedInvoice.data ?? null
+  function closeInvoice() {
+    setInvoice(null)
+    if (invoiceId) {
+      const next = new URLSearchParams(searchParams)
+      next.delete('fatura')
+      setSearchParams(next, { replace: true })
+    }
+  }
   const { run, pending } = useBillingSubmit()
   const { confirm } = useConfirm()
   async function generate() {
@@ -84,7 +105,8 @@ export function PlatformBillingPage() {
           {!events.length && <p className="text-sm text-muted-foreground">Nenhuma atividade registrada.</p>}
         </CardContent></Card></TabsContent>
     </Tabs>
-    <InvoiceDialog key={invoice?.id ?? 'closed'} invoice={invoice}
-      tenantName={tenants.find((t) => t.id === invoice?.tenant_id)?.name ?? 'Imobiliária'} onClose={() => setInvoice(null)} />
+    {linkedInvoice.isError && <p className="text-sm text-destructive">Não foi possível abrir a cobrança da notificação.</p>}
+    <InvoiceDialog key={selectedInvoice?.id ?? 'closed'} invoice={selectedInvoice}
+      tenantName={tenants.find((t) => t.id === selectedInvoice?.tenant_id)?.name ?? 'Imobiliária'} onClose={closeInvoice} />
   </div>
 }

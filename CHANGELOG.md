@@ -2,6 +2,9 @@
 
 ## Não lançado
 
+- Comprovantes de pagamento abrem em uma prévia no modal do console, com suporte a imagens e PDFs.
+- Adicionadas notificações no console para envio de comprovantes e confirmação de recebimentos, com leitura individual e acesso à cobrança.
+
 - Destacado o botão de seleção de comprovantes no tenant, com ícones, nome do arquivo e orientação de formato.
 
 - Renovados os cartões de Plano contratado e Dados para pagamento com ícones, cores PlaceHub e campos organizados. O resumo mostra valor e vencimento da fatura aberta e gera o QR Pix com o total.

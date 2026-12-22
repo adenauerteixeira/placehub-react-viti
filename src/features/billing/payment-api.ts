@@ -86,6 +86,12 @@ export async function openPaymentReceipt(path: string) {
   tab.location.href = data.signedUrl
 }
 
+export async function createPaymentReceiptUrl(path: string): Promise<string> {
+  const { data, error } = await supabase.storage.from(bucket).createSignedUrl(path, 300)
+  if (error || !data) throw error ?? new Error('Não foi possível acessar o comprovante.')
+  return data.signedUrl
+}
+
 export function useTenantPaymentSummary(tenantId: string, enabled: boolean) {
   return useQuery({
     queryKey: ['billing', 'payment-summary', tenantId],

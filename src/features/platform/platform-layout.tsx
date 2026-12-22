@@ -10,13 +10,14 @@ import { useAuth } from '@/features/auth/auth-context'
 import type { Profile } from '@/features/auth/use-profile'
 import { PlaceHubBrand } from '@/features/platform-branding/placehub-brand'
 import { AppVersion } from '@/components/app-version'
+import { PlatformNotificationBell } from './platform-notification-bell'
 import './platform-menu.css'
 import './tenants-list-page.css'
 
 export function PlatformLayout({ profile }: { profile: Profile }) {
   const { user } = useAuth()
   const location = useLocation()
-  const isSecondaryPage = location.pathname !== '/tenants' && !location.pathname.startsWith('/cobrancas/planos/')
+  const isSecondaryPage = location.pathname !== '/tenants' && location.pathname !== '/notificacoes' && !location.pathname.startsWith('/cobrancas/planos/')
   const directoryStyle = location.pathname === '/tenants' || location.pathname.startsWith('/cobrancas')
   const adminItems = [
     { to: '/branding', label: 'Identidade visual', icon: Palette, description: 'Marca e apresentação da plataforma' },
@@ -27,6 +28,7 @@ export function PlatformLayout({ profile }: { profile: Profile }) {
   const mobileEntries: MobileNavEntry[] = [
     { type: 'link', to: '/tenants', label: 'Imobiliárias' },
     { type: 'link', to: '/cobrancas', label: 'Cobranças' },
+    { type: 'link', to: '/notificacoes', label: 'Notificações' },
     { type: 'group', label: 'Configurações', items: adminItems },
   ]
 
@@ -68,6 +70,7 @@ export function PlatformLayout({ profile }: { profile: Profile }) {
             </nav>
           </div>
           <div className="platform-header-actions flex items-center gap-2">
+            <PlatformNotificationBell />
             <ThemeToggle className="platform-theme-toggle" />
             <UserMenu name={profile.full_name} email={user?.email} platform />
           </div>
