@@ -2,6 +2,11 @@
 
 ## Não lançado
 
+- Destaques passam a consumir a cota mensal a cada ativação. A lista de anúncios mostra o consumo.
+- Faturas vencidas há sete dias restringem novas publicações. O acesso e o backup permanecem disponíveis.
+- Identidade visual e relatórios respeitam os níveis do plano. Relatórios ampliados incluem tabelas e exportação CSV.
+- Adicionado suporte com chamados, respostas e fila prioritária no console.
+
 - A referência do crédito é sugerida com o meio, a imobiliária e a data do comprovante. O administrador pode editar a sugestão.
 
 - Comprovantes de pagamento abrem em uma prévia no modal do console, com suporte a imagens e PDFs.

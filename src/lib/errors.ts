@@ -18,6 +18,6 @@ export function errorMessage(error: unknown): string {
     if (pattern.test(message)) return translation
   }
   // Mensagens de negócio escritas em português podem ser exibidas integralmente.
-  if (/^(Não |O |Os |As |É |Informe |Selecione |Envie |Sua |Este |Esta |Falha ao |Erro ao |Você |Impossível |A (imagem|foto|senha|soma|conta|operação|reserva) )/u.test(message)) return message
+  if (/^(Não |O |Os |As |É |Informe |Selecione |Envie |Sua |Este |Esta |Falha ao |Erro ao |Você |Impossível |Limite |Cota |Publicações |Banners |Chamado |A (imagem|foto|senha|soma|conta|operação|reserva) )/u.test(message)) return message
   return 'Não foi possível concluir a operação. Tente novamente.'
 }

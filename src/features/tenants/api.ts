@@ -134,6 +134,28 @@ export function useTenant(tenantId: string | null | undefined) {
   })
 }
 
+async function publicBrandingForPlan(tenant: Tenant | null): Promise<Tenant | null> {
+  if (!tenant) return null
+  const { data: advanced, error } = await supabase.rpc('public_tenant_advanced_branding', { p_tenant: tenant.id })
+  if (error) throw error
+  if (advanced) return tenant
+  return {
+    ...tenant,
+    public_home_variant: 'classic',
+    public_hero_enabled: false,
+    public_header_display_name: null,
+    public_header_show_logo: true,
+    public_header_show_name: true,
+    public_header_show_address: false,
+    public_header_show_creci: false,
+    animated_hero_image_path: null,
+    home_intro_enabled: false,
+    home_intro_svg_path: null,
+    background_image_path: null,
+    placeholder_image_path: null,
+  }
+}
+
 /** Busca por slug, para o portal público (visitante sem sessão). */
 export function usePublicTenant(slug: string | null) {
   return useQuery({
@@ -148,7 +170,7 @@ export function usePublicTenant(slug: string | null) {
         .maybeSingle()
 
       if (error) throw error
-      return data
+      return publicBrandingForPlan(data as Tenant | null)
     },
   })
 }
@@ -166,7 +188,7 @@ export function usePublicTenantByDomain(hostname: string | null) {
         .eq('active', true)
         .maybeSingle()
       if (error) throw error
-      return data
+      return publicBrandingForPlan(data as Tenant | null)
     },
   })
 }

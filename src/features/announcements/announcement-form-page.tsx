@@ -576,6 +576,7 @@ export function AnnouncementFormPage() {
                     Promoção
                   </label>
                 </div>
+                <p className="text-muted-foreground text-xs">Cada ativação de destaque consome uma vaga da cota do mês, inclusive ao reativar.</p>
 
                 <Field
                   label="Descrição"

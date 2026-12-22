@@ -1,5 +1,15 @@
 # Continuidade — onde paramos
 
+## Benefícios operacionais dos planos
+
+- Destaques contam cada ativação no mês calendário de São Paulo, inclusive reativação. A contagem começa com a migration, pois não há histórico confiável de ativações anteriores.
+- Identidade básica permite logos e cores. A completa habilita banners, layouts e personalização avançada. Configurações anteriores são preservadas e voltam a valer quando o plano completo estiver vigente.
+- Relatórios básicos consultam resumos agregados com RLS. Os ampliados oferecem tabelas, filtros, impressão e CSV.
+- O aviso de vencimento aparece na área do tenant. Após sete dias, novas publicações ficam bloqueadas até a regularização. Anúncios publicados e backup permanecem acessíveis.
+- Administradores de imobiliárias podem abrir e responder chamados. O console ordena a fila por prioridade do plano no momento da abertura e pela data.
+- As cinco migrations desta entrega foram aplicadas somente ao Supabase local. Produção e frontend aguardam autorização de publicação.
+- O teste SQL transacional verifica cotas, identidade, inadimplência, prioridade e isolamento RLS, com rollback. O build passou. A suíte unitária tem uma falha preexistente na expectativa da imagem de marketing.
+
 - Na baixa, a referência é sugerida com o nome da imobiliária e a data de envio do comprovante pendente. Sem comprovante, usa a data do crédito informada. A referência continua editável.
 
 ## Prévia e notificações de pagamentos

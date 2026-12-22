@@ -12,6 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Switch } from '@/components/ui/switch'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { useTenantOutletContext } from '@/features/tenant/tenant-layout'
+import { useTenantPlanLimits } from '@/features/billing/api'
 import { BannerAdsManager } from '@/features/tenant-banner-ads/banner-ads-manager'
 import type { Tenant } from '@/features/tenants/api'
 import {
@@ -91,7 +92,9 @@ function colorsFromTenant(tenant: Tenant): TenantColorsInput {
 
 export function TenantBrandingPage() {
   const { tenant } = useTenantOutletContext()
-  const updateColors = useUpdateTenantColors(tenant.id)
+  const plan = useTenantPlanLimits(tenant.id)
+  const basic = plan.data?.branding_level === 'basic'
+  const updateColors = useUpdateTenantColors(tenant.id, basic)
   const togglePublicHero = useTogglePublicHeroEnabled(tenant.id)
   const sendTestEmail = useSendTestEmail()
   const [colors, setColors] = useState<TenantColorsInput>(() => colorsFromTenant(tenant))
@@ -152,15 +155,20 @@ export function TenantBrandingPage() {
     }
   }
 
+  if (plan.isLoading) return <p>Carregando permissões do plano…</p>
+  if (plan.isError) return <p>Não foi possível consultar o plano. Tente novamente.</p>
+
   return (
     <div className="mx-auto flex max-w-4xl flex-col gap-6">
       <Tabs defaultValue="logos">
         <TabsList scrollControls>
           <TabsTrigger value="logos">Logos e imagens</TabsTrigger>
           <TabsTrigger value="colors">Cores</TabsTrigger>
-          <TabsTrigger value="public">Página pública</TabsTrigger>
-          <TabsTrigger value="banner">Banner</TabsTrigger>
-          <TabsTrigger value="emails">E-mails</TabsTrigger>
+          {basic ? <TabsTrigger value="general">Dados institucionais</TabsTrigger> : <>
+            <TabsTrigger value="public">Página pública</TabsTrigger>
+            <TabsTrigger value="banner">Banner</TabsTrigger>
+            <TabsTrigger value="emails">E-mails</TabsTrigger>
+          </>}
         </TabsList>
 
         <TabsContent value="logos" className="pt-4">
@@ -241,7 +249,7 @@ export function TenantBrandingPage() {
               </div>
 
               <div className="grid gap-6 sm:grid-cols-3">
-                <div className="flex flex-col gap-3 rounded-xl border p-4">
+                {!basic && <div className="flex flex-col gap-3 rounded-xl border p-4">
                   <BrandingUploadField
                     tenantId={tenant.id}
                     asset="background-image"
@@ -254,7 +262,7 @@ export function TenantBrandingPage() {
                     Imagem de fundo usada no portal público da imobiliária (mesmo campo da aba
                     "Banner" &gt; Banner Próprio).
                   </p>
-                </div>
+                </div>}
 
                 <div className="flex flex-col gap-3 rounded-xl border p-4">
                   <BrandingUploadField
@@ -271,7 +279,7 @@ export function TenantBrandingPage() {
                   </p>
                 </div>
 
-                <div className="flex flex-col gap-3 rounded-xl border p-4">
+                {!basic && <div className="flex flex-col gap-3 rounded-xl border p-4">
                   <BrandingUploadField
                     tenantId={tenant.id}
                     asset="placeholder-image"
@@ -283,12 +291,28 @@ export function TenantBrandingPage() {
                   <p className="text-muted-foreground text-xs">
                     Capa usada em anúncios cadastrados sem nenhuma foto própria.
                   </p>
-                </div>
+                </div>}
               </div>
             </CardContent>
           </Card>
         </TabsContent>
 
+        {basic && <TabsContent value="general" className="pt-4">
+          <Card>
+            <CardHeader><CardTitle>Dados institucionais</CardTitle></CardHeader>
+            <CardContent className="grid gap-4 sm:grid-cols-2">
+              {(['address', 'neighborhood', 'city', 'state', 'zip_code', 'phone', 'creci_juridico'] as const).map((key, index) =>
+                <label key={key} className="flex flex-col gap-2 text-sm">
+                  {['Endereço', 'Bairro', 'Cidade', 'Estado', 'CEP', 'Telefone', 'CRECI jurídico'][index]}
+                  <Input value={colors[key]} onChange={(e) => set(key, e.target.value)} />
+                </label>)}
+              <label className="flex items-center gap-2 text-sm">
+                <Checkbox checked={colors.training_enabled} onCheckedChange={(v) => set('training_enabled', v === true)} />
+                Habilitar treinamento da equipe
+              </label>
+            </CardContent>
+          </Card>
+        </TabsContent>}
         <TabsContent value="public" className="pt-4">
           <Card>
             <CardHeader>

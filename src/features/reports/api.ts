@@ -410,10 +410,26 @@ async function fetchLeadsReport(
   }
 }
 
-export function useReportData(tenantId: string | null | undefined, filters: ReportFilters) {
+export function useReportOverview(tenantId: string, filters: ReportFilters, enabled: boolean) {
+  return useQuery({
+    queryKey: ['report-overview', tenantId, filters.type, filters.startDate, filters.endDate],
+    enabled: enabled && !!filters.startDate && !!filters.endDate,
+    queryFn: async (): Promise<ReportResult> => {
+      const { data, error } = await supabase.rpc('tenant_report_overview', {
+        p_type: filters.type, p_start: filters.startDate, p_end: filters.endDate,
+        p_start_ts: new Date(`${filters.startDate}T00:00:00`).toISOString(),
+        p_end_ts: new Date(`${filters.endDate}T23:59:59.999`).toISOString(),
+      })
+      if (error) throw error
+      return { type: filters.type, rows: [], summary: data as SummaryItem[] }
+    },
+  })
+}
+
+export function useReportData(tenantId: string | null | undefined, filters: ReportFilters, enabled = true) {
   return useQuery({
     queryKey: ['report', tenantId, filters.type, filters.startDate, filters.endDate, filters.brokerId, filters.status],
-    enabled: !!tenantId && !!filters.startDate && !!filters.endDate,
+    enabled: enabled && !!tenantId && !!filters.startDate && !!filters.endDate,
     queryFn: async (): Promise<ReportResult> => {
       const startIso = new Date(`${filters.startDate}T00:00:00`).toISOString()
       const endIso = new Date(`${filters.endDate}T23:59:59.999`).toISOString()

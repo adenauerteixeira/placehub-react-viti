@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Printer } from 'lucide-react'
+import { Download, Printer } from 'lucide-react'
+import { useTenantPlanLimits } from '@/features/billing/api'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -16,7 +17,7 @@ import { COMMISSION_STATUS_LABELS, COMMISSION_STATUS_VARIANT } from '@/features/
 import { LEAD_SOURCE_LABELS, LEAD_STATUS_LABELS, LEAD_STATUS_VARIANT } from '@/features/leads/labels'
 import { INSTALLMENT_STATUS_LABELS, SALE_STATUS_LABELS, SALE_STATUS_VARIANT } from '@/features/sales/labels'
 import { useTenantOutletContext } from '@/features/tenant/tenant-layout'
-import { useReportData, type ReportFilters, type ReportType } from './api'
+import { useReportData, useReportOverview, type ReportFilters, type ReportType } from './api'
 
 const ALL = '__all__'
 
@@ -26,6 +27,34 @@ const REPORT_TYPE_LABELS: Record<ReportType, string> = {
   receipts: 'Recebimentos',
   brokers: 'Corretores',
   leads: 'Leads',
+}
+
+const COLUMN_LABELS: Record<string, string> = {
+  id: 'ID', sold_at: 'Data da venda', status: 'Status', amount: 'Valor', brokerName: 'Corretor',
+  clientName: 'Cliente', announcementTitle: 'Imóvel', sale_id: 'ID da venda', saleId: 'ID da venda',
+  gross_amount: 'Comissão bruta', broker_amount: 'Comissão do corretor', agency_amount: 'Comissão da imobiliária',
+  due_date: 'Vencimento', number: 'Parcela', received_at: 'Recebido em', broker_id: 'ID do corretor',
+  name: 'Nome', creci: 'CRECI', leadsCount: 'Leads', convertedLeads: 'Leads convertidos',
+  salesCount: 'Vendas', salesAmount: 'Valor vendido', commissionAmount: 'Comissões',
+  created_at: 'Criado em', phone: 'Telefone', email: 'E-mail', source: 'Origem',
+}
+
+function exportReport(rows: object[], type: ReportType) {
+  if (!rows.length) return
+  const keys = Object.keys(rows[0])
+  const escape = (value: unknown) => {
+    const text = String(value ?? '')
+    const safe = /^[\s]*[=+\-@]/.test(text) || /^[\t\r]/.test(text) ? "'" + text : text
+    return '"' + safe.replaceAll('"', '""') + '"'
+  }
+  const csv = [keys.map((key) => escape(COLUMN_LABELS[key] ?? key)).join(';'), ...rows.map((row) =>
+    keys.map((key) => escape((row as Record<string, unknown>)[key])).join(';'))].join('\r\n')
+  const url = URL.createObjectURL(new Blob(['\uFEFF', csv], { type: 'text/csv;charset=utf-8' }))
+  const link = document.createElement('a')
+  link.href = url
+  link.download = `relatorio-${type}.csv`
+  link.click()
+  URL.revokeObjectURL(url)
 }
 
 function formatPrice(value: number) {
@@ -52,8 +81,10 @@ function defaultRange() {
 
 export function ReportsPage() {
   const { tenant, profile } = useTenantOutletContext()
+  const plan = useTenantPlanLimits(tenant.id)
+  const basic = plan.data?.reports_level === 'basic'
   const isBroker = profile.role === 'broker'
-  const { data: brokers } = useBrokers(isBroker ? null : tenant.id)
+  const { data: brokers } = useBrokers(isBroker || !plan.isSuccess || basic ? null : tenant.id)
 
   const [type, setType] = useState<ReportType>('sales')
   const [{ startDate, endDate }, setRange] = useState(defaultRange)
@@ -65,20 +96,22 @@ export function ReportsPage() {
       type,
       startDate,
       endDate,
-      brokerId: brokerId === ALL ? null : brokerId,
-      status: status === ALL ? null : status,
+      brokerId: basic || brokerId === ALL ? null : brokerId,
+      status: basic || status === ALL ? null : status,
     }),
-    [type, startDate, endDate, brokerId, status],
+    [type, startDate, endDate, brokerId, status, basic],
   )
 
-  const { data: result, isLoading, isError, refetch } = useReportData(tenant.id, filters)
+  const detail = useReportData(tenant.id, filters, plan.isSuccess && !basic)
+  const overview = useReportOverview(tenant.id, filters, plan.isSuccess && basic)
+  const { data: result, isLoading, isError, refetch } = basic ? overview : detail
 
   function handleTypeChange(value: ReportType) {
     setType(value)
     setStatus(ALL)
   }
 
-  const statusOptions =
+  const statusOptions = basic ? null :
     type === 'sales'
       ? SALE_STATUS_LABELS
       : type === 'commissions'
@@ -89,16 +122,22 @@ export function ReportsPage() {
             ? LEAD_STATUS_LABELS
             : null
 
+  if (plan.isLoading) return <Skeleton className="h-64 w-full" />
+  if (plan.isError) return <ErrorState title="Não foi possível consultar o plano." onRetry={() => plan.refetch()} />
+
   return (
     <div className="flex flex-col gap-6">
       <Card className="print:hidden">
         <CardHeader>
           <CardTitle>Relatórios</CardTitle>
-          <CardAction>
+          {!basic && <CardAction className="flex gap-2">
+            <Button variant="outline" disabled={!result?.rows.length} onClick={() => result && exportReport(result.rows, result.type)}>
+              <Download className="size-4" /> Exportar CSV
+            </Button>
             <Button variant="outline" onClick={() => window.print()}>
               <Printer className="size-4" /> Imprimir
             </Button>
-          </CardAction>
+          </CardAction>}
         </CardHeader>
         <CardContent>
           <div className="flex flex-wrap items-end gap-4">
@@ -135,7 +174,7 @@ export function ReportsPage() {
                 onChange={(e) => setRange((r) => ({ ...r, endDate: e.target.value }))}
               />
             </div>
-            {!isBroker && (
+            {!basic && !isBroker && (
               <div className="flex flex-col gap-1.5">
                 <Label>Corretor</Label>
                 <Select value={brokerId} onValueChange={setBrokerId}>
@@ -189,13 +228,14 @@ export function ReportsPage() {
 
       {result && (
         <>
+          {basic && <p className="text-sm text-muted-foreground">Visão comercial geral do período. O detalhamento e a exportação estão disponíveis no plano com relatórios ampliados.</p>}
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
             {result.summary.map((item) => (
               <StatTile key={item.label} label={item.label} value={item.value} format={item.format} />
             ))}
           </div>
 
-          <Card>
+          {!basic && <Card>
             <CardContent className="overflow-x-auto pt-6">
               {result.type === 'sales' && (
                 <Table>
@@ -403,7 +443,7 @@ export function ReportsPage() {
                 </Table>
               )}
             </CardContent>
-          </Card>
+          </Card>}
         </>
       )}
     </div>

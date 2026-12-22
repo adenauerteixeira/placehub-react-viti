@@ -95,7 +95,7 @@ export type TenantColorsInput = {
   public_header_name_dark_color: string
 }
 
-export function useUpdateTenantColors(tenantId: string) {
+export function useUpdateTenantColors(tenantId: string, basic = false) {
   const queryClient = useQueryClient()
 
   return useMutation({
@@ -103,7 +103,19 @@ export function useUpdateTenantColors(tenantId: string) {
       const { error } = await supabase
         .from('tenants')
         .update({
-          ...input,
+          ...(basic ? {
+            primary_color: input.primary_color, secondary_color: input.secondary_color, accent_color: input.accent_color,
+            light_background_color: input.light_background_color, light_surface_color: input.light_surface_color,
+            light_text_color: input.light_text_color, light_muted_text_color: input.light_muted_text_color,
+            light_border_color: input.light_border_color, dark_primary_color: input.dark_primary_color,
+            dark_accent_color: input.dark_accent_color, dark_background_color: input.dark_background_color,
+            dark_surface_color: input.dark_surface_color, dark_text_color: input.dark_text_color,
+            dark_muted_text_color: input.dark_muted_text_color, dark_border_color: input.dark_border_color,
+            logo_light_background_color: input.logo_light_background_color, logo_dark_background_color: input.logo_dark_background_color,
+            logo_light_background_transparent: input.logo_light_background_transparent,
+            logo_dark_background_transparent: input.logo_dark_background_transparent,
+            training_enabled: input.training_enabled,
+          } : input),
           address: input.address || null,
           neighborhood: input.neighborhood || null,
           city: input.city || null,
@@ -111,7 +123,7 @@ export function useUpdateTenantColors(tenantId: string) {
           zip_code: input.zip_code || null,
           phone: input.phone || null,
           creci_juridico: input.creci_juridico || null,
-          public_header_display_name: input.public_header_display_name || null,
+          ...(!basic ? { public_header_display_name: input.public_header_display_name || null } : {}),
         })
         .eq('id', tenantId)
       if (error) throw error

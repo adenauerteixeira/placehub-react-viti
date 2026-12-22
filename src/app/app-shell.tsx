@@ -40,6 +40,11 @@ const PartnersListPage = lazy(async () => ({ default: (await import('@/features/
 const PlatformBrandingPage = lazy(async () => ({ default: (await import('@/features/platform-branding/platform-branding-page')).PlatformBrandingPage }))
 const PlatformUsersPage = lazy(async () => ({ default: (await import('@/features/platform-users/platform-users-page')).PlatformUsersPage }))
 const ReportsPage = lazy(async () => ({ default: (await import('@/features/reports/reports-page')).ReportsPage }))
+const SupportPage = lazy(async () => ({ default: (await import('@/features/support/support-page')).SupportPage }))
+function TenantSupportRoute() {
+  const { tenant } = useTenantOutletContext()
+  return <SupportPage tenantId={tenant.id} />
+}
 const PlatformBillingPage = lazy(async () => ({ default: (await import('@/features/billing/platform-billing-page')).PlatformBillingPage }))
 const PlatformNotificationsPage = lazy(async () => ({ default: (await import('@/features/platform/platform-notifications-page')).PlatformNotificationsPage }))
 const PlanEditorPage = lazy(async () => ({ default: (await import('@/features/billing/plan-editor-page')).PlanEditorPage }))
@@ -116,6 +121,7 @@ function TenantApp({ slug }: { slug: string }) {
       <Route element={<TenantProtectedShell slug={slug} />}>
         <Route path="/dashboard" element={<TenantDashboardPage />} />
         <Route path="/cobrancas" element={<RequireTenantAdmin><TenantBillingPage /></RequireTenantAdmin>} />
+        <Route path="/suporte" element={<RequireTenantAdmin><TenantSupportRoute /></RequireTenantAdmin>} />
         <Route
           path="/treinamento"
           element={
@@ -495,6 +501,7 @@ function PlatformApp() {
         <Route path="/tenants" element={<TenantsListPage />} />
         <Route path="/cobrancas" element={<PlatformBillingPage />} />
         <Route path="/notificacoes" element={<PlatformNotificationsPage />} />
+        <Route path="/suporte" element={<SupportPage platform />} />
         <Route path="/cobrancas/planos/:planId" element={<PlanEditorPage />} />
         <Route path="/branding" element={<PlatformBrandingPage />} />
         <Route path="/platform-users" element={<PlatformUsersPage />} />

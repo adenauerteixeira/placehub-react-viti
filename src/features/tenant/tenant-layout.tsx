@@ -5,7 +5,7 @@ import { Link, NavLink, Outlet, useLocation, useOutletContext } from 'react-rout
 import {
   BarChart3, BookOpen, Building2, ChevronLeft, ClipboardList,
   Handshake, LayoutDashboard, Menu, Palette, Settings2, ShieldCheck, Users, UserRound, Wallet,
-  AlertCircle, Bookmark, Megaphone, Target, RotateCcw, ScrollText, type LucideIcon,
+  AlertCircle, Bookmark, Megaphone, Target, RotateCcw, ScrollText, LifeBuoy, type LucideIcon,
 } from 'lucide-react'
 import { ThemeScopeProvider } from '@/lib/theme-scope'
 import { useTheme } from '@/lib/theme-provider'
@@ -20,6 +20,7 @@ import { useTenantTitle } from '@/features/tenant-branding/use-tenant-title'
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import type { Tenant } from '@/features/tenants/api'
 import { useTenantPaymentSummary } from '@/features/billing/payment-api'
+import { PublicationRestrictionNotice } from '@/features/billing/publication-restriction-notice'
 import './workspace.css'
 
 export type TenantOutletContext = { tenant: Tenant; profile: Profile }
@@ -48,6 +49,7 @@ const groups: { label: string; entries: Entry[] }[] = [
     { to: '/partners', label: 'Parceiros', icon: Handshake, permission: 'partners' },
     { to: '/users', label: 'Usuários', icon: UserRound, admin: true },
     { to: '/cobrancas', label: 'Pagamentos PlaceHub', icon: Wallet, admin: true },
+    { to: '/suporte', label: 'Suporte PlaceHub', icon: LifeBuoy, admin: true },
     { to: '/treinamento', label: 'Treinamento', icon: BookOpen, training: true },
   ] },
   { label: 'Configurações', entries: [
@@ -145,6 +147,8 @@ export function TenantLayout({ tenant, profile }: { tenant: Tenant; profile: Pro
                 {!!payments.data.overdue_count && <span>· {payments.data.overdue_count} vencida(s)</span>}
                 <span className="underline">Ver pagamentos</span>
               </Link>}
+            {(profile.role === 'tenant_admin' || hasPermission(profile, 'announcements')) &&
+              <PublicationRestrictionNotice tenantId={tenant.id} />}
             <Outlet context={{ tenant, profile } satisfies TenantOutletContext} />
           </div>
         </main>
