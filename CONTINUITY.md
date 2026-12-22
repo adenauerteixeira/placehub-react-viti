@@ -3,7 +3,8 @@
 ## Correção da área de pagamentos do tenant
 
 - O QR da chave Pix aparece em Dados para pagamento sem valor. O QR da fatura continua disponível na própria fatura.
-- A consulta de leitura ao Supabase vinculado identificou funções e tabela de pagamentos ausentes. O histórico remoto mostra dez migrations pendentes desde `20261220150000`.
+- Com autorização explícita, as dez migrations de `20261220150000` a `20261222160000` foram aplicadas ao Supabase de produção `pjaghnpdsocvcgfmtcqp`. A verificação posterior confirmou o banco atualizado e a presença das funções e da tabela de pagamentos, com acesso anônimo negado.
+- O ajuste de QR Code no frontend permanece na branch local. Nenhum deploy do frontend foi autorizado nesta etapa.
 
 - O formulário Pix do console exibe campos empilhados à esquerda e o gerador de QR Code à direita em telas médias ou maiores. Em telas estreitas, o conteúdo fica empilhado.
 
