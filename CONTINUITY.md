@@ -4,8 +4,8 @@
 
 - O console abre comprovantes privados em modal. PDFs são renderizados localmente com PDF.js e permitem navegar entre páginas.
 - O sino e a página de notificações mostram envios de comprovantes e baixas confirmadas. Cada administrador mantém sua própria leitura. A atualização ocorre a cada 30 segundos.
-- Eventos anteriores à ativação entram no histórico como lidos para administradores existentes. A migration `20261222180000_platform_payment_notifications.sql` foi aplicada somente ao Supabase local.
-- A publicação do frontend e da migration em produção depende de autorização específica. Não há integração bancária automática.
+- A migration `20261222180000_platform_payment_notifications.sql` foi aplicada ao Supabase de produção `pjaghnpdsocvcgfmtcqp` com autorização explícita. A verificação confirmou o banco atualizado e o acesso anônimo negado às funções.
+- Eventos anteriores à ativação entram no histórico como lidos para administradores existentes. Não há integração bancária automática.
 
 - O seletor de comprovantes em Pagamentos PlaceHub agora destaca a ação de escolher arquivo e mostra o nome selecionado. O envio mantém as validações existentes.
 
