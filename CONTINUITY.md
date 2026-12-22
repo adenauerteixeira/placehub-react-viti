@@ -1,5 +1,11 @@
 # Continuidade — onde paramos
 
+## Segurança das dependências
+
+- A auditoria npm completa e a auditoria de produção passaram a informar zero vulnerabilidades. Vite, React Router, Zod e dependências relacionadas foram atualizados sem `--force`.
+- O lint identificou declarações duplicadas em três Edge Functions. Os nomes locais foram corrigidos, preservando as verificações de autorização. Essas funções ainda precisam de publicação autorizada no Supabase para receber a correção.
+- O teste da capa institucional passou a verificar a imagem e a chamada atuais. A entrega permanece local, aguardando autorização específica para publicação.
+
 ## Publicação v0.1.0
 
 - As migrations `20261223010000_premium_courtesy.sql` e `20261223020000_courtesy_premium_defaults.sql` foram aplicadas com autorização no Supabase de produção `pjaghnpdsocvcgfmtcqp`. A simulação posterior confirmou que não há migrations pendentes.

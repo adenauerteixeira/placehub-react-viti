@@ -228,10 +228,10 @@ Deno.serve(async (req: Request) => {
 
   const adminClient = createClient(supabaseUrl, serviceRoleKey)
 
-  const [{ data: tenantId }, { data: role }] = await Promise.all([
+  const [{ data: callerTenantId }, { data: callerRole }] = await Promise.all([
     userClient.rpc('current_tenant_id'), userClient.rpc('current_role'),
   ])
-  const callerProfile = { tenant_id: tenantId as string | null, role: role as string | null }
+  const callerProfile = { tenant_id: callerTenantId as string | null, role: callerRole as string | null }
 
   if (!callerProfile?.tenant_id || callerProfile.role !== 'tenant_admin') {
     return json({ error: 'só o administrador da imobiliária pode restaurar um backup' }, 403)
