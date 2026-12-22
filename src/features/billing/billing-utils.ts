@@ -95,7 +95,7 @@ export function settingsPixCode(settings: PaymentSettings | null): string | null
   return pixCode(settings, '***')
 }
 
-export function invoicePixCode(invoice: BillingInvoice, settings: PaymentSettings | null): string | null {
+export function invoicePixCode(invoice: Pick<BillingInvoice, 'id' | 'status' | 'amount_cents'>, settings: PaymentSettings | null): string | null {
   if (invoice.status !== 'open' || !/^[0-9a-f-]{36}$/i.test(invoice.id)) return null
   // UUID em base 36 preserva a identidade em até 25 caracteres.
   const txid = BigInt('0x' + invoice.id.replace(/-/g, '')).toString(36).toUpperCase()

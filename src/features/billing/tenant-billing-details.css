@@ -1,0 +1,85 @@
+.ph-billing-panel {
+  border: 1px solid color-mix(in srgb, #3c8ee8 30%, var(--border));
+  border-radius: 1.35rem;
+  padding: clamp(1rem, 2.4vw, 1.75rem);
+  background:
+    radial-gradient(ellipse at 100% 0%, #13bba521, transparent 45%),
+    linear-gradient(130deg, #368bef14, transparent 65%),
+    color-mix(in srgb, var(--card) 91%, transparent);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 8px 28px #0b35631a, inset 0 1px 0 #ffffff18;
+  color: var(--foreground);
+}
+
+.ph-billing-heading {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.2rem;
+}
+.ph-billing-heading h2 { font-size: 1.25rem; font-weight: 700; line-height: 1.3; }
+.ph-billing-heading p { font-size: .72rem; font-weight: 600; color: var(--muted-foreground); }
+.ph-billing-icon {
+  display: grid;
+  place-items: center;
+  width: 2.9rem;
+  height: 2.9rem;
+  border-radius: .95rem;
+  color: white;
+  background: linear-gradient(135deg, #2563eb, #0fae98);
+  box-shadow: 0 5px 16px #178db63b;
+}
+.ph-billing-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  margin-left: auto;
+  border: 1px solid #16b69b55;
+  border-radius: 999px;
+  background: #16b69b18;
+  padding: .35rem .7rem;
+  font-size: .75rem;
+  font-weight: 650;
+  color: var(--foreground);
+}
+.ph-billing-badge.is-overdue { border-color: #e99b455e; background: #e99b4520; }
+.ph-billing-table {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .6rem;
+}
+.ph-billing-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem;
+  min-width: 0;
+  padding: .8rem .9rem;
+  border: 1px solid color-mix(in srgb, #5797d6 24%, var(--border));
+  border-radius: .8rem;
+  background: color-mix(in srgb, var(--card) 78%, #5596d7 8%);
+  font-size: .875rem;
+}
+.ph-billing-label { display: inline-flex; align-items: center; gap: .5rem; color: var(--muted-foreground); }
+.ph-billing-label svg { flex-shrink: 0; color: #329eae; }
+.ph-billing-row strong { text-align: right; overflow-wrap: anywhere; }
+.ph-payment-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(14rem, .75fr); gap: 1.2rem; align-items: start; }
+.ph-payment-grid .ph-billing-table { grid-template-columns: 1fr; }
+.ph-qr-box {
+  display: grid;
+  justify-items: start;
+  gap: .75rem;
+  padding: 1rem;
+  border: 1px solid #1db79f55;
+  border-radius: 1rem;
+  background: linear-gradient(145deg, #1db79f15, #428be814);
+}
+.ph-qr-box h3 { font-size: .9rem; font-weight: 650; }
+.ph-qr-box img { max-width: 100%; height: auto; }
+.ph-billing-note { color: var(--muted-foreground); font-size: .8rem; line-height: 1.5; }
+.ph-payment-grid + .ph-billing-note { margin-top: 1rem; }
+@media (max-width: 760px) {
+  .ph-payment-grid, .ph-billing-table { grid-template-columns: 1fr; }
+  .ph-billing-badge { margin-left: 0; }
+}

@@ -2,6 +2,8 @@
 
 ## Não lançado
 
+- Renovados os cartões de Plano contratado e Dados para pagamento com ícones, cores PlaceHub e campos organizados. O resumo mostra valor e vencimento da fatura aberta e gera o QR Pix com o total.
+
 - Exibido o QR Code da chave Pix em Dados para pagamento no tenant, com orientação para usar o QR da fatura quando houver valor a pagar.
 - Erros de recursos de cobrança ausentes passam a indicar a necessidade de atualização do banco.
 

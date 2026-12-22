@@ -8,6 +8,22 @@ export type PaymentReceipt = {
   status: 'pending' | 'accepted' | 'rejected'; reviewed_at: string | null; review_reason: string | null
 }
 
+export type TenantPaymentDetails = {
+  monthly_cents: number | null; invoice_id: string | null; amount_cents: number | null; due_date: string | null
+}
+
+export function useTenantPaymentDetails(tenantId: string) {
+  return useQuery({
+    queryKey: ['billing', 'payment-details', tenantId],
+    refetchInterval: 60_000,
+    queryFn: async (): Promise<TenantPaymentDetails> => {
+      const { data, error } = await supabase.rpc('current_tenant_payment_details')
+      if (error) throw error
+      return (data as TenantPaymentDetails[])[0]
+    },
+  })
+}
+
 const bucket = 'tenant-payment-receipts'
 const extensions: Record<string, string> = { 'application/pdf': 'pdf', 'image/png': 'png', 'image/jpeg': 'jpg' }
 

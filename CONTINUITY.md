@@ -1,5 +1,10 @@
 # Continuidade — onde paramos
 
+## Resumo financeiro do tenant
+
+- Plano contratado e Dados para pagamento exibem campos em cartões com cores PlaceHub. O pagamento mostra o valor e vencimento da fatura aberta mais antiga, com QR Pix e Copia e Cola correspondentes. Sem fatura, a mensalidade é apresentada como referência.
+- A migration `20261222170000_tenant_payment_details.sql` foi aplicada somente no Supabase local. A consulta foi validada com dados temporários em transação revertida. A aplicação em produção depende de autorização específica.
+
 ## Correção da área de pagamentos do tenant
 
 - O QR da chave Pix aparece em Dados para pagamento sem valor. O QR da fatura continua disponível na própria fatura.
