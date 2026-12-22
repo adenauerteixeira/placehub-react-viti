@@ -1,5 +1,13 @@
 # Continuidade — onde paramos
 
+## Verificação operacional em produção
+
+- Consulta somente leitura confirmou um contrato ativo de Cortesia Premium com preço zero, evento de concessão registrado e nenhuma fatura criada após a concessão.
+- Os jobs `funnel-expirations`, `run-scheduled-tenant-backups` e `placehub-tenant-billing` estavam ativos, com última execução bem-sucedida e sem falhas registradas nas últimas 24 horas.
+- Não havia reservas vencidas pendentes nem propostas vencidas aguardando processamento. O histórico consultado não continha reservas ou propostas expiradas para comprovar o fluxo real. O teste local `supabase/tests/funnel_expirations.sql` confirmou a expiração de reserva e proposta e a republicação do anúncio, com rollback.
+- Não havia agendamentos de backup ativos nem arquivos no bucket de backups. O sucesso do job de disparo não confirma a geração de um arquivo. É necessário configurar um agendamento e observar a execução para validar esse fluxo.
+- Nenhum dado de produção foi alterado. O teste local executou a função diretamente e não verificou o agendador local.
+
 ## Segurança das dependências
 
 - Publicado o frontend v0.1.1 na Vercel e as funções `invite-tenant-user`, `backup-tenant-data` e `restore-tenant-data` no Supabase `pjaghnpdsocvcgfmtcqp`. As três constam como ativas. A versão pública em `https://casah.imb.br/version.json` corresponde a `VERSION.md`.

@@ -2,6 +2,8 @@
 
 ## Não lançado
 
+- Verificados em produção os registros de isenção da Cortesia Premium e os estados dos jobs de expiração, cobrança e backup. Adicionado teste SQL local para expiração e republicação. O backup agendado ainda depende de um agendamento ativo para validação operacional.
+
 ## [0.1.1] - 2026-12-22
 
 - Atualizadas as dependências para corrigir os alertas da auditoria npm. Corrigidos nomes duplicados em três funções do Supabase e atualizadas as expectativas do teste da capa institucional.
