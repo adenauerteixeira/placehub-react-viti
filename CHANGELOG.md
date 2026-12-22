@@ -2,6 +2,9 @@
 
 ## Não lançado
 
+- Adicionada a área Pagamentos PlaceHub com faturas abertas, histórico, QR Code Pix, Copia e Cola e envio opcional de comprovante.
+- O console gera uma prévia baixável do QR Pix e permite analisar comprovantes e confirmar o crédito manualmente. Avisos de faturas abertas e vencidas aparecem para administradores da imobiliária.
+
 - Aplicadas cotas de publicação por plano e de anúncios não publicados por imobiliária, com limite global configurável no console.
 - Implementadas mudanças de plano com upgrade proporcional, motivo na cobrança e downgrade no próximo ciclo.
 

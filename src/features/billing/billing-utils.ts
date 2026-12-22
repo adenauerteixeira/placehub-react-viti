@@ -77,19 +77,27 @@ export function validPixKey(key: string): boolean {
     || /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(key)
 }
 
-export function invoicePixCode(invoice: BillingInvoice, settings: PaymentSettings | null): string | null {
+function pixCode(settings: PaymentSettings | null, txid: string, cents?: number): string | null {
   const key = settings?.pix_key?.trim() ?? ''
   const name = merchantField(settings?.beneficiary ?? null, 25)
   const city = merchantField(settings?.pix_city ?? null, 15)
-  if (invoice.status !== 'open' || !validPixKey(key) || !name || !city
-    || !Number.isSafeInteger(invoice.amount_cents) || invoice.amount_cents < 1 || invoice.amount_cents > 9999999999
-    || !/^[0-9a-f-]{36}$/i.test(invoice.id)) return null
-  // UUID em base 36 preserva a identidade em até 25 caracteres.
-  const txid = BigInt('0x' + invoice.id.replace(/-/g, '')).toString(36).toUpperCase()
-  const amount = Math.floor(invoice.amount_cents / 100) + '.' + String(invoice.amount_cents % 100).padStart(2, '0')
+  if (!validPixKey(key) || !name || !city) return null
+  if (cents !== undefined && (!Number.isSafeInteger(cents) || cents < 1 || cents > 9999999999)) return null
+  const amount = cents === undefined ? '' : pixField('54', Math.floor(cents / 100) + '.' + String(cents % 100).padStart(2, '0'))
   const account = pixField('00', 'br.gov.bcb.pix') + pixField('01', key)
   const payload = pixField('00', '01') + pixField('26', account) + pixField('52', '0000')
-    + pixField('53', '986') + pixField('54', amount) + pixField('58', 'BR')
+    + pixField('53', '986') + amount + pixField('58', 'BR')
     + pixField('59', name) + pixField('60', city) + pixField('62', pixField('05', txid)) + '6304'
   return payload + pixCrc16(payload)
+}
+
+export function settingsPixCode(settings: PaymentSettings | null): string | null {
+  return pixCode(settings, '***')
+}
+
+export function invoicePixCode(invoice: BillingInvoice, settings: PaymentSettings | null): string | null {
+  if (invoice.status !== 'open' || !/^[0-9a-f-]{36}$/i.test(invoice.id)) return null
+  // UUID em base 36 preserva a identidade em até 25 caracteres.
+  const txid = BigInt('0x' + invoice.id.replace(/-/g, '')).toString(36).toUpperCase()
+  return pixCode(settings, txid, invoice.amount_cents)
 }

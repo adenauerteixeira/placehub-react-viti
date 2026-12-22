@@ -1,11 +1,11 @@
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { useProfileAvatarUrl } from '@/features/auth/profile-avatar'
 import { useEffect, useState } from 'react'
-import { NavLink, Outlet, useLocation, useOutletContext } from 'react-router-dom'
+import { Link, NavLink, Outlet, useLocation, useOutletContext } from 'react-router-dom'
 import {
   BarChart3, BookOpen, Building2, ChevronLeft, ClipboardList,
   Handshake, LayoutDashboard, Menu, Palette, Settings2, ShieldCheck, Users, UserRound, Wallet,
-  Bookmark, Megaphone, Target, RotateCcw, ScrollText, type LucideIcon,
+  AlertCircle, Bookmark, Megaphone, Target, RotateCcw, ScrollText, type LucideIcon,
 } from 'lucide-react'
 import { ThemeScopeProvider } from '@/lib/theme-scope'
 import { useTheme } from '@/lib/theme-provider'
@@ -19,6 +19,7 @@ import { useTenantFavicon } from '@/features/tenant-branding/use-tenant-favicon'
 import { useTenantTitle } from '@/features/tenant-branding/use-tenant-title'
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import type { Tenant } from '@/features/tenants/api'
+import { useTenantPaymentSummary } from '@/features/billing/payment-api'
 import './workspace.css'
 
 export type TenantOutletContext = { tenant: Tenant; profile: Profile }
@@ -46,7 +47,7 @@ const groups: { label: string; entries: Entry[] }[] = [
     { to: '/brokers', label: 'Corretores', icon: Users, permission: 'brokers' },
     { to: '/partners', label: 'Parceiros', icon: Handshake, permission: 'partners' },
     { to: '/users', label: 'Usuários', icon: UserRound, admin: true },
-    { to: '/cobrancas', label: 'Cobranças PlaceHub', icon: Wallet, admin: true },
+    { to: '/cobrancas', label: 'Pagamentos PlaceHub', icon: Wallet, admin: true },
     { to: '/treinamento', label: 'Treinamento', icon: BookOpen, training: true },
   ] },
   { label: 'Configurações', entries: [
@@ -62,6 +63,7 @@ export function TenantLayout({ tenant, profile }: { tenant: Tenant; profile: Pro
   const { resolvedTheme } = useTheme()
   const { logoUrl, logoBackground } = useTenantLogo(tenant, resolvedTheme === 'dark')
   const location = useLocation()
+  const payments = useTenantPaymentSummary(tenant.id, profile.role === 'tenant_admin')
   const { data: avatarUrl } = useProfileAvatarUrl(profile.avatar_path, profile.updated_at)
   const [scope, setScope] = useState<HTMLDivElement | null>(null)
   const [collapsed, setCollapsed] = useState(() => localStorage.getItem('workspace-collapsed') === 'true')
@@ -136,6 +138,13 @@ export function TenantLayout({ tenant, profile }: { tenant: Tenant; profile: Pro
             {current && current.to !== '/dashboard' && <div className="ws-page-heading">
               <p>{visible.find((group) => group.entries.includes(current))?.label}</p><h1>{current.label}</h1>
             </div>}
+            {!!payments.data?.open_count && location.pathname !== '/cobrancas' &&
+              <Link to="/cobrancas" className="mb-4 flex flex-wrap items-center gap-2 rounded-xl border border-amber-500/50 bg-amber-500/10 p-3 text-sm">
+                <AlertCircle size={18} aria-hidden="true" />
+                <span className="font-medium">{payments.data.open_count} fatura(s) em aberto</span>
+                {!!payments.data.overdue_count && <span>· {payments.data.overdue_count} vencida(s)</span>}
+                <span className="underline">Ver pagamentos</span>
+              </Link>}
             <Outlet context={{ tenant, profile } satisfies TenantOutletContext} />
           </div>
         </main>

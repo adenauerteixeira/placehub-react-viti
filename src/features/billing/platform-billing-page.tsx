@@ -22,6 +22,7 @@ const eventLabels: Record<string, string> = {
   plan_downgrade_applied: 'Downgrade aplicado', invoice_plan_adjusted: 'Cobrança ajustada ao plano',
   unpublished_limit_saved: 'Limite de não publicados atualizado', plan_upgrade_applied: 'Upgrade aplicado',
   invoice_adjustment_applied: 'Diferença proporcional aplicada',
+  receipt_submitted: 'Comprovante recebido', receipt_rejected: 'Comprovante recusado',
 }
 
 export function PlatformBillingPage() {

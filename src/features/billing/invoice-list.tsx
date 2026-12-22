@@ -1,30 +1,23 @@
 import { useState } from 'react'
-import { toast } from 'sonner'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { EmptyState, ErrorState } from '@/components/list-state'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useBillingInvoices, type BillingFilter, type BillingTenant } from './api'
-import { formatBillingDate, formatReais, invoiceLabel, invoicePixCode, type BillingInvoice, type PaymentSettings } from './billing-utils'
+import { formatBillingDate, formatReais, invoiceLabel, type BillingInvoice } from './billing-utils'
+import { openPaymentReceipt, usePaymentReceipts, usePendingReceipts } from './payment-api'
 
-export function InvoiceList({ tenantId, platform = false, tenants = [], settings = null, onSelect }: {
-  tenantId?: string; platform?: boolean; tenants?: BillingTenant[]; settings?: PaymentSettings | null
+export function InvoiceList({ tenantId, platform = false, tenants = [], initialFilter = 'all', onSelect }: {
+  tenantId?: string; platform?: boolean; tenants?: BillingTenant[]; initialFilter?: BillingFilter
   onSelect?: (invoice: BillingInvoice) => void
 }) {
   const [page, setPage] = useState(0)
-  const [filter, setFilter] = useState<BillingFilter>('all')
+  const [filter, setFilter] = useState<BillingFilter>(initialFilter)
   const query = useBillingInvoices(page, filter, tenantId, platform)
+  const pendingReceipts = usePendingReceipts(platform)
+  const receipts = usePaymentReceipts(tenantId)
   const names = new Map(tenants.map((tenant) => [tenant.id, tenant.name]))
-
-  async function copy(code: string) {
-    try {
-      await navigator.clipboard.writeText(code)
-      toast.success('Pix copiado.')
-    } catch {
-      toast.error('Selecione e copie o código no campo Pix.')
-    }
-  }
 
   return <Card>
     <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-3">
@@ -58,22 +51,19 @@ export function InvoiceList({ tenantId, platform = false, tenants = [], settings
                     {invoice.adjustment_description && <p className="mt-1 whitespace-pre-line text-xs text-muted-foreground">{invoice.adjustment_description}</p>}
                   </td><td className="p-2">{formatBillingDate(invoice.due_date)}</td>
                   <td className="whitespace-nowrap p-2">{formatReais(invoice.amount_cents)}</td>
-                  <td className="p-2"><Badge variant={status === 'Vencida' ? 'destructive' : 'secondary'}>{status}</Badge></td>
+                  <td className="p-2"><Badge variant={status === 'Vencida' ? 'destructive' : 'secondary'}>{status}</Badge>
+                    {platform && pendingReceipts.data?.includes(invoice.id) && <Badge className="ml-1" variant="outline">Comprovante recebido</Badge>}
+                    {!platform && receipts.data?.filter((receipt) => receipt.invoice_id === invoice.id).map((receipt) =>
+                      <div key={receipt.id} className="mt-1 text-xs">
+                        Comprovante · {receipt.status === 'accepted' ? 'Aceito' : receipt.status === 'rejected' ? 'Recusado' : 'Em análise'}{' '}
+                        <button type="button" className="underline" onClick={() => void openPaymentReceipt(receipt.object_path)}>Ver</button>
+                      </div>)}
+                  </td>
                   {platform && <td className="p-2"><Button size="sm" variant="outline" onClick={() => onSelect?.(invoice)}>Abrir</Button></td>}
                 </tr>
               })}</tbody>
             </table>
           </div>
-          {!platform && query.data.rows.map((invoice) => {
-            const code = invoicePixCode(invoice, settings)
-            if (!code) return null
-            return <details key={invoice.id} className="rounded-lg border p-3">
-              <summary className="cursor-pointer font-medium">Pix · {formatBillingDate(invoice.due_date)} · {formatReais(invoice.amount_cents)}</summary>
-              <p className="my-2 text-sm text-muted-foreground">Confira o beneficiário no aplicativo do banco.</p>
-              <textarea readOnly value={code} aria-label="Pix copia e cola" className="w-full rounded border p-2 text-xs" onFocus={(e) => e.target.select()} />
-              <Button size="sm" className="mt-2" onClick={() => void copy(code)}>Copiar Pix</Button>
-            </details>
-          })}
         </div>)}
       {query.data && query.data.count > 20 && <div className="mt-4 flex items-center justify-end gap-3">
         <Button variant="outline" size="sm" disabled={page === 0} onClick={() => setPage(page - 1)}>Anterior</Button>

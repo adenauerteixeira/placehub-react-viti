@@ -1,5 +1,14 @@
 # Continuidade — onde paramos
 
+## Pagamentos PlaceHub
+
+- O console configura a chave Pix e gera uma prévia baixável sem valor. Cada fatura aberta apresenta QR Code e Copia e Cola com o valor da cobrança.
+- Administradores da imobiliária veem um aviso enquanto houver faturas abertas ou vencidas e acessam Pagamentos PlaceHub para consultar o histórico ou anexar comprovante opcional.
+- Comprovantes PDF, PNG e JPEG de até 5 MB ficam em bucket privado. A PlaceHub pode consultar ou recusar o arquivo com motivo. A baixa exige confirmação manual do crédito pela plataforma.
+- A migration foi aplicada somente ao Supabase local. A transação de validação conferiu envio, permissões e confirmação pela plataforma, com rollback.
+- A atualização em produção depende de autorização e aplicação coordenada do frontend e da migration. Não há integração bancária automática.
+- O `npm audit --omit=dev` apontou seis dependências com alertas, incluindo uma crítica no Vite. A atualização dessas dependências permanece pendente de revisão separada.
+
 ## Consumo e mudanças de plano
 
 - Somente publicados consomem a cota do plano. Todos os demais status consomem a cota global por imobiliária, inicialmente 10, configurável em Cobranças → Planos.

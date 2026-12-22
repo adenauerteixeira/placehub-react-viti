@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import { supabase } from '@/lib/supabase'
 import { useTenantOutletContext } from '@/features/tenant/tenant-layout'
 import { useBillingSettings, useTenantPlanLimits } from './api'
-import { InvoiceList } from './invoice-list'
+import { TenantPaymentWorkspace } from './tenant-payment-workspace'
 import { ErrorState } from '@/components/list-state'
 import { formatBillingDate } from './billing-utils'
 
@@ -20,6 +20,7 @@ export function TenantBillingPage() {
     },
   })
   return <div className="flex flex-col gap-5">
+    <TenantPaymentWorkspace tenantId={tenant.id} settings={settings.data ?? null} />
     <Card><CardHeader><CardTitle>Plano contratado</CardTitle></CardHeader>
       <CardContent className="space-y-2 text-sm">
         {plan.isError && <ErrorState onRetry={() => void plan.refetch()} />}
@@ -52,6 +53,5 @@ export function TenantBillingPage() {
         <p className="text-muted-foreground">A baixa ocorre após conferência do crédito pela plataforma.</p>
       </CardContent>
     </Card>
-    <InvoiceList tenantId={tenant.id} settings={settings.data ?? null} />
   </div>
 }

@@ -6,7 +6,9 @@ import { Textarea } from '@/components/ui/textarea'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { useConfirm } from '@/hooks/use-confirm'
 import { useBillingSubmit, type BillingPlan, type BillingTenant, type Subscription } from './api'
-import { formatBillingDate, formatReais, invoiceLabel, todayBrazil, validPixKey, type BillingInvoice, type PaymentSettings } from './billing-utils'
+import { formatBillingDate, formatReais, invoiceLabel, settingsPixCode, todayBrazil, validPixKey, type BillingInvoice, type PaymentSettings } from './billing-utils'
+import { PixQr } from './pix-qr'
+import { openPaymentReceipt, usePaymentReceipts } from './payment-api'
 
 export function SubscriptionForm({ tenants, plans, subscriptions }: {
   tenants: BillingTenant[]; plans: BillingPlan[]; subscriptions: Subscription[]
@@ -70,6 +72,8 @@ export function SubscriptionForm({ tenants, plans, subscriptions }: {
 
 export function PaymentSettingsForm({ settings }: { settings: PaymentSettings }) {
   const { run, pending } = useBillingSubmit()
+  const [preview, setPreview] = useState(settings)
+  const code = settingsPixCode(preview)
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     const data = new FormData(e.currentTarget)
@@ -77,13 +81,22 @@ export function PaymentSettingsForm({ settings }: { settings: PaymentSettings })
     if (key && !validPixKey(key)) { toast.error('Informe uma chave Pix válida.'); return }
     await run('billing_save_settings', { p_key: key, p_name: data.get('name'), p_city: data.get('city'), p_instructions: data.get('instructions') })
   }
-  return <form key={JSON.stringify(settings)} onSubmit={submit} className="grid gap-3 sm:grid-cols-2">
+  return <form key={JSON.stringify(settings)} onSubmit={submit} onChange={(event) => {
+    const data = new FormData(event.currentTarget)
+    setPreview({ pix_key: String(data.get('key') ?? ''), beneficiary: String(data.get('name') ?? ''),
+      pix_city: String(data.get('city') ?? ''), bank_instructions: String(data.get('instructions') ?? '') })
+  }} className="grid gap-3 sm:grid-cols-2">
     <label className="grid gap-1 text-sm">Chave Pix<Input name="key" defaultValue={settings.pix_key ?? ''} maxLength={77} /></label>
     <label className="grid gap-1 text-sm">Beneficiário<Input name="name" defaultValue={settings.beneficiary ?? ''} maxLength={120} /></label>
     <label className="grid gap-1 text-sm">Cidade do beneficiário<Input name="city" defaultValue={settings.pix_city ?? ''} maxLength={80} /></label>
     <label className="grid gap-1 text-sm sm:col-span-2">Dados bancários adicionais
       <Textarea name="instructions" defaultValue={settings.bank_instructions ?? ''} maxLength={1000} />
     </label>
+    <div className="space-y-2 sm:col-span-2">
+      <h3 className="font-medium">Gerador de QR Code Pix</h3>
+      <p className="text-sm text-muted-foreground">A prévia usa a chave, o beneficiário e a cidade informados. O QR da fatura inclui o valor correspondente.</p>
+      {code ? <PixQr code={code} downloadable /> : <p className="text-sm">Preencha os dados válidos do Pix para gerar a prévia.</p>}
+    </div>
     <div><Button disabled={pending}>Salvar dados de pagamento</Button></div>
   </form>
 }
@@ -91,6 +104,7 @@ export function PaymentSettingsForm({ settings }: { settings: PaymentSettings })
 export function InvoiceDialog({ invoice, tenantName, onClose }: { invoice: BillingInvoice | null; tenantName: string; onClose: () => void }) {
   const { run, pending } = useBillingSubmit()
   const { confirmWithReason } = useConfirm()
+  const receipts = usePaymentReceipts(undefined, invoice?.id)
   async function receive(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     if (!invoice) return
@@ -105,6 +119,11 @@ export function InvoiceDialog({ invoice, tenantName, onClose }: { invoice: Billi
       confirmLabel: action === 'cancel' ? 'Cancelar cobrança' : 'Estornar baixa', variant: 'destructive' })
     if (reason && await run('billing_invoice_action', { p_id: invoice.id, p_action: action, p_reason: reason })) onClose()
   }
+  async function rejectReceipt(id: string) {
+    const reason = await confirmWithReason({ title: 'Recusar comprovante?', description: 'A fatura continuará aberta para novo envio.',
+      reasonRequired: true, confirmLabel: 'Recusar comprovante', variant: 'destructive' })
+    if (reason) await run('billing_reject_receipt', { p_receipt: id, p_reason: reason })
+  }
   return <Dialog open={!!invoice} onOpenChange={(open) => !open && onClose()}>
     {invoice && <DialogContent className="sm:max-w-md">
       <DialogHeader><DialogTitle>Cobrança · {tenantName}</DialogTitle>
@@ -114,6 +133,15 @@ export function InvoiceDialog({ invoice, tenantName, onClose }: { invoice: Billi
         <p className="font-medium">Diferença proporcional · {formatReais(invoice.adjustment_cents)}</p>
         <p className="mt-1 whitespace-pre-line text-muted-foreground">{invoice.adjustment_description}</p>
       </div>}
+      {receipts.isError && <p className="text-sm text-destructive">Não foi possível carregar os comprovantes.</p>}
+      {receipts.data?.map((receipt) => <div key={receipt.id} className="space-y-2 rounded-lg border p-3 text-sm">
+        <p>Comprovante · {formatBillingDate(receipt.submitted_at)} · {receipt.status === 'pending' ? 'Aguardando análise' : receipt.status === 'accepted' ? 'Aceito' : 'Recusado'}</p>
+        {receipt.review_reason && <p>{receipt.review_reason}</p>}
+        <div className="flex flex-wrap gap-2">
+          <Button type="button" variant="outline" size="sm" onClick={() => void openPaymentReceipt(receipt.object_path)}>Ver comprovante</Button>
+          {receipt.status === 'pending' && <Button type="button" variant="outline" size="sm" disabled={pending} onClick={() => void rejectReceipt(receipt.id)}>Recusar</Button>}
+        </div>
+      </div>)}
       {invoice.status === 'open' && <form onSubmit={receive} className="grid gap-3">
         <p className="text-sm text-muted-foreground">Confira o crédito no extrato antes de confirmar o recebimento integral.</p>
         <label className="grid gap-1 text-sm">Data do crédito<Input name="date" type="date" defaultValue={todayBrazil()} max={todayBrazil()} required /></label>
