@@ -16,8 +16,8 @@ import './tenants-list-page.css'
 export function PlatformLayout({ profile }: { profile: Profile }) {
   const { user } = useAuth()
   const location = useLocation()
-  const isSecondaryPage = location.pathname !== '/tenants'
-  const directoryStyle = location.pathname === '/tenants' || location.pathname === '/cobrancas'
+  const isSecondaryPage = location.pathname !== '/tenants' && !location.pathname.startsWith('/cobrancas/planos/')
+  const directoryStyle = location.pathname === '/tenants' || location.pathname.startsWith('/cobrancas')
   const adminItems = [
     { to: '/branding', label: 'Identidade visual', icon: Palette, description: 'Marca e apresentação da plataforma' },
     { to: '/platform-users', label: 'Usuários da plataforma', icon: UsersRound, description: 'Acessos e administradores' },

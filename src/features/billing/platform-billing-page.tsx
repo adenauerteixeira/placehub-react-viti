@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { ReceiptText } from 'lucide-react'
 import './billing-directory.css'
 import { Button } from '@/components/ui/button'
@@ -20,6 +21,9 @@ const eventLabels: Record<string, string> = {
 }
 
 export function PlatformBillingPage() {
+  const [searchParams, setSearchParams] = useSearchParams()
+  const tabNames: Record<string, string> = { cobrancas: 'invoices', contratos: 'contracts', planos: 'plans', pagamento: 'settings', atividade: 'activity' }
+  const tab = tabNames[searchParams.get('aba') ?? ''] ?? 'invoices'
   const catalog = useBillingCatalog()
   const settings = useBillingSettings()
   const [invoice, setInvoice] = useState<BillingInvoice | null>(null)
@@ -41,7 +45,10 @@ export function PlatformBillingPage() {
         <p>Gerencie planos, contratos e recebimentos das imobiliárias.</p>
       </div>
     </section>
-    <Tabs defaultValue="invoices">
+    <Tabs value={tab} onValueChange={(value) => {
+      const name = Object.keys(tabNames).find((key) => tabNames[key] === value) ?? 'cobrancas'
+      setSearchParams({ aba: name }, { replace: true })
+    }}>
       <TabsList className="h-auto flex-wrap">
         <TabsTrigger value="invoices">Cobranças</TabsTrigger><TabsTrigger value="contracts">Contratos</TabsTrigger>
         <TabsTrigger value="plans">Planos</TabsTrigger><TabsTrigger value="settings">Pagamento</TabsTrigger>

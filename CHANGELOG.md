@@ -2,6 +2,8 @@
 
 ## Não lançado
 
+- A edição de planos agora abre em página própria, com limites, recursos e textos comerciais organizados em seções explicadas.
+
 - Estruturados os benefícios dos planos no console de cobrança, com limites de anúncios e destaques, níveis de identidade e relatórios e prioridade de atendimento. Galerias passam a limitar novos registros a 15 fotos por anúncio.
 
 - Removidos os cards de perfil da capa. Permanecem os quatro cards de imóveis e as pessoas na mesa da maquete.

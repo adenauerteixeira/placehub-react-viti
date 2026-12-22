@@ -1,5 +1,10 @@
 # Continuidade — onde paramos
 
+## Página de edição dos planos
+
+- A edição e a criação de planos passaram a usar `/cobrancas/planos/:planId`, com retorno à aba Planos. Os campos explicam os limites e distinguem os textos comerciais dos benefícios configurados.
+- A prévia local mostrou o plano Essencial com 30 anúncios e 0 destaques. A aplicação automática das cotas e dos níveis de recursos continua pendente.
+
 ## Planos e limites · 2026-12-21
 
 - Branch `codex/limites-planos-fase1`. Criadas migrations locais para benefícios estruturados e limite de 15 fotos por anúncio. O console permite editar os benefícios e a imobiliária pode consultar o contrato ativo.
