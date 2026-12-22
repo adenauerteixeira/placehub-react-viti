@@ -12,6 +12,8 @@ import { useTheme } from '@/lib/theme-provider'
 import { cn } from '@/lib/utils'
 import { normalizeVideoUrl } from '@/lib/video-embed'
 import { whatsappUrl } from '@/lib/whatsapp'
+import { PublicInterestButton } from '@/features/lead-capture/public-interest'
+import { trackWhatsapp } from '@/features/lead-capture/capture'
 import {
   announcementImageUrl,
   useAmenitiesCatalog,
@@ -192,6 +194,7 @@ export function PublicAnnouncementDetailPage({ tenantSlug }: { tenantSlug: strin
             {announcement.reference_code && (
               <p className="text-muted-foreground text-xs">Ref. {announcement.reference_code}</p>
             )}
+            <PublicInterestButton tenantId={tenant!.id} announcementId={announcement.id} />
             {orderedBrokers.length > 0 && (
               <Popover>
                 <PopoverTrigger asChild>
@@ -201,6 +204,7 @@ export function PublicAnnouncementDetailPage({ tenantSlug }: { tenantSlug: strin
                   {orderedBrokers.map((broker) => (
                     <a
                       key={broker.id}
+                      onClick={() => broker.phone && trackWhatsapp(tenant!.id, announcement.id, broker.id)}
                       href={
                         broker.phone
                           ? whatsappUrl(

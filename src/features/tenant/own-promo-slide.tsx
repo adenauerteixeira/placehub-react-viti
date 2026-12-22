@@ -1,5 +1,6 @@
 import { Button } from '@/components/ui/button'
 import { whatsappUrl } from '@/lib/whatsapp'
+import { trackWhatsapp } from '@/features/lead-capture/capture'
 import { brandingAssetUrl } from '@/features/tenant-branding/api'
 import type { Tenant } from '@/features/tenants/api'
 import { PromoSlide } from './promo-slide'
@@ -35,7 +36,7 @@ export function OwnPromoSlide({ tenant, showBorder = true }: { tenant: Tenant; s
       extraButton={
         tenant.phone ? (
           <Button asChild size="sm">
-            <a href={whatsappUrl(tenant.phone, `Olá! Vim pelo site da ${tenant.name}.`)} target="_blank" rel="noreferrer">
+            <a href={whatsappUrl(tenant.phone, `Olá! Vim pelo site da ${tenant.name}.`)} onClick={() => trackWhatsapp(tenant.id)} target="_blank" rel="noreferrer">
               Fale conosco
             </a>
           </Button>

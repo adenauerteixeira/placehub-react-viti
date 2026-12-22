@@ -6,6 +6,7 @@ import { FullscreenMessage, FullscreenSpinner } from '@/components/fullscreen-st
 import { useTheme } from '@/lib/theme-provider'
 import { ThemeScopeProvider } from '@/lib/theme-scope'
 import { whatsappUrl } from '@/lib/whatsapp'
+import { trackWhatsapp } from '@/features/lead-capture/capture'
 import { announcementImageUrl, usePublicAnnouncementCovers, usePublicAnnouncements } from '@/features/announcements/api'
 import { brokerPhotoUrl, usePublicBroker } from '@/features/brokers/api'
 import { brandingAssetUrl } from '@/features/tenant-branding/api'
@@ -85,6 +86,7 @@ export function PremiumBrokerDetailPage({ tenantSlug }: { tenantSlug: string }) 
                 <Button asChild size="sm" className="mt-2 w-fit">
                   <a
                     href={whatsappUrl(broker.phone, `Olá ${broker.name}, vi seu perfil no site.`)}
+                    onClick={() => tenant && trackWhatsapp(tenant.id, null, broker.id)}
                     target="_blank"
                     rel="noreferrer"
                   >

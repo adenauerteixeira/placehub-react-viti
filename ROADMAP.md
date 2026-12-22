@@ -246,6 +246,10 @@ Fase 5 completa — os 4 e-mails transacionais funcionando ponta a ponta contra 
 
 ## Backlog (não priorizado, registrado para não perder a ideia)
 
+- [x] Captação de interesses no portal, registro de cliques no WhatsApp e campanhas UTM.
+      Formulários reutilizam o lead aberto do mesmo contato e anúncio. A campanha mais recente
+      da sessão acompanha cada interesse. O painel de Leads inclui gerador e resultados de links.
+
 - [Concluído em v0.0.8] Vínculos administrativos em várias imobiliárias com tenant_admin_memberships. Os demais papéis continuam vinculados ao tenant principal.
 
 - Migração de dados do sistema Laravel antigo, se algum tenant precisar entrar com histórico.

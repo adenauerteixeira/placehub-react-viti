@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { type PageRequest, type PageResult, searchableTerm } from '@/lib/pagination'
 import { supabase } from '@/lib/supabase'
+import type { Campaign } from '@/features/lead-capture/capture'
 
 export type LeadSource = 'manual' | 'whatsapp' | 'portal' | 'phone' | 'email' | 'other'
 export type LeadStatus = 'new' | 'contacted' | 'qualified' | 'negotiating' | 'converted' | 'lost'
@@ -14,6 +15,7 @@ export type Lead = {
   phone: string | null
   email: string | null
   source: LeadSource
+  campaign_attribution: Campaign | null
   status: LeadStatus
   notes: string | null
   contacted_at: string | null
@@ -22,7 +24,7 @@ export type Lead = {
 }
 
 const LEAD_COLUMNS =
-  'id, tenant_id, announcement_id, broker_id, name, phone, email, source, status, notes, contacted_at, created_at, updated_at'
+  'id, tenant_id, announcement_id, broker_id, name, phone, email, source, campaign_attribution, status, notes, contacted_at, created_at, updated_at'
 
 export function useLeads(tenantId: string | null | undefined) {
   return useQuery({

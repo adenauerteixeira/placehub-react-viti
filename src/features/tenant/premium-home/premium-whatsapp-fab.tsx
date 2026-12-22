@@ -1,4 +1,5 @@
 import { whatsappUrl } from '@/lib/whatsapp'
+import { trackWhatsapp } from '@/features/lead-capture/capture'
 import { cn } from '@/lib/utils'
 import type { Tenant } from '@/features/tenants/api'
 
@@ -27,6 +28,7 @@ export function PremiumWhatsappFab({ tenant, visible = true }: { tenant: Tenant;
   return (
     <a
       href={whatsappUrl(tenant.phone, `Olá! Vim pelo site da ${tenant.name}.`)}
+      onClick={() => trackWhatsapp(tenant.id)}
       target="_blank"
       rel="noreferrer"
       aria-label="Falar no WhatsApp"

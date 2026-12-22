@@ -26,6 +26,7 @@ import { useDeleteLead, useLead, useLeadFollowUps, useUpdateLead, type LeadSourc
 import { FollowUpTable } from './follow-up-table'
 import { LEAD_SOURCE_LABELS, LEAD_STATUS_LABELS, LEAD_STATUS_VARIANT } from './labels'
 import { ScheduleFollowUpDialog } from './schedule-follow-up-dialog'
+import { LeadCaptureHistory } from '@/features/lead-capture/campaigns-panel'
 
 const NONE = '__none__'
 const SOURCES = Object.keys(LEAD_SOURCE_LABELS) as LeadSource[]
@@ -167,6 +168,8 @@ export function LeadDetailPage() {
           </Button>
         </div>
       </div>
+
+      <LeadCaptureHistory leadId={lead.id} campaign={lead.campaign_attribution} />
 
       <Card>
         <CardHeader>

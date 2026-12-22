@@ -16,6 +16,7 @@ import { useLeadsPage, type Lead } from './api'
 import { DEFAULT_PAGE_SIZE } from '@/lib/pagination'
 import { LeadFormDialog } from './lead-form-dialog'
 import { LEAD_SOURCE_LABELS, LEAD_STATUS_LABELS, LEAD_STATUS_VARIANT } from './labels'
+import { CampaignsPanel } from '@/features/lead-capture/campaigns-panel'
 
 export function LeadsListPage() {
   const navigate = useNavigate()
@@ -46,6 +47,12 @@ export function LeadsListPage() {
       id: 'source',
       accessorFn: (row) => LEAD_SOURCE_LABELS[row.source],
       header: 'Origem',
+      cell: (info) => <span className="text-muted-foreground">{info.getValue()}</span>,
+    },
+    {
+      id: 'campaign',
+      header: 'Campanha',
+      accessorFn: (row) => row.campaign_attribution?.utm_campaign ?? '—',
       cell: (info) => <span className="text-muted-foreground">{info.getValue()}</span>,
     },
     {
@@ -97,6 +104,7 @@ export function LeadsListPage() {
           <TabsList>
             <TabsTrigger value="leads">Leads</TabsTrigger>
             <TabsTrigger value="agenda">Agenda</TabsTrigger>
+            <TabsTrigger value="campaigns">Campanhas</TabsTrigger>
           </TabsList>
 
           <TabsContent value="leads" className="pt-4">
@@ -113,6 +121,7 @@ export function LeadsListPage() {
           <TabsContent value="agenda" className="pt-4">
             <AgendaTab />
           </TabsContent>
+          <TabsContent value="campaigns" className="pt-4"><CampaignsPanel /></TabsContent>
         </Tabs>
       </CardContent>
 

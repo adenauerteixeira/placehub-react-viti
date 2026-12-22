@@ -8,6 +8,7 @@ import { AppFooter, AppShell } from '@/components/app-shell'
 import { FullscreenMessage, FullscreenSpinner } from '@/components/fullscreen-state'
 import { useTheme } from '@/lib/theme-provider'
 import { whatsappUrl } from '@/lib/whatsapp'
+import { trackWhatsapp } from '@/features/lead-capture/capture'
 import {
   announcementImageUrl,
   usePublicAnnouncementCovers,
@@ -95,6 +96,7 @@ export function PublicBrokerDetailPage({ tenantSlug }: { tenantSlug: string }) {
                 <Button asChild size="sm" className="mt-2 w-fit">
                   <a
                     href={whatsappUrl(broker.phone, `Olá ${broker.name}, vi seu perfil no site.`)}
+                    onClick={() => tenant && trackWhatsapp(tenant.id, null, broker.id)}
                     target="_blank"
                     rel="noreferrer"
                   >

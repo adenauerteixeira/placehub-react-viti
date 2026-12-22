@@ -41,6 +41,7 @@ const PlatformBrandingPage = lazy(async () => ({ default: (await import('@/featu
 const PlatformUsersPage = lazy(async () => ({ default: (await import('@/features/platform-users/platform-users-page')).PlatformUsersPage }))
 const ReportsPage = lazy(async () => ({ default: (await import('@/features/reports/reports-page')).ReportsPage }))
 const SupportPage = lazy(async () => ({ default: (await import('@/features/support/support-page')).SupportPage }))
+const PublicCaptureEntry = lazy(async () => ({ default: (await import('@/features/lead-capture/public-interest')).PublicCaptureEntry }))
 function TenantSupportRoute() {
   const { tenant } = useTenantOutletContext()
   return <SupportPage tenantId={tenant.id} />
@@ -109,8 +110,12 @@ function ApexRedirect() {
 }
 
 function TenantApp({ slug }: { slug: string }) {
-
+  const { pathname } = useLocation()
+  const publicPortal = pathname === '/' || pathname === '/corretores' ||
+    pathname.startsWith('/anuncios/') || pathname.startsWith('/corretores/')
   return (
+    <>
+    {publicPortal && <PublicCaptureEntry slug={slug} />}
     <Routes>
       <Route path="/selecionar-imobiliaria" element={<TenantSelectorPage />} />
       <Route path="/" element={<TenantHomeRoute slug={slug} />} />
@@ -301,6 +306,7 @@ function TenantApp({ slug }: { slug: string }) {
       </Route>
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
+    </>
   )
 }
 

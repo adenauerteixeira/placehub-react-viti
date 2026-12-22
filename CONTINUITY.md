@@ -1,5 +1,13 @@
 # Continuidade — onde paramos
 
+## Captação de leads e campanhas
+
+- O portal oferece formulário com nome e telefone obrigatórios, e-mail e mensagem opcionais. O corretor do anúncio recebe o lead. Sem corretor, o lead fica para triagem.
+- Um novo interesse no mesmo anúncio e telefone reutiliza o lead aberto e registra o evento. A atribuição inicial do lead é preservada. Cada evento recebe a última campanha UTM da sessão.
+- Cliques no WhatsApp geram eventos sem criar contatos. A aba Campanhas em Leads gera links e mostra interesses, leads distintos e cliques por campanha.
+- A sessão usa armazenamento do navegador. Sem UTM, a origem aparece como direto ou sem campanha. A proteção básica limita tentativas por sessão e deduplica cliques próximos. Não há serviço externo de rastreamento.
+- As três migrations foram aplicadas somente ao Supabase local. O teste SQL cobre acesso anônimo, deduplicação, atribuição e isolamento. Produção aguarda autorização explícita.
+
 ## Benefícios operacionais dos planos
 
 - Destaques contam cada ativação no mês calendário de São Paulo, inclusive reativação. A contagem começa com a migration, pois não há histórico confiável de ativações anteriores.
