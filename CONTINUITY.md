@@ -1,5 +1,10 @@
 # Continuidade — onde paramos
 
+## Diagnóstico do suporte
+
+- A API pública do projeto de produção `pjaghnpdsocvcgfmtcqp` retornou PGRST205 para as tabelas de suporte. O histórico remoto confirmou que `20261222200000_priority_support.sql` está pendente.
+- A tela local agora orienta a atualização do banco quando a estrutura de suporte está ausente. A aplicação em produção exige autorização específica.
+
 ## Captação de leads e campanhas
 
 - O portal oferece formulário com nome e telefone obrigatórios, e-mail e mensagem opcionais. O corretor do anúncio recebe o lead. Sem corretor, o lead fica para triagem.

@@ -18,6 +18,20 @@ type Message = { id: string; author_role: 'tenant' | 'platform'; body: string; c
 const statuses = { open: 'Aberto', in_progress: 'Em atendimento', resolved: 'Resolvido' }
 const date = (value: string) => new Date(value).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })
 
+function SupportLoadError({ error, platform, onRetry }: { error: unknown; platform: boolean; onRetry: () => void }) {
+  const code = typeof error === 'object' && error !== null && 'code' in error ? error.code : null
+  if (code === 'PGRST205' || code === '42P01') {
+    return <div role="alert" className="space-y-2 rounded-lg border border-amber-500/50 bg-amber-500/10 p-4 text-sm">
+      <p className="font-medium">O suporte ainda não está disponível neste ambiente.</p>
+      <p className="text-muted-foreground">{platform
+        ? 'Atualize o banco com a migration de suporte prioritário para habilitar a fila de chamados.'
+        : 'A administração da PlaceHub precisa concluir a atualização do serviço.'}</p>
+      <Button type="button" size="sm" variant="outline" onClick={onRetry}>Tentar novamente</Button>
+    </div>
+  }
+  return <ErrorState title="Não foi possível carregar os chamados." onRetry={onRetry} />
+}
+
 export function SupportPage({ platform = false, tenantId }: { platform?: boolean; tenantId?: string }) {
   const client = useQueryClient()
   const [selected, setSelected] = useState<string | null>(null)
@@ -82,7 +96,7 @@ export function SupportPage({ platform = false, tenantId }: { platform?: boolean
       <SelectContent><SelectItem value="active">Em aberto</SelectItem><SelectItem value="resolved">Resolvidos</SelectItem><SelectItem value="all">Todos</SelectItem></SelectContent>
     </Select>
     {tickets.isLoading && <p>Carregando chamados…</p>}
-    {tickets.isError && <ErrorState onRetry={() => void tickets.refetch()} />}
+    {tickets.isError && <SupportLoadError error={tickets.error} platform={platform} onRetry={() => void tickets.refetch()} />}
     {visible?.length === 0 && <p className="rounded-xl border p-5 text-sm">Nenhum chamado nesta lista.</p>}
     {visible?.map((item) => <Card key={item.id}><CardContent className="flex flex-wrap items-center gap-3 pt-5">
       <MessageSquare className="text-primary" size={20} />
@@ -107,7 +121,7 @@ export function SupportPage({ platform = false, tenantId }: { platform?: boolean
         {Object.entries(statuses).map(([key, label]) => <SelectItem key={key} value={key}>{label}</SelectItem>)}
       </SelectContent></Select>}
       {messages.isLoading && <p>Carregando mensagens…</p>}
-      {messages.isError && <ErrorState onRetry={() => void messages.refetch()} />}
+      {messages.isError && <SupportLoadError error={messages.error} platform={platform} onRetry={() => void messages.refetch()} />}
       <div className="max-h-72 space-y-2 overflow-y-auto">
         {messages.data?.map((message) => <div key={message.id} className="rounded-xl border bg-muted/30 p-3">
           <p className="text-xs text-muted-foreground">{message.author_role === 'platform' ? 'PlaceHub' : 'Imobiliária'} · {date(message.created_at)}</p>

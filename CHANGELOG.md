@@ -2,6 +2,8 @@
 
 ## Não lançado
 
+- A tela de Suporte identifica quando a estrutura do banco ainda precisa ser atualizada e orienta a administração da PlaceHub.
+
 - O portal recebe interesses por formulário e registra cliques no WhatsApp. A aba Campanhas em Leads gera links UTM e mostra os resultados por origem.
 
 - Destaques passam a consumir a cota mensal a cada ativação. A lista de anúncios mostra o consumo.
