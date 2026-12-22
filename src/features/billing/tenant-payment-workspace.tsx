@@ -4,12 +4,12 @@ import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { ErrorState } from '@/components/list-state'
 import { supabase } from '@/lib/supabase'
 import { formatBillingDate, formatReais, invoiceLabel, invoicePixCode, type BillingInvoice, type PaymentSettings } from './billing-utils'
 import { InvoiceList } from './invoice-list'
 import { PixQr } from './pix-qr'
 import { openPaymentReceipt, usePaymentReceipts, useSubmitReceipt, type PaymentReceipt } from './payment-api'
+import { BillingLoadError } from './billing-load-error'
 
 function OpenPayment({ invoice, settings, receipts }: {
   invoice: BillingInvoice; settings: PaymentSettings | null; receipts: PaymentReceipt[]
@@ -85,8 +85,8 @@ export function TenantPaymentWorkspace({ tenantId, settings }: { tenantId: strin
     <TabsList><TabsTrigger value="open">Faturas em aberto</TabsTrigger><TabsTrigger value="history">Histórico de pagamentos</TabsTrigger></TabsList>
     <TabsContent value="open" className="space-y-4">
       {invoices.isLoading && <p className="text-sm">Carregando faturas…</p>}
-      {invoices.isError && <ErrorState onRetry={() => void invoices.refetch()} />}
-      {receipts.isError && <ErrorState onRetry={() => void receipts.refetch()} />}
+      {invoices.isError && <BillingLoadError error={invoices.error} onRetry={() => void invoices.refetch()} />}
+      {receipts.isError && !!invoices.data?.rows.length && <BillingLoadError error={receipts.error} onRetry={() => void receipts.refetch()} />}
       {invoices.data?.count === 0 && <p className="rounded-xl border p-5 text-sm">Nenhuma fatura em aberto.</p>}
       {invoices.data?.rows.map((invoice) => <OpenPayment key={invoice.id} invoice={invoice} settings={settings} receipts={receipts.data ?? []} />)}
       {invoices.data && invoices.data.count > 20 && <div className="flex items-center gap-3">

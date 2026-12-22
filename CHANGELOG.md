@@ -2,6 +2,9 @@
 
 ## Não lançado
 
+- Exibido o QR Code da chave Pix em Dados para pagamento no tenant, com orientação para usar o QR da fatura quando houver valor a pagar.
+- Erros de recursos de cobrança ausentes passam a indicar a necessidade de atualização do banco.
+
 - Reorganizado o formulário Pix do console em duas colunas, com os campos à esquerda e o gerador de QR Code à direita.
 
 - Adicionada a área Pagamentos PlaceHub com faturas abertas, histórico, QR Code Pix, Copia e Cola e envio opcional de comprovante.

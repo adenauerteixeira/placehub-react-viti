@@ -1,5 +1,10 @@
 # Continuidade — onde paramos
 
+## Correção da área de pagamentos do tenant
+
+- O QR da chave Pix aparece em Dados para pagamento sem valor. O QR da fatura continua disponível na própria fatura.
+- A consulta de leitura ao Supabase vinculado identificou funções e tabela de pagamentos ausentes. O histórico remoto mostra dez migrations pendentes desde `20261220150000`.
+
 - O formulário Pix do console exibe campos empilhados à esquerda e o gerador de QR Code à direita em telas médias ou maiores. Em telas estreitas, o conteúdo fica empilhado.
 
 ## Pagamentos PlaceHub
