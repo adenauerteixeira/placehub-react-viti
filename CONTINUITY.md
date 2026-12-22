@@ -1,5 +1,7 @@
 # Continuidade — onde paramos
 
+- O formulário Pix do console exibe campos empilhados à esquerda e o gerador de QR Code à direita em telas médias ou maiores. Em telas estreitas, o conteúdo fica empilhado.
+
 ## Pagamentos PlaceHub
 
 - O console configura a chave Pix e gera uma prévia baixável sem valor. Cada fatura aberta apresenta QR Code e Copia e Cola com o valor da cobrança.

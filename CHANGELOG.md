@@ -2,6 +2,8 @@
 
 ## Não lançado
 
+- Reorganizado o formulário Pix do console em duas colunas, com os campos à esquerda e o gerador de QR Code à direita.
+
 - Adicionada a área Pagamentos PlaceHub com faturas abertas, histórico, QR Code Pix, Copia e Cola e envio opcional de comprovante.
 - O console gera uma prévia baixável do QR Pix e permite analisar comprovantes e confirmar o crédito manualmente. Avisos de faturas abertas e vencidas aparecem para administradores da imobiliária.
 

@@ -85,19 +85,21 @@ export function PaymentSettingsForm({ settings }: { settings: PaymentSettings })
     const data = new FormData(event.currentTarget)
     setPreview({ pix_key: String(data.get('key') ?? ''), beneficiary: String(data.get('name') ?? ''),
       pix_city: String(data.get('city') ?? ''), bank_instructions: String(data.get('instructions') ?? '') })
-  }} className="grid gap-3 sm:grid-cols-2">
-    <label className="grid gap-1 text-sm">Chave Pix<Input name="key" defaultValue={settings.pix_key ?? ''} maxLength={77} /></label>
-    <label className="grid gap-1 text-sm">Beneficiário<Input name="name" defaultValue={settings.beneficiary ?? ''} maxLength={120} /></label>
-    <label className="grid gap-1 text-sm">Cidade do beneficiário<Input name="city" defaultValue={settings.pix_city ?? ''} maxLength={80} /></label>
-    <label className="grid gap-1 text-sm sm:col-span-2">Dados bancários adicionais
-      <Textarea name="instructions" defaultValue={settings.bank_instructions ?? ''} maxLength={1000} />
-    </label>
-    <div className="space-y-2 sm:col-span-2">
+  }} className="grid items-start gap-6 md:grid-cols-2">
+    <div className="grid gap-3">
+      <label className="grid gap-1 text-sm">Chave Pix<Input name="key" defaultValue={settings.pix_key ?? ''} maxLength={77} /></label>
+      <label className="grid gap-1 text-sm">Beneficiário<Input name="name" defaultValue={settings.beneficiary ?? ''} maxLength={120} /></label>
+      <label className="grid gap-1 text-sm">Cidade do beneficiário<Input name="city" defaultValue={settings.pix_city ?? ''} maxLength={80} /></label>
+      <label className="grid gap-1 text-sm">Dados bancários adicionais
+        <Textarea name="instructions" defaultValue={settings.bank_instructions ?? ''} maxLength={1000} />
+      </label>
+      <div><Button disabled={pending}>Salvar dados de pagamento</Button></div>
+    </div>
+    <div className="space-y-2 md:border-l md:pl-6">
       <h3 className="font-medium">Gerador de QR Code Pix</h3>
       <p className="text-sm text-muted-foreground">A prévia usa a chave, o beneficiário e a cidade informados. O QR da fatura inclui o valor correspondente.</p>
       {code ? <PixQr code={code} downloadable /> : <p className="text-sm">Preencha os dados válidos do Pix para gerar a prévia.</p>}
     </div>
-    <div><Button disabled={pending}>Salvar dados de pagamento</Button></div>
   </form>
 }
 
