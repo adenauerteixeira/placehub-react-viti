@@ -1,13 +1,29 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { useTenantOutletContext } from '@/features/tenant/tenant-layout'
-import { useBillingSettings } from './api'
+import { useBillingSettings, useTenantPlanLimits } from './api'
 import { InvoiceList } from './invoice-list'
 import { ErrorState } from '@/components/list-state'
 
 export function TenantBillingPage() {
   const { tenant } = useTenantOutletContext()
   const settings = useBillingSettings()
+  const plan = useTenantPlanLimits(tenant.id)
   return <div className="flex flex-col gap-5">
+    <Card><CardHeader><CardTitle>Plano contratado</CardTitle></CardHeader>
+      <CardContent className="space-y-2 text-sm">
+        {plan.isError && <ErrorState onRetry={() => void plan.refetch()} />}
+        {plan.data && <>
+          <p className="font-medium">{plan.data.plan_name}</p>
+          <p>Anúncios ativos · {plan.data.active_listing_limit ?? 'A definir'}</p>
+          <p>Fotos por anúncio · {plan.data.photo_limit}</p>
+          <p>Destaques por mês · {plan.data.monthly_feature_limit ?? 'A definir'}</p>
+          <p>Identidade visual · {plan.data.branding_level === 'full' ? 'Completa' : plan.data.branding_level === 'basic' ? 'Básica' : 'A definir'}</p>
+          <p>Relatórios · {plan.data.reports_level === 'extended' ? 'Ampliados' : plan.data.reports_level === 'basic' ? 'Básicos' : 'A definir'}</p>
+          <p>Atendimento prioritário · {plan.data.priority_support === null ? 'A definir' : plan.data.priority_support ? 'Sim' : 'Não'}</p>
+        </>}
+        {plan.isSuccess && !plan.data && <p>Nenhum contrato ativo vinculado.</p>}
+      </CardContent>
+    </Card>
     <Card><CardHeader><CardTitle>Dados para pagamento</CardTitle></CardHeader>
       <CardContent className="space-y-2 text-sm">
         {settings.isError && <ErrorState onRetry={() => void settings.refetch()} />}

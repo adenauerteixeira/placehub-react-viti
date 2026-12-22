@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { Loader2, Star, Trash2, Upload } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
@@ -7,6 +7,7 @@ import { errorMessage } from '@/lib/errors'
 import {
   announcementImageUrl,
   useAnnouncementImages,
+  useAnnouncementPhotoLimit,
   useRemoveAnnouncementImage,
   useSetCoverImage,
   useUploadAnnouncementImage,
@@ -22,6 +23,8 @@ export function AnnouncementGallery({
   tenantId: string
 }) {
   const { data: images } = useAnnouncementImages(announcementId)
+  const { data: photoLimit, isError: limitError } = useAnnouncementPhotoLimit()
+  const [sending, setSending] = useState(false)
   const upload = useUploadAnnouncementImage(announcementId, tenantId)
   const remove = useRemoveAnnouncementImage(announcementId)
   const setCover = useSetCoverImage(announcementId)
@@ -32,18 +35,30 @@ export function AnnouncementGallery({
     e.target.value = ''
     if (files.length === 0) return
 
-    for (const file of files) {
-      if (file.size > MAX_SIZE_BYTES) {
-        toast.error('Arquivo muito grande', { description: `${file.name}: o limite é 5 MB.` })
-        continue
+    if (photoLimit === undefined || images === undefined) return
+    const available = Math.max(0, photoLimit - images.length)
+    if (files.length > available) {
+      toast.error(`Selecione até ${available} foto(s)`, { description: 'O limite inclui as fotos já enviadas.' })
+      return
+    }
+
+    setSending(true)
+    try {
+      for (const file of files) {
+        if (file.size > MAX_SIZE_BYTES) {
+          toast.error('Arquivo muito grande', { description: `${file.name}: o limite é 5 MB.` })
+          continue
+        }
+        try {
+          await upload.mutateAsync(file)
+        } catch (error) {
+          toast.error(`Não foi possível enviar ${file.name}`, {
+            description: errorMessage(error),
+          })
+        }
       }
-      try {
-        await upload.mutateAsync(file)
-      } catch (error) {
-        toast.error(`Não foi possível enviar ${file.name}`, {
-          description: errorMessage(error),
-        })
-      }
+    } finally {
+      setSending(false)
     }
   }
 
@@ -51,16 +66,17 @@ export function AnnouncementGallery({
     <div className="flex flex-col gap-4">
       <div className="flex items-center justify-between">
         <p className="text-muted-foreground text-sm">
-          Envie as fotos do imóvel. A primeira enviada vira a capa — clique na estrela pra trocar.
+          {photoLimit !== undefined && images !== undefined && `${images.length} de ${photoLimit} fotos. `}
+          A primeira foto vira a capa. Clique na estrela para trocar.
         </p>
         <Button
           type="button"
           variant="outline"
           size="sm"
-          disabled={upload.isPending}
+          disabled={sending || photoLimit === undefined || images === undefined || images.length >= photoLimit}
           onClick={() => inputRef.current?.click()}
         >
-          {upload.isPending ? <Loader2 className="animate-spin" /> : <Upload />}
+          {sending ? <Loader2 className="animate-spin" /> : <Upload />}
           Enviar fotos
         </Button>
         <input
@@ -72,6 +88,8 @@ export function AnnouncementGallery({
           onChange={handleFilesChange}
         />
       </div>
+
+      {limitError && <p className="text-destructive text-sm">Não foi possível consultar o limite de fotos.</p>}
 
       {images && images.length === 0 && (
         <p className="text-muted-foreground text-sm">Nenhuma foto enviada ainda.</p>

@@ -2,6 +2,8 @@
 
 ## Não lançado
 
+- Estruturados os benefícios dos planos no console de cobrança, com limites de anúncios e destaques, níveis de identidade e relatórios e prioridade de atendimento. Galerias passam a limitar novos registros a 15 fotos por anúncio.
+
 - Removidos os cards de perfil da capa. Permanecem os quatro cards de imóveis e as pessoas na mesa da maquete.
 
 - Atualizada a cena da capa com clientes escolhendo uma unidade na maquete e cards de lote e condomínio fechado.

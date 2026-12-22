@@ -14,7 +14,7 @@ import { InvoiceList } from './invoice-list'
 import { PlanCatalog } from './billing-plans'
 
 const eventLabels: Record<string, string> = {
-  plan_created: 'Plano criado', plan_deleted: 'Plano excluído', plan_details_saved: 'Detalhes do plano salvos', plan_availability: 'Disponibilidade alterada', subscription_saved: 'Contrato salvo',
+  plan_created: 'Plano criado', plan_deleted: 'Plano excluído', plan_details_saved: 'Detalhes do plano salvos', plan_limits_saved: 'Limites do plano salvos', plan_availability: 'Disponibilidade alterada', subscription_saved: 'Contrato salvo',
   invoice_generated: 'Cobrança gerada', receive: 'Recebimento registrado', cancel: 'Cobrança cancelada',
   reverse: 'Baixa estornada', settings_saved: 'Dados de pagamento atualizados',
 }

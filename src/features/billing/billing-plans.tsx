@@ -27,6 +27,26 @@ function validPlanDetails(details: ReturnType<typeof planDetails>) {
 
 function PlanFields({ plan }: { plan?: BillingPlan }) {
   return <div className="grid gap-4">
+    <div className="grid gap-3 sm:grid-cols-2">
+      <label className="grid gap-1.5 text-sm font-medium">Anúncios ativos
+        <Input name="listings" type="number" min={0} step={1} required defaultValue={plan?.active_listing_limit ?? ''} />
+      </label>
+      <label className="grid gap-1.5 text-sm font-medium">Destaques por mês
+        <Input name="features" type="number" min={0} step={1} required defaultValue={plan?.monthly_feature_limit ?? ''} />
+      </label>
+      <label className="grid gap-1.5 text-sm font-medium">Identidade visual
+        <select name="branding" className="rounded-md border bg-background p-2" defaultValue={plan?.branding_level ?? 'basic'}>
+          <option value="basic">Básica</option><option value="full">Completa</option>
+        </select>
+      </label>
+      <label className="grid gap-1.5 text-sm font-medium">Relatórios
+        <select name="reports" className="rounded-md border bg-background p-2" defaultValue={plan?.reports_level ?? 'basic'}>
+          <option value="basic">Básicos</option><option value="extended">Ampliados</option>
+        </select>
+      </label>
+    </div>
+    <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="priority" defaultChecked={plan?.priority_support ?? false} /> Atendimento prioritário</label>
+    <p className="text-sm text-muted-foreground">Limite atual de fotos para todos os planos · 15 por anúncio.</p>
     <label className="grid gap-1.5 text-sm font-medium">Descrição do plano
       <Textarea name="description" required maxLength={1000} defaultValue={plan?.description ?? ''} placeholder="Para quem este plano é indicado?" />
     </label>
@@ -48,13 +68,13 @@ function PlanEditor({ open, plan, onClose }: { open: boolean; plan: BillingPlan 
     const data = new FormData(e.currentTarget)
     const details = planDetails(data)
     if (!validPlanDetails(details)) return
-    if (plan) {
-      if (await run('billing_save_plan_details', { p_id: plan.id, ...details })) onClose()
-      return
-    }
-    const cents = parseReais(String(data.get('amount') ?? ''))
+    const cents = plan?.monthly_cents ?? parseReais(String(data.get('amount') ?? ''))
     if (!cents) { toast.error('Informe uma mensalidade válida, como 199,90.'); return }
-    if (await run('billing_create_plan_with_details', { p_name: String(data.get('name')).trim(), p_cents: cents, ...details })) onClose()
+    if (await run('billing_save_plan_with_limits', {
+      p_id: plan?.id ?? null, p_name: plan?.name ?? String(data.get('name')).trim(), p_cents: cents, ...details,
+      p_listings: Number(data.get('listings')), p_features: Number(data.get('features')),
+      p_branding: data.get('branding'), p_reports: data.get('reports'), p_priority: data.has('priority'),
+    })) onClose()
   }
   return <Dialog open={open} onOpenChange={(next) => !next && onClose()}>
     {open && <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-lg">

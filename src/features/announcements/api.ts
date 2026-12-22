@@ -467,15 +467,11 @@ export function useUploadAnnouncementImage(announcementId: string, tenantId: str
       const ext = file.name.split('.').pop() || 'jpg'
       const path = `${tenantId}/announcements/${announcementId}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`
 
-      const { error: uploadError } = await supabase.storage
-        .from(BUCKET)
-        .upload(path, file, { contentType: file.type })
-      if (uploadError) throw uploadError
-
-      const { count } = await supabase
+      const { count, error: countError } = await supabase
         .from('announcement_images')
         .select('id', { count: 'exact', head: true })
         .eq('announcement_id', announcementId)
+      if (countError) throw countError
 
       const { data, error } = await supabase
         .from('announcement_images')
@@ -490,11 +486,31 @@ export function useUploadAnnouncementImage(announcementId: string, tenantId: str
         .single()
 
       if (error) throw error
+      const { error: uploadError } = await supabase.storage
+        .from(BUCKET)
+        .upload(path, file, { contentType: file.type })
+      if (uploadError) {
+        const { error: cleanupError } = await supabase.from('announcement_images').delete().eq('id', data.id)
+        if (cleanupError) throw new Error('Falha no envio e na remoção do registro da foto. Atualize a galeria e remova o registro incompleto.')
+        throw uploadError
+      }
       return data
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['announcement-images', announcementId] })
     },
+  })
+}
+
+export function useAnnouncementPhotoLimit() {
+  return useQuery({
+    queryKey: ['announcement-photo-limit'],
+    queryFn: async (): Promise<number> => {
+      const { data, error } = await supabase.rpc('announcement_photo_limit')
+      if (error) throw error
+      return data as number
+    },
+    staleTime: 60_000,
   })
 }
 

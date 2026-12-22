@@ -4,10 +4,32 @@ import { supabase } from '@/lib/supabase'
 import { errorMessage } from '@/lib/errors'
 import { todayBrazil, type BillingInvoice, type PaymentSettings } from './billing-utils'
 
-export type BillingPlan = { id: string; name: string; monthly_cents: number; active: boolean; description: string; included_items: string[]; excluded_items: string[] }
+export type BillingPlan = {
+  id: string; name: string; monthly_cents: number; active: boolean; description: string
+  included_items: string[]; excluded_items: string[]
+  active_listing_limit: number | null; monthly_feature_limit: number | null
+  branding_level: 'basic' | 'full' | null; reports_level: 'basic' | 'extended' | null
+  priority_support: boolean | null
+}
 export type Subscription = { id: string; tenant_id: string; plan_id: string; billing_day: number; next_due: string; active: boolean }
 export type BillingTenant = { id: string; name: string; active: boolean }
 export type BillingEvent = { id: string; tenant_id: string | null; invoice_id: string | null; actor_id: string | null; action: string; details: Record<string, unknown>; created_at: string }
+export type TenantPlanLimits = {
+  plan_id: string; plan_name: string; active_listing_limit: number | null; monthly_feature_limit: number | null
+  photo_limit: number; branding_level: 'basic' | 'full' | null; reports_level: 'basic' | 'extended' | null
+  priority_support: boolean | null
+}
+
+export function useTenantPlanLimits(tenantId: string) {
+  return useQuery({
+    queryKey: ['billing', 'tenant-plan-limits', tenantId],
+    queryFn: async (): Promise<TenantPlanLimits | null> => {
+      const { data, error } = await supabase.rpc('current_tenant_plan_limits')
+      if (error) throw error
+      return (data as TenantPlanLimits[])[0] ?? null
+    },
+  })
+}
 
 function read<T>(result: { data: unknown; error: unknown }): T {
   if (result.error) throw result.error

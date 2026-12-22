@@ -1,5 +1,13 @@
 # Continuidade — onde paramos
 
+## Planos e limites · 2026-12-21
+
+- Branch `codex/limites-planos-fase1`. Criadas migrations locais para benefícios estruturados e limite de 15 fotos por anúncio. O console permite editar os benefícios e a imobiliária pode consultar o contrato ativo.
+- A galeria reserva o registro antes do envio ao Storage e remove a reserva quando o envio falha. O banco serializa inclusões por anúncio e o Storage exige o registro para novos arquivos de anúncios. Fotos antigas acima do limite são preservadas.
+- Build e lint dos arquivos alterados aprovados. As migrations foram aplicadas em PostgreSQL descartável com Storage simulado, e a inclusão da 16ª foto foi recusada. A integração com Supabase Storage e RLS real ainda precisa de validação local isolada antes de produção. A atualização do frontend e das migrations precisa ser coordenada, pois o envio antigo grava o arquivo antes do registro.
+- Pendentes os controles de anúncios, destaques, identidade, relatórios e suporte, além da implementação de upgrade proporcional e downgrade no próximo ciclo. A troca de plano existente ainda segue o comportamento anterior. Definir quais status consomem vagas e o ciclo dos destaques antes de ativar os respectivos bloqueios.
+- Nenhuma alteração de produção ou publicação realizada. A solução usa os recursos existentes de React e Supabase.
+
 ## Capa com cards de imóveis
 
 - Removidos os dois cards de perfil e suas conexões. Mantidos os cards de casa, apartamento, lote e entrada de condomínio, além das pessoas no escritório.
