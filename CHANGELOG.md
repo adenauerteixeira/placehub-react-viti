@@ -2,6 +2,8 @@
 
 ## Não lançado
 
+- A referência do crédito é sugerida com o meio, a imobiliária e a data do comprovante. O administrador pode editar a sugestão.
+
 - Comprovantes de pagamento abrem em uma prévia no modal do console, com suporte a imagens e PDFs.
 - Adicionadas notificações no console para envio de comprovantes e confirmação de recebimentos, com leitura individual e acesso à cobrança.
 

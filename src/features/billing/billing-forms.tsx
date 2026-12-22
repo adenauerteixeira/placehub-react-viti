@@ -104,6 +104,34 @@ export function PaymentSettingsForm({ settings }: { settings: PaymentSettings })
   </form>
 }
 
+function CreditFields({ tenantName, receiptDate }: { tenantName: string; receiptDate?: string }) {
+  const [creditDate, setCreditDate] = useState(todayBrazil())
+  const [method, setMethod] = useState('pix')
+  const [editedReference, setEditedReference] = useState<string | null>(null)
+  const methodLabels: Record<string, string> = {
+    pix: 'Pix recebido', transfer: 'Transferência recebida', cash: 'Dinheiro recebido', other: 'Pagamento recebido',
+  }
+  const methodLabel = methodLabels[method] ?? 'Pagamento recebido'
+  const referenceDate = receiptDate ? todayBrazil(new Date(receiptDate)) : creditDate
+  const formattedDate = formatBillingDate(referenceDate)
+  const nameLimit = Math.max(0, 120 - methodLabel.length - formattedDate.length - 7)
+  const suggestedReference = methodLabel + ' de ' + tenantName.slice(0, nameLimit) + ' em ' + formattedDate
+  return <>
+    <label className="grid gap-1 text-sm">Data do crédito
+      <Input name="date" type="date" value={creditDate} onChange={(e) => setCreditDate(e.target.value)} max={todayBrazil()} required />
+    </label>
+    <label className="grid gap-1 text-sm">Meio
+      <select name="method" className="rounded-lg border bg-background p-2" value={method} onChange={(e) => setMethod(e.target.value)}>
+        <option value="pix">Pix</option><option value="transfer">Transferência</option><option value="cash">Dinheiro</option><option value="other">Outro</option>
+      </select>
+    </label>
+    <label className="grid gap-1 text-sm">Referência do crédito
+      <Input name="reference" value={editedReference ?? suggestedReference} onChange={(e) => setEditedReference(e.target.value)} required maxLength={120} />
+      <span className="text-xs text-muted-foreground">Sugestão editável. Você pode informar o ID da transação do banco.</span>
+    </label>
+  </>
+}
+
 export function InvoiceDialog({ invoice, tenantName, onClose }: { invoice: BillingInvoice | null; tenantName: string; onClose: () => void }) {
   const { run, pending } = useBillingSubmit()
   const { confirmWithReason } = useConfirm()
@@ -147,13 +175,7 @@ export function InvoiceDialog({ invoice, tenantName, onClose }: { invoice: Billi
       </div>)}
       {invoice.status === 'open' && <form onSubmit={receive} className="grid gap-3">
         <p className="text-sm text-muted-foreground">Confira o crédito no extrato antes de confirmar o recebimento integral.</p>
-        <label className="grid gap-1 text-sm">Data do crédito<Input name="date" type="date" defaultValue={todayBrazil()} max={todayBrazil()} required /></label>
-        <label className="grid gap-1 text-sm">Meio
-          <select name="method" className="rounded-lg border bg-background p-2">
-            <option value="pix">Pix</option><option value="transfer">Transferência</option><option value="cash">Dinheiro</option><option value="other">Outro</option>
-          </select>
-        </label>
-        <label className="grid gap-1 text-sm">Referência do crédito<Input name="reference" required maxLength={120} /></label>
+        <CreditFields tenantName={tenantName} receiptDate={receipts.data?.find((receipt) => receipt.status === 'pending')?.submitted_at} />
         <Button disabled={pending}>Confirmar recebimento</Button>
       </form>}
       {invoice.status === 'paid' && <p className="text-sm">Recebida em {formatBillingDate(invoice.paid_date)} · {invoice.payment_method} · {invoice.payment_reference}</p>}

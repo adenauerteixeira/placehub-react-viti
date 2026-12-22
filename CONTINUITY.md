@@ -1,5 +1,7 @@
 # Continuidade — onde paramos
 
+- Na baixa, a referência é sugerida com o nome da imobiliária e a data de envio do comprovante pendente. Sem comprovante, usa a data do crédito informada. A referência continua editável.
+
 ## Prévia e notificações de pagamentos
 
 - O console abre comprovantes privados em modal. PDFs são renderizados localmente com PDF.js e permitem navegar entre páginas.
