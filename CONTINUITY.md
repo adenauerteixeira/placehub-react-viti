@@ -4,8 +4,8 @@
 
 - A API pública do projeto de produção `pjaghnpdsocvcgfmtcqp` retornou PGRST205 para as tabelas de suporte. O histórico remoto confirmou que `20261222200000_priority_support.sql` está pendente.
 - Com autorização explícita, a migration `20261222200000_priority_support.sql` foi aplicada e registrada em `pjaghnpdsocvcgfmtcqp`. A verificação confirmou as tabelas, RLS e execução autenticada. A API negou acesso anônimo com 42501.
-- As outras sete migrations continuam pendentes. A tela local orienta a atualização do banco quando a estrutura de suporte está ausente. O frontend não foi publicado nesta etapa.
-- Como a migration de suporte foi aplicada antes de uma versão anterior pendente, confira o plano de migrations e a necessidade de `--include-all` na próxima publicação autorizada.
+- As sete migrations restantes foram aplicadas com autorização em `pjaghnpdsocvcgfmtcqp` usando `--include-all`. A simulação posterior confirmou o banco atualizado.
+- A verificação confirmou as funções de identidade, relatórios e captação, RLS dos eventos e acesso anônimo restrito ao envio. O frontend permanece sem deploy nesta etapa.
 
 ## Captação de leads e campanhas
 
@@ -13,7 +13,7 @@
 - Um novo interesse no mesmo anúncio e telefone reutiliza o lead aberto e registra o evento. A atribuição inicial do lead é preservada. Cada evento recebe a última campanha UTM da sessão.
 - Cliques no WhatsApp geram eventos sem criar contatos. A aba Campanhas em Leads gera links e mostra interesses, leads distintos e cliques por campanha.
 - A sessão usa armazenamento do navegador. Sem UTM, a origem aparece como direto ou sem campanha. A proteção básica limita tentativas por sessão e deduplica cliques próximos. Não há serviço externo de rastreamento.
-- As três migrations foram aplicadas somente ao Supabase local. O teste SQL cobre acesso anônimo, deduplicação, atribuição e isolamento. Produção aguarda autorização explícita.
+- As três migrations foram validadas localmente e aplicadas em produção com autorização. O teste SQL local cobre acesso anônimo, deduplicação, atribuição e isolamento.
 
 ## Benefícios operacionais dos planos
 
@@ -22,7 +22,7 @@
 - Relatórios básicos consultam resumos agregados com RLS. Os ampliados oferecem tabelas, filtros, impressão e CSV.
 - O aviso de vencimento aparece na área do tenant. Após sete dias, novas publicações ficam bloqueadas até a regularização. Anúncios publicados e backup permanecem acessíveis.
 - Administradores de imobiliárias podem abrir e responder chamados. O console ordena a fila por prioridade do plano no momento da abertura e pela data.
-- As cinco migrations desta entrega foram validadas no Supabase local. A de suporte foi posteriormente aplicada em produção com autorização. As demais aguardam autorização de publicação.
+- As cinco migrations desta entrega foram validadas no Supabase local e aplicadas em produção com autorização.
 - O teste SQL transacional verifica cotas, identidade, inadimplência, prioridade e isolamento RLS, com rollback. O build passou. A suíte unitária tem uma falha preexistente na expectativa da imagem de marketing.
 
 - Na baixa, a referência é sugerida com o nome da imobiliária e a data de envio do comprovante pendente. Sem comprovante, usa a data do crédito informada. A referência continua editável.

@@ -2,6 +2,8 @@
 
 ## Não lançado
 
+- As migrations de benefícios dos planos e captação de leads foram aplicadas ao Supabase de produção. A publicação do frontend permanece separada.
+
 - A tela de Suporte identifica quando a estrutura do banco ainda precisa ser atualizada e orienta a administração da PlaceHub.
 
 - O portal recebe interesses por formulário e registra cliques no WhatsApp. A aba Campanhas em Leads gera links UTM e mostra os resultados por origem.
