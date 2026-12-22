@@ -2,6 +2,8 @@
 
 ## Não lançado
 
+## [0.1.0] - 2026-12-22
+
 - O editor da Cortesia Premium apresenta os benefícios preenchidos e editáveis diretamente. Novas cortesias copiam a apresentação comercial do Premium, que também pode ser restaurada no editor.
 
 - Adicionado o plano Cortesia Premium, com isenção de mensalidade, benefícios herdados do Premium e ajustes configuráveis. A ativação em contratos existentes é imediata.

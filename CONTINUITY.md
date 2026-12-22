@@ -1,5 +1,11 @@
 # Continuidade — onde paramos
 
+## Publicação v0.1.0
+
+- As migrations `20261223010000_premium_courtesy.sql` e `20261223020000_courtesy_premium_defaults.sql` foram aplicadas com autorização no Supabase de produção `pjaghnpdsocvcgfmtcqp`. A simulação posterior confirmou que não há migrations pendentes.
+- O código versionado foi publicado na Vercel, projeto `placehub`, com o release `eba441a`. O domínio `https://casah.imb.br/version.json` retornou `0.1.0`, igual a `VERSION.md`.
+- As três alterações locais não versionadas ficaram fora do release. Não houve push para o GitHub. A criação e atribuição da cortesia continuam sendo ações manuais no console.
+
 ## Cortesia Premium
 
 - O editor exibe os benefícios herdados diretamente nos campos. Alterações criam ajustes individuais, com opção de restaurar cada valor. Novas cortesias copiam a apresentação comercial do Premium. Para uma cortesia existente, o botão Copiar apresentação do Premium substitui os textos no formulário, antes de salvar.
