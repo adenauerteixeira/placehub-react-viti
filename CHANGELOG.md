@@ -2,6 +2,8 @@
 
 ## Não lançado
 
+## [0.1.1] - 2026-12-22
+
 - Atualizadas as dependências para corrigir os alertas da auditoria npm. Corrigidos nomes duplicados em três funções do Supabase e atualizadas as expectativas do teste da capa institucional.
 
 ## [0.1.0] - 2026-12-22

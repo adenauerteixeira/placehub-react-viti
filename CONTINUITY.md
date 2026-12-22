@@ -2,9 +2,12 @@
 
 ## Segurança das dependências
 
+- Publicado o frontend v0.1.1 na Vercel e as funções `invite-tenant-user`, `backup-tenant-data` e `restore-tenant-data` no Supabase `pjaghnpdsocvcgfmtcqp`. As três constam como ativas. A versão pública em `https://casah.imb.br/version.json` corresponde a `VERSION.md`.
+- O build de produção e a auditoria passaram. Os 60 testes unitários passaram localmente. Os fluxos autenticados das funções não foram exercitados em produção.
+
 - A auditoria npm completa e a auditoria de produção passaram a informar zero vulnerabilidades. Vite, React Router, Zod e dependências relacionadas foram atualizados sem `--force`.
-- O lint identificou declarações duplicadas em três Edge Functions. Os nomes locais foram corrigidos, preservando as verificações de autorização. Essas funções ainda precisam de publicação autorizada no Supabase para receber a correção.
-- O teste da capa institucional passou a verificar a imagem e a chamada atuais. A entrega permanece local, aguardando autorização específica para publicação.
+- O lint identificou declarações duplicadas em três Edge Functions. Os nomes foram corrigidos, preservando as verificações de autorização. As funções foram publicadas com autorização.
+- O teste da capa institucional passou a verificar a imagem e a chamada atuais.
 
 ## Publicação v0.1.0
 
