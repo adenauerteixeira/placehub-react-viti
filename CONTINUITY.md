@@ -3,7 +3,9 @@
 ## Diagnóstico do suporte
 
 - A API pública do projeto de produção `pjaghnpdsocvcgfmtcqp` retornou PGRST205 para as tabelas de suporte. O histórico remoto confirmou que `20261222200000_priority_support.sql` está pendente.
-- A tela local agora orienta a atualização do banco quando a estrutura de suporte está ausente. A aplicação em produção exige autorização específica.
+- Com autorização explícita, a migration `20261222200000_priority_support.sql` foi aplicada e registrada em `pjaghnpdsocvcgfmtcqp`. A verificação confirmou as tabelas, RLS e execução autenticada. A API negou acesso anônimo com 42501.
+- As outras sete migrations continuam pendentes. A tela local orienta a atualização do banco quando a estrutura de suporte está ausente. O frontend não foi publicado nesta etapa.
+- Como a migration de suporte foi aplicada antes de uma versão anterior pendente, confira o plano de migrations e a necessidade de `--include-all` na próxima publicação autorizada.
 
 ## Captação de leads e campanhas
 
@@ -20,7 +22,7 @@
 - Relatórios básicos consultam resumos agregados com RLS. Os ampliados oferecem tabelas, filtros, impressão e CSV.
 - O aviso de vencimento aparece na área do tenant. Após sete dias, novas publicações ficam bloqueadas até a regularização. Anúncios publicados e backup permanecem acessíveis.
 - Administradores de imobiliárias podem abrir e responder chamados. O console ordena a fila por prioridade do plano no momento da abertura e pela data.
-- As cinco migrations desta entrega foram aplicadas somente ao Supabase local. Produção e frontend aguardam autorização de publicação.
+- As cinco migrations desta entrega foram validadas no Supabase local. A de suporte foi posteriormente aplicada em produção com autorização. As demais aguardam autorização de publicação.
 - O teste SQL transacional verifica cotas, identidade, inadimplência, prioridade e isolamento RLS, com rollback. O build passou. A suíte unitária tem uma falha preexistente na expectativa da imagem de marketing.
 
 - Na baixa, a referência é sugerida com o nome da imobiliária e a data de envio do comprovante pendente. Sem comprovante, usa a data do crédito informada. A referência continua editável.
