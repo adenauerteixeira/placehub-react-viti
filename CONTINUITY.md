@@ -1,5 +1,7 @@
 # Continuidade — onde paramos
 
+- O seletor de comprovantes em Pagamentos PlaceHub agora destaca a ação de escolher arquivo e mostra o nome selecionado. O envio mantém as validações existentes.
+
 ## Resumo financeiro do tenant
 
 - Plano contratado e Dados para pagamento exibem campos em cartões com cores PlaceHub. O pagamento mostra o valor e vencimento da fatura aberta mais antiga, com QR Pix e Copia e Cola correspondentes. Sem fatura, a mensalidade é apresentada como referência.

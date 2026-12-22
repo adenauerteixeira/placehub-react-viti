@@ -1,8 +1,8 @@
 import { useState, type FormEvent } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { toast } from 'sonner'
+import { FileText, SendHorizontal, Upload } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { supabase } from '@/lib/supabase'
 import { formatBillingDate, formatReais, invoiceLabel, invoicePixCode, type BillingInvoice, type PaymentSettings } from './billing-utils'
@@ -19,6 +19,7 @@ function OpenPayment({ invoice, settings, receipts }: {
   const code = invoicePixCode(invoice, settings)
   const history = receipts.filter((receipt) => receipt.invoice_id === invoice.id)
   const pending = history.some((receipt) => receipt.status === 'pending')
+  const fileInputId = 'receipt-file-' + invoice.id
   async function upload(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (!file) return
@@ -57,11 +58,21 @@ function OpenPayment({ invoice, settings, receipts }: {
         <Button type="button" size="sm" variant="outline" onClick={() => void openPaymentReceipt(receipt.object_path)}>Ver</Button>
         {receipt.review_reason && <span className="text-muted-foreground">{receipt.review_reason}</span>}
       </div>)}
-      {!pending && <form onSubmit={upload} className="flex flex-wrap items-end gap-3">
-        <label className="grid gap-1 text-sm">PDF, PNG ou JPEG até 5 MB
-          <Input type="file" accept="application/pdf,image/png,image/jpeg" required onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
-        </label>
-        <Button disabled={!file || submitReceipt.isPending}>Enviar comprovante</Button>
+      {!pending && <form onSubmit={upload} className="space-y-3 rounded-xl border border-dashed border-primary/40 bg-primary/5 p-4">
+        <p id={fileInputId + '-help'} className="text-sm text-muted-foreground">Selecione um arquivo PDF, PNG ou JPEG de até 5 MB.</p>
+        <div className="flex flex-wrap items-center gap-3">
+          <input id={fileInputId} type="file" className="peer sr-only" disabled={submitReceipt.isPending} aria-describedby={fileInputId + '-help'}
+            accept="application/pdf,image/png,image/jpeg" required onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
+          <label htmlFor={fileInputId}
+            className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground shadow-sm transition hover:bg-primary/90 peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2 peer-disabled:cursor-not-allowed peer-disabled:opacity-60">
+            <Upload size={17} aria-hidden="true" /> {file ? 'Trocar arquivo' : 'Escolher comprovante'}
+          </label>
+          <span className="flex min-w-0 items-center gap-2 text-sm text-muted-foreground" aria-live="polite">
+            <FileText size={16} className="shrink-0" aria-hidden="true" />
+            <span className="break-all">{file?.name ?? 'Nenhum arquivo selecionado'}</span>
+          </span>
+          <Button variant="outline" disabled={!file || submitReceipt.isPending}><SendHorizontal size={16} /> {submitReceipt.isPending ? 'Enviando…' : 'Enviar comprovante'}</Button>
+        </div>
       </form>}
       <p className="text-xs text-muted-foreground">O envio é opcional. A fatura será quitada após a PlaceHub confirmar o crédito.</p>
     </div>
