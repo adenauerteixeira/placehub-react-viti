@@ -1,5 +1,14 @@
 # Continuidade — onde paramos
 
+## Consumo e mudanças de plano
+
+- Somente publicados consomem a cota do plano. Todos os demais status consomem a cota global por imobiliária, inicialmente 10, configurável em Cobranças → Planos.
+- A listagem mostra o consumo de ambas as cotas e os reservados. Os bloqueios de novas entradas nas cotas são aplicados no banco, preservando registros existentes.
+- Downgrades entram no próximo vencimento, com aviso à imobiliária e opção de cancelar. Cobranças futuras abertas são ajustadas com auditoria.
+- Upgrades entram imediatamente. A diferença proporcional altera a cobrança aberta ou entra na próxima mensalidade quando a atual está paga. O motivo aparece na cobrança e na auditoria.
+- Mudanças entre planos de mesmo preço e alterações que exigiriam modificar cobranças pagas ou canceladas são bloqueadas para revisão. Migrations aplicadas somente no Supabase local.
+- Regras de cota e cobrança foram conferidas em transações locais revertidas ao final.
+
 ## Página de edição dos planos
 
 - A edição e a criação de planos passaram a usar `/cobrancas/planos/:planId`, com retorno à aba Planos. Os campos explicam os limites e distinguem os textos comerciais dos benefícios configurados.

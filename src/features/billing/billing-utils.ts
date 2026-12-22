@@ -11,6 +11,8 @@ export type BillingInvoice = {
   subscription_id: string
   plan_name: string
   amount_cents: number
+  adjustment_cents: number
+  adjustment_description: string | null
   due_date: string
   status: InvoiceStatus
   paid_date: string | null

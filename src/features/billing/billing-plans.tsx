@@ -7,6 +7,7 @@ import { useConfirm } from '@/hooks/use-confirm'
 import { useBillingSubmit, type BillingPlan, type Subscription } from './api'
 import { formatReais } from './billing-utils'
 import { nextPlanSort, sortPlans, type PlanSort, type PlanSortKey } from './plan-sort'
+import { UnpublishedLimitSettings } from './unpublished-limit-settings'
 
 export function PlanCatalog({ plans, subscriptions }: { plans: BillingPlan[]; subscriptions: Subscription[] }) {
   const [sort, setSort] = useState<PlanSort>({ key: 'name', direction: 'asc' })
@@ -37,7 +38,7 @@ export function PlanCatalog({ plans, subscriptions }: { plans: BillingPlan[]; su
     </TableHead>
   }
   const active = plans.filter((plan) => plan.active).length
-  return <section className="plan-catalog">
+  return <><UnpublishedLimitSettings /><section className="plan-catalog">
     <header className="plan-catalog-header">
       <div className="plan-catalog-heading">
         <span className="plan-catalog-icon"><Layers3 size={22} aria-hidden="true" /></span>
@@ -79,5 +80,5 @@ export function PlanCatalog({ plans, subscriptions }: { plans: BillingPlan[]; su
         </TableBody>
       </Table>
     </div>
-  </section>
+  </section></>
 }

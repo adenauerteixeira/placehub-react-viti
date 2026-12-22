@@ -14,10 +14,29 @@ export function SubscriptionForm({ tenants, plans, subscriptions }: {
   const [tenantId, setTenantId] = useState('')
   const selected = tenantId || tenants[0]?.id || ''
   const subscription = subscriptions.find((s) => s.tenant_id === selected)
+  const scheduled = subscription as (Subscription & { pending_plan_id?: string | null; pending_effective_date?: string | null }) | undefined
+  const scheduledPlan = plans.find((plan) => plan.id === scheduled?.pending_plan_id)
   const { run, pending } = useBillingSubmit()
+  const { confirm } = useConfirm()
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     const data = new FormData(e.currentTarget)
+    const plan = plans.find((item) => item.id === data.get('plan'))
+    const current = plans.find((item) => item.id === subscription?.plan_id)
+    if (plan && current && plan.id !== current.id) {
+      if (plan.monthly_cents === current.monthly_cents) {
+        toast.error('Os planos têm a mesma mensalidade. Revise os preços antes de alterar o contrato.')
+        return
+      }
+      const upgrade = plan.monthly_cents > current.monthly_cents
+      if (!await confirm({
+        title: upgrade ? 'Confirmar upgrade?' : 'Agendar mudança de plano?',
+        description: upgrade
+          ? 'O plano muda imediatamente. A diferença proporcional entra na cobrança aberta do ciclo ou na próxima mensalidade se a atual já estiver paga.'
+          : 'O plano de menor mensalidade entra em vigor no próximo vencimento. Os dados existentes serão preservados.',
+        confirmLabel: upgrade ? 'Confirmar upgrade' : 'Confirmar mudança',
+      })) return
+    }
     await run('billing_save_subscription', { p_tenant: selected, p_plan: data.get('plan'),
       p_active: data.has('active'), p_first_due: subscription ? null : data.get('due') })
   }
@@ -27,7 +46,7 @@ export function SubscriptionForm({ tenants, plans, subscriptions }: {
         {tenants.map((tenant) => <option key={tenant.id} value={tenant.id}>{tenant.name}</option>)}
       </select>
     </label>
-    {selected && <form key={selected + ':' + subscription?.plan_id + ':' + subscription?.active + ':' + subscription?.next_due}
+    {selected && <form key={selected + ':' + subscription?.plan_id + ':' + subscription?.active + ':' + subscription?.next_due + ':' + scheduled?.pending_plan_id}
       onSubmit={submit} className="flex flex-wrap items-end gap-3">
       <label className="grid gap-1 text-sm">Plano
         <select name="plan" required defaultValue={subscription?.plan_id ?? ''} className="rounded-lg border bg-background p-2">
@@ -41,7 +60,11 @@ export function SubscriptionForm({ tenants, plans, subscriptions }: {
       <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="active" defaultChecked={subscription?.active ?? true} /> Ativo</label>
       <Button disabled={pending || !plans.length}>Salvar contrato</Button>
     </form>}
-    <p className="text-sm text-muted-foreground">A troca vale para cobranças ainda não geradas. Pausar interrompe novas cobranças.</p>
+    {scheduledPlan && scheduled?.pending_effective_date && <div className="flex flex-wrap items-center gap-3 rounded-lg border p-3 text-sm">
+      <span>Downgrade para <strong>{scheduledPlan.name}</strong> em {formatBillingDate(scheduled.pending_effective_date)}.</span>
+      <Button type="button" variant="outline" disabled={pending} onClick={() => void run('billing_cancel_scheduled_plan', { p_tenant: selected })}>Cancelar mudança</Button>
+    </div>}
+    <p className="text-sm text-muted-foreground">Upgrades têm cobrança proporcional. Planos de menor mensalidade entram no próximo ciclo. Pausar interrompe novas cobranças.</p>
   </div>
 }
 
@@ -87,6 +110,10 @@ export function InvoiceDialog({ invoice, tenantName, onClose }: { invoice: Billi
       <DialogHeader><DialogTitle>Cobrança · {tenantName}</DialogTitle>
         <DialogDescription>{invoice.plan_name} · {formatReais(invoice.amount_cents)} · {formatBillingDate(invoice.due_date)} · {invoiceLabel(invoice)}</DialogDescription>
       </DialogHeader>
+      {invoice.adjustment_description && <div className="rounded-lg border p-3 text-sm">
+        <p className="font-medium">Diferença proporcional · {formatReais(invoice.adjustment_cents)}</p>
+        <p className="mt-1 whitespace-pre-line text-muted-foreground">{invoice.adjustment_description}</p>
+      </div>}
       {invoice.status === 'open' && <form onSubmit={receive} className="grid gap-3">
         <p className="text-sm text-muted-foreground">Confira o crédito no extrato antes de confirmar o recebimento integral.</p>
         <label className="grid gap-1 text-sm">Data do crédito<Input name="date" type="date" defaultValue={todayBrazil()} max={todayBrazil()} required /></label>

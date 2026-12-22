@@ -2,6 +2,11 @@
 
 ## Não lançado
 
+- Aplicadas cotas de publicação por plano e de anúncios não publicados por imobiliária, com limite global configurável no console.
+- Implementadas mudanças de plano com upgrade proporcional, motivo na cobrança e downgrade no próximo ciclo.
+
+- Adicionados indicadores de anúncios publicados e reservados e agendamento de downgrade para o próximo ciclo, com aviso à imobiliária.
+
 - A edição de planos agora abre em página própria, com limites, recursos e textos comerciais organizados em seções explicadas.
 
 - Estruturados os benefícios dos planos no console de cobrança, com limites de anúncios e destaques, níveis de identidade e relatórios e prioridade de atendimento. Galerias passam a limitar novos registros a 15 fotos por anúncio.

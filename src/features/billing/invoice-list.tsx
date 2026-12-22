@@ -54,7 +54,9 @@ export function InvoiceList({ tenantId, platform = false, tenants = [], settings
                 const status = invoiceLabel(invoice)
                 return <tr key={invoice.id} className="border-t">
                   {platform && <td className="p-2">{names.get(invoice.tenant_id) ?? invoice.tenant_id}</td>}
-                  <td className="p-2">{invoice.plan_name}</td><td className="p-2">{formatBillingDate(invoice.due_date)}</td>
+                  <td className="p-2">{invoice.plan_name}
+                    {invoice.adjustment_description && <p className="mt-1 whitespace-pre-line text-xs text-muted-foreground">{invoice.adjustment_description}</p>}
+                  </td><td className="p-2">{formatBillingDate(invoice.due_date)}</td>
                   <td className="whitespace-nowrap p-2">{formatReais(invoice.amount_cents)}</td>
                   <td className="p-2"><Badge variant={status === 'Vencida' ? 'destructive' : 'secondary'}>{status}</Badge></td>
                   {platform && <td className="p-2"><Button size="sm" variant="outline" onClick={() => onSelect?.(invoice)}>Abrir</Button></td>}

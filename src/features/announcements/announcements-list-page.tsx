@@ -14,6 +14,7 @@ import { useConfirm } from '@/hooks/use-confirm'
 import { errorMessage } from '@/lib/errors'
 import { ReserveDialog } from '@/features/reservations/reserve-dialog'
 import { useTenantOutletContext } from '@/features/tenant/tenant-layout'
+import { AnnouncementUsage } from './announcement-usage'
 import { useAnnouncementsPage, useDeleteAnnouncement, type Announcement, type AnnouncementStatus } from './api'
 import { DEFAULT_PAGE_SIZE } from '@/lib/pagination'
 import { ANNOUNCEMENT_STATUS_LABELS, ANNOUNCEMENT_STATUS_VARIANT, PROPERTY_TYPE_LABELS } from './labels'
@@ -157,6 +158,7 @@ export function AnnouncementsListPage() {
         </CardAction>
       </CardHeader>
       <CardContent>
+        <AnnouncementUsage tenantId={tenant.id} />
         {isLoading && <TableSkeleton columns={5} />}
 
         {isError && (

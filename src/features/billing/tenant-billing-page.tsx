@@ -1,13 +1,24 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { useQuery } from '@tanstack/react-query'
+import { supabase } from '@/lib/supabase'
 import { useTenantOutletContext } from '@/features/tenant/tenant-layout'
 import { useBillingSettings, useTenantPlanLimits } from './api'
 import { InvoiceList } from './invoice-list'
 import { ErrorState } from '@/components/list-state'
+import { formatBillingDate } from './billing-utils'
 
 export function TenantBillingPage() {
   const { tenant } = useTenantOutletContext()
   const settings = useBillingSettings()
   const plan = useTenantPlanLimits(tenant.id)
+  const scheduled = useQuery({
+    queryKey: ['billing', 'scheduled-plan', tenant.id],
+    queryFn: async (): Promise<{ plan_name: string; effective_date: string; listing_limit: number | null; photo_limit: number } | null> => {
+      const { data, error } = await supabase.rpc('current_tenant_scheduled_plan')
+      if (error) throw error
+      return data?.[0] ?? null
+    },
+  })
   return <div className="flex flex-col gap-5">
     <Card><CardHeader><CardTitle>Plano contratado</CardTitle></CardHeader>
       <CardContent className="space-y-2 text-sm">
@@ -24,6 +35,13 @@ export function TenantBillingPage() {
         {plan.isSuccess && !plan.data && <p>Nenhum contrato ativo vinculado.</p>}
       </CardContent>
     </Card>
+    {scheduled.data && <Card><CardHeader><CardTitle>Mudança de plano agendada</CardTitle></CardHeader>
+      <CardContent className="space-y-2 text-sm">
+        <p>O plano <strong>{scheduled.data.plan_name}</strong> entra em vigor em {formatBillingDate(scheduled.data.effective_date)}.</p>
+        <p>Novos limites · {scheduled.data.listing_limit ?? 'A definir'} anúncios e {scheduled.data.photo_limit} fotos por anúncio.</p>
+        <p className="text-muted-foreground">Revise seus anúncios e faça uma cópia dos dados que desejar. Os dados existentes serão preservados.</p>
+      </CardContent>
+    </Card>}
     <Card><CardHeader><CardTitle>Dados para pagamento</CardTitle></CardHeader>
       <CardContent className="space-y-2 text-sm">
         {settings.isError && <ErrorState onRetry={() => void settings.refetch()} />}

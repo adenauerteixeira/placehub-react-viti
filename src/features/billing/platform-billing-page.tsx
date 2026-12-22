@@ -18,6 +18,10 @@ const eventLabels: Record<string, string> = {
   plan_created: 'Plano criado', plan_deleted: 'Plano excluído', plan_details_saved: 'Detalhes do plano salvos', plan_limits_saved: 'Limites do plano salvos', plan_availability: 'Disponibilidade alterada', subscription_saved: 'Contrato salvo',
   invoice_generated: 'Cobrança gerada', receive: 'Recebimento registrado', cancel: 'Cobrança cancelada',
   reverse: 'Baixa estornada', settings_saved: 'Dados de pagamento atualizados',
+  plan_downgrade_scheduled: 'Downgrade agendado', plan_downgrade_cancelled: 'Downgrade cancelado',
+  plan_downgrade_applied: 'Downgrade aplicado', invoice_plan_adjusted: 'Cobrança ajustada ao plano',
+  unpublished_limit_saved: 'Limite de não publicados atualizado', plan_upgrade_applied: 'Upgrade aplicado',
+  invoice_adjustment_applied: 'Diferença proporcional aplicada',
 }
 
 export function PlatformBillingPage() {
