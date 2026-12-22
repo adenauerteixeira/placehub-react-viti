@@ -2,6 +2,9 @@
 
 ## Cortesia Premium
 
+- O editor exibe os benefícios herdados diretamente nos campos. Alterações criam ajustes individuais, com opção de restaurar cada valor. Novas cortesias copiam a apresentação comercial do Premium. Para uma cortesia existente, o botão Copiar apresentação do Premium substitui os textos no formulário, antes de salvar.
+- A migration `20261223020000_courtesy_premium_defaults.sql` foi validada apenas no Supabase local, com teste transacional dos valores iniciais e da preservação de personalizações existentes.
+
 - No console, em Cobranças → Planos, crie a Cortesia Premium a partir do plano Premium ativo. Em Contratos, selecione a imobiliária e altere o plano para a cortesia. A mudança é imediata.
 - A cortesia acompanha os limites e benefícios operacionais do Premium. Na edição, cada benefício pode ser personalizado ou restaurado à herança. A apresentação comercial é editável separadamente.
 - A cortesia não gera novas faturas. Faturas anteriores são preservadas e podem ser canceladas manualmente quando cabível. Ao voltar a um plano pago, a diferença proporcional entra na próxima mensalidade. Faturas conflitantes do ciclo precisam ser revisadas antes da mudança.

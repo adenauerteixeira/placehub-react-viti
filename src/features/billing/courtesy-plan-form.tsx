@@ -19,7 +19,10 @@ export function CourtesyPlanForm({ plan }: { plan: CourtesyPlan }) {
   const navigate = useNavigate()
   const { run, pending } = useBillingSubmit()
   const [overrides, setOverrides] = useState<CourtesyOverrides>(plan.benefit_overrides ?? {})
-  const [description, setDescription] = useState(plan.description)
+  const [numericDrafts, setNumericDrafts] = useState<Partial<Record<'active_listing_limit' | 'monthly_feature_limit', string>>>({})
+  const [description, setDescription] = useState<string | null>(
+    plan.description === 'Cortesia concedida pela PlaceHub, com benefícios do Premium.' ? null : plan.description,
+  )
   const [included, setIncluded] = useState(plan.included_items.join('\n'))
   const [excluded, setExcluded] = useState(plan.excluded_items.join('\n'))
   const source = useQuery({
@@ -31,23 +34,32 @@ export function CourtesyPlanForm({ plan }: { plan: CourtesyPlan }) {
       return data as BillingPlan
     },
   })
-  function override(key: keyof CourtesyOverrides, enabled: boolean) {
+  const descriptionValue = description ?? (source.data?.description || plan.description)
+  function resetBenefit(key: keyof CourtesyOverrides) {
     setOverrides((old) => {
       const next = { ...old }
-      if (!enabled) delete next[key]
-      else Object.assign(next, { [key]: source.data?.[key] ?? plan[key] ??
-        (key === 'branding_level' || key === 'reports_level' ? 'basic' : key === 'priority_support' ? false : 0) })
+      delete next[key]
       return next
     })
+    if (key === 'active_listing_limit' || key === 'monthly_feature_limit') {
+      setNumericDrafts((old) => { const next = { ...old }; delete next[key]; return next })
+    }
   }
   function setValue(key: keyof CourtesyOverrides, value: string | number | boolean) {
+    if (value === source.data?.[key]) { resetBenefit(key); return }
     setOverrides((old) => ({ ...old, [key]: value }))
+  }
+  function restorePresentation() {
+    if (!source.data) return
+    setDescription(source.data.description || 'Cortesia concedida pela PlaceHub.')
+    setIncluded(source.data.included_items.join('\n'))
+    setExcluded(source.data.excluded_items.join('\n'))
   }
   async function save(e: React.FormEvent) {
     e.preventDefault()
     const lines = (s: string) => s.split(/\r?\n/).map((v) => v.trim()).filter(Boolean)
     if (await run('billing_save_courtesy_benefits', { p_id: plan.id, p_overrides: overrides,
-      p_description: description, p_included: lines(included), p_excluded: lines(excluded) })) {
+      p_description: descriptionValue, p_included: lines(included), p_excluded: lines(excluded) })) {
       navigate('/cobrancas?aba=planos')
     }
   }
@@ -55,33 +67,38 @@ export function CourtesyPlanForm({ plan }: { plan: CourtesyPlan }) {
   if (source.isError || !source.data) return <ErrorState title="Não foi possível consultar o Premium." onRetry={() => void source.refetch()} />
   return <form className="plan-editor-form" onSubmit={(e) => void save(e)}>
     <header className="plan-editor-heading"><div><h1>Editar {plan.name}</h1>
-      <p>Mensalidade isenta. Os benefícios acompanham {source.data.name}, salvo os ajustes marcados.</p></div></header>
+      <p>Mensalidade isenta. Os benefícios começam com os valores de {source.data.name}. Você pode editá-los diretamente.</p></div></header>
     <section className="plan-editor-section"><h2 className="text-lg font-semibold">Benefícios</h2>
       <div className="grid gap-4">
         {fields.map(([key, label]) => {
           const custom = Object.hasOwn(overrides, key)
           const value = custom ? overrides[key] : source.data[key]
           return <div key={key} className="grid gap-2 rounded-lg border p-3 sm:grid-cols-2">
-            <div><strong>{label}</strong><label className="flex items-center gap-2 text-sm">
-              <input type="checkbox" checked={custom} onChange={(e) => override(key, e.target.checked)} /> Personalizar
-            </label></div>
+            <div><strong>{label}</strong><p className="text-sm text-muted-foreground">{custom ? 'Ajuste personalizado' : 'Acompanha o Premium'}</p>
+              {custom && <button type="button" className="text-sm text-primary underline" onClick={() => resetBenefit(key)}>Restaurar do Premium</button>}
+            </div>
             {key === 'priority_support' ? <label className="flex items-center gap-2 text-sm">
-              <input type="checkbox" disabled={!custom} checked={value === true} onChange={(e) => setValue(key, e.target.checked)} /> Prioritário
+              <input type="checkbox" aria-label={label} checked={value === true} onChange={(e) => setValue(key, e.target.checked)} /> Prioritário
             </label> : key === 'branding_level' || key === 'reports_level' ?
-              <select aria-label={label} disabled={!custom} value={String(value ?? 'basic')} className="rounded-lg border bg-background p-2"
+              <select aria-label={label} value={String(value ?? 'basic')} className="rounded-lg border bg-background p-2"
                 onChange={(e) => setValue(key, e.target.value)}>
-                <option value="basic">Básico</option><option value={key === 'branding_level' ? 'full' : 'extended'}>
+                <option value="basic">{key === 'branding_level' ? 'Básica' : 'Básicos'}</option><option value={key === 'branding_level' ? 'full' : 'extended'}>
                   {key === 'branding_level' ? 'Completa' : 'Ampliados'}
                 </option>
               </select> :
-              <Input aria-label={label} type="number" min={0} step={1} required disabled={!custom} value={typeof value === 'number' ? value : ''}
-                onChange={(e) => setValue(key, Number(e.target.value))} />}
+              <Input aria-label={label} type="number" min={0} max={2147483647} step={1} required value={numericDrafts[key] ?? (typeof value === 'number' ? value : '')}
+                onChange={(e) => {
+                  const raw = e.target.value
+                  setNumericDrafts((old) => ({ ...old, [key]: raw }))
+                  if (raw !== '') setValue(key, Number(raw))
+                }} />}
           </div>
         })}
       </div>
     </section>
     <section className="plan-editor-section space-y-3"><h2 className="text-lg font-semibold">Apresentação comercial</h2>
-      <label className="grid gap-1">Descrição<Textarea required maxLength={1000} value={description} onChange={(e) => setDescription(e.target.value)} /></label>
+      <Button type="button" variant="outline" onClick={restorePresentation}>Copiar apresentação do Premium</Button>
+      <label className="grid gap-1">Descrição<Textarea required maxLength={1000} value={descriptionValue} onChange={(e) => setDescription(e.target.value)} /></label>
       <label className="grid gap-1">Itens incluídos, um por linha<Textarea required value={included} onChange={(e) => setIncluded(e.target.value)} /></label>
       <label className="grid gap-1">Itens excluídos, um por linha<Textarea value={excluded} onChange={(e) => setExcluded(e.target.value)} /></label>
     </section>

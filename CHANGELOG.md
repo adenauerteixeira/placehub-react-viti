@@ -2,6 +2,8 @@
 
 ## Não lançado
 
+- O editor da Cortesia Premium apresenta os benefícios preenchidos e editáveis diretamente. Novas cortesias copiam a apresentação comercial do Premium, que também pode ser restaurada no editor.
+
 - Adicionado o plano Cortesia Premium, com isenção de mensalidade, benefícios herdados do Premium e ajustes configuráveis. A ativação em contratos existentes é imediata.
 
 - As migrations de benefícios dos planos e captação de leads foram aplicadas ao Supabase de produção. A publicação do frontend permanece separada.
