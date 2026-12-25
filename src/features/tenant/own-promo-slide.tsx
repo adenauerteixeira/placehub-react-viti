@@ -4,6 +4,7 @@ import { trackWhatsapp } from '@/features/lead-capture/capture'
 import { brandingAssetUrl } from '@/features/tenant-branding/api'
 import type { Tenant } from '@/features/tenants/api'
 import { PromoSlide } from './promo-slide'
+import { BannerAdSlide } from './banner-ad-slide'
 
 /** Banner com dados da própria imobiliária — usado como hero da home
  * Clássica e como primeiro slide (sempre reservado, fixo) do carrossel da
@@ -13,9 +14,10 @@ export function OwnPromoSlide({ tenant, showBorder = true }: { tenant: Tenant; s
   const heroImageUrl = brandingAssetUrl(tenant.background_image_path, tenant.updated_at)
   const title = tenant.public_hero_title || tenant.name
   const subtitle = tenant.public_hero_subtitle || 'Encontre seu próximo imóvel com quem entende do mercado!'
+  const Slide = tenant.public_hero_image_fit === 'contain' ? BannerAdSlide : PromoSlide
 
   return (
-    <PromoSlide
+    <Slide
       imageUrl={heroImageUrl}
       title={title}
       subtitle={subtitle}

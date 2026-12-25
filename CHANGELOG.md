@@ -2,6 +2,8 @@
 
 ## Não lançado
 
+- O slide próprio com imagem ajustada usa o painel transparente de logotipo, preservando os botões de contato.
+
 - Removido o corte por reticências dos textos em publicidades com logotipo. O banner ganha altura quando necessário.
 
 - Removido o fundo próprio do painel de logotipos e ampliada a imagem sobre o fundo do anúncio.

@@ -7,7 +7,7 @@ type Props = ComponentProps<typeof PromoSlide>
 
 /** Em Ajustar, a imagem inteira ganha uma área própria para preservar logos. */
 export function BannerAdSlide(props: Props) {
-  const { imageUrl, imageFit, imageAlign, title, subtitle, subtitle2, linkUrl, linkLabel,
+  const { imageUrl, imageFit, imageAlign, title, subtitle, subtitle2, linkUrl, linkLabel, extraButton,
     showBorder = true, borderColor = '#e5e7eb', borderWidth = 1, badge, badgePosition = 'top' } = props
 
   if (!imageUrl || imageFit !== 'contain') return <PromoSlide {...props} />
@@ -25,7 +25,10 @@ export function BannerAdSlide(props: Props) {
           <h2 className="text-lg font-semibold tracking-tight sm:text-3xl">{title}</h2>
           {subtitle && <p className="max-w-xl text-sm sm:text-base">{subtitle}</p>}
           {subtitle2 && <p className="max-w-xl text-xs text-muted-foreground sm:text-base">{subtitle2}</p>}
-          {linkUrl && <div><Button asChild size="sm"><a href={linkUrl}>{linkLabel || 'Saiba mais'}</a></Button></div>}
+          {(extraButton || linkUrl) && <div className="flex flex-wrap gap-2">
+            {extraButton}
+            {linkUrl && <Button asChild size="sm"><a href={linkUrl}>{linkLabel || 'Saiba mais'}</a></Button>}
+          </div>}
         </div>
         <div className={cn(
           'flex w-[40%] shrink-0 items-center justify-center px-1 pt-8 pb-6 sm:w-[38%] sm:max-w-xl sm:px-3 sm:pt-10 sm:pb-3',

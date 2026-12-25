@@ -1,5 +1,11 @@
 # Continuidade — onde paramos
 
+## Slide próprio da CASAH
+
+- O PNG em relevo fornecido substituiu a imagem do slide próprio da CASAH em produção. O arquivo respondeu com HTTP 200. O layout compartilhado está validado no build local e aguarda deploy.
+
+- O slide próprio com imagem ajustada usa o mesmo painel transparente dos anúncios de parceiros, preservando os botões de contato.
+
 ## Publicidade TAFA
 
 - Criado e ativado o anúncio TAFA na CASAH em produção, com o emblema fornecido e ajuste como logotipo. A consulta pública confirmou o anúncio e a imagem respondeu com HTTP 200. Pagamento pendente de registro.
