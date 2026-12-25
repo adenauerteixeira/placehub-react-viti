@@ -14,6 +14,10 @@ export function OwnPromoSlide({ tenant, showBorder = true }: { tenant: Tenant; s
   const heroImageUrl = brandingAssetUrl(tenant.background_image_path, tenant.updated_at)
   const title = tenant.public_hero_title || tenant.name
   const subtitle = tenant.public_hero_subtitle || 'Encontre seu próximo imóvel com quem entende do mercado!'
+  const isCasah = tenant.slug.toLowerCase() === 'casah'
+  const subtitle2 = isCasah && tenant.public_hero_subtitle_2?.trim() === 'Faça-nos uma visita'
+    ? undefined
+    : tenant.public_hero_subtitle_2
   const Slide = tenant.public_hero_image_fit === 'contain' ? BannerAdSlide : PromoSlide
 
   return (
@@ -21,7 +25,7 @@ export function OwnPromoSlide({ tenant, showBorder = true }: { tenant: Tenant; s
       imageUrl={heroImageUrl}
       title={title}
       subtitle={subtitle}
-      subtitle2={tenant.public_hero_subtitle_2}
+      subtitle2={subtitle2}
       linkUrl={tenant.public_hero_link_url}
       linkLabel={tenant.public_hero_link_label}
       showBorder={showBorder}
@@ -36,7 +40,7 @@ export function OwnPromoSlide({ tenant, showBorder = true }: { tenant: Tenant; s
       borderColor={tenant.public_hero_border_color}
       borderWidth={tenant.public_hero_border_width}
       extraButton={
-        tenant.phone ? (
+        tenant.phone && !isCasah ? (
           <Button asChild size="sm">
             <a href={whatsappUrl(tenant.phone, `Olá! Vim pelo site da ${tenant.name}.`)} onClick={() => trackWhatsapp(tenant.id)} target="_blank" rel="noreferrer">
               Fale conosco

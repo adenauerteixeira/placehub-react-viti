@@ -1,5 +1,9 @@
 # Continuidade — onde paramos
 
+## Contato no slide próprio da CASAH
+
+- O texto “Faça-nos uma visita” vem do segundo subtítulo configurável. O botão “Fale conosco” é gerado automaticamente a partir do telefone. Ambos foram ocultados no slide da CASAH, preservando o telefone e os demais tenants.
+
 ## Selo de publicidade
 
 - Corrigida a referência de posição do selo para a borda real do card de filtros. Medição em Chromium local confirmou 3 px em larguras de 405 e 1280 px.

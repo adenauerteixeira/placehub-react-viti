@@ -2,6 +2,8 @@
 
 ## Não lançado
 
+- Ocultados “Faça-nos uma visita” e o botão automático “Fale conosco” no slide próprio da CASAH.
+
 - O selo de publicidade na vitrine Premium passa a se posicionar a 3 px da borda superior do card de filtros.
 
 - Reposicionado o selo “Publicidade” acima dos filtros na vitrine Premium e reduzida sua fonte.
