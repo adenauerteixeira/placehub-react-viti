@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils'
 import { bannerAdImageUrl, type BannerAd } from '@/features/tenant-banner-ads/api'
 import type { Tenant } from '@/features/tenants/api'
 import { OwnPromoSlide } from '../own-promo-slide'
-import { PromoSlide } from '../promo-slide'
+import { BannerAdSlide } from '../banner-ad-slide'
 
 function AdSlide({
   ad,
@@ -20,7 +20,7 @@ function AdSlide({
   const imageUrl = bannerAdImageUrl(ad.image_path, ad.updated_at)
 
   return (
-    <PromoSlide
+    <BannerAdSlide
       imageUrl={imageUrl}
       title={ad.title || ad.company_name}
       subtitle={ad.subtitle}

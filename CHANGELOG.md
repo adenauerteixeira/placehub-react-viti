@@ -2,6 +2,8 @@
 
 ## Não lançado
 
+- Publicidades com “Ajustar como logotipo” exibem a imagem inteira em painel próprio e adaptam o texto aos temas claro e escuro. A prévia do tenant usa o mesmo layout.
+
 - Centralizados verticalmente os cards de categorias na vitrine CASAH quando há espaço disponível.
 
 ## [0.1.2] - 2026-12-23

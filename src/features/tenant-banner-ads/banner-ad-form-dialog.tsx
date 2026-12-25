@@ -19,7 +19,7 @@ import {
 } from '@/components/ui/dialog'
 import { Switch } from '@/components/ui/switch'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { PromoSlide } from '@/features/tenant/promo-slide'
+import { BannerAdSlide } from '@/features/tenant/banner-ad-slide'
 import { ColorField } from '@/features/tenant-branding/color-field'
 import {
   bannerAdImageUrl,
@@ -261,7 +261,7 @@ export function BannerAdFormDialog({
         <form className="flex flex-col gap-4" onSubmit={handleSubmit(onSubmit)} noValidate>
           <div className="relative">
             <div className="pointer-events-none select-none">
-              <PromoSlide
+              <BannerAdSlide
                 imageUrl={previewImageUrl}
                 title={watch('title') || watch('company_name') || 'Empresa anunciante'}
                 subtitle={watch('subtitle')}
@@ -329,7 +329,7 @@ export function BannerAdFormDialog({
             <Field
               label="Ajuste da imagem"
               htmlFor="ad-image-fit"
-              hint="Preencher corta a imagem pra cobrir todo o slide. Ajustar mostra a imagem inteira, com uma faixa escura nas bordas se a proporção não bater."
+              hint="Preencher usa a foto como fundo. Ajustar exibe a imagem inteira em um painel próprio, com texto adaptado ao tema. Indicado para logotipos."
             >
               <Select value={watch('image_fit')} onValueChange={(v) => setValue('image_fit', v as ImageFit)}>
                 <SelectTrigger id="ad-image-fit" className="w-full">
@@ -337,14 +337,14 @@ export function BannerAdFormDialog({
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="cover">Preencher (cover)</SelectItem>
-                  <SelectItem value="contain">Ajustar (contain)</SelectItem>
+                  <SelectItem value="contain">Ajustar como logotipo</SelectItem>
                 </SelectContent>
               </Select>
             </Field>
             <Field
               label="Alinhamento da imagem"
               htmlFor="ad-image-align"
-              hint="Pra onde a imagem encosta quando sobra espaço — mais perceptível com Ajustar (contain)."
+              hint="Em Ajustar como logotipo, define o lado do painel. Centro usa o painel à direita com largura ampliada."
             >
               <Select value={watch('image_align')} onValueChange={(v) => setValue('image_align', v as ImageAlign)}>
                 <SelectTrigger id="ad-image-align" className="w-full">

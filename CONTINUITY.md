@@ -1,5 +1,10 @@
 # Continuidade — onde paramos
 
+## Apresentação de publicidade
+
+- O ajuste como logotipo usa painel próprio e cores do tema para o texto. A prévia e o carrossel compartilham o layout. O build passou.
+- Identificado o anúncio Parque das Águas da CASAH em produção. A substituição da imagem e a publicação do código aguardam autorização para seus respectivos destinos.
+
 ## Centralização das categorias
 
 - A vitrine CASAH centraliza verticalmente os cards no espaço entre a busca e o indicador de rolagem. Grades maiores mantêm rolagem própria.
