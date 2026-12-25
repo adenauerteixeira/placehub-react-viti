@@ -39,11 +39,11 @@ function AdSlide({
       borderColor={ad.border_color}
       borderWidth={ad.border_width}
       badgePosition={badgePosition}
-      badge={
+      badge={badgePosition === 'top' ? (
         <Badge variant="secondary" className="h-3.5 px-1 py-0 text-[8px] leading-none" style={{ opacity: ad.badge_opacity }}>
           Publicidade
         </Badge>
-      }
+      ) : undefined}
     />
   )
 }
@@ -75,6 +75,7 @@ export function BannerCarousel({
   tenant,
   ads,
   controlsAtBottom = false,
+  onActiveAdChange,
 }: {
   tenant: Tenant
   ads: BannerAd[]
@@ -82,6 +83,7 @@ export function BannerCarousel({
    * full-bleed) — sem isso, o botão de pausa e o selo "Publicidade" (que
    * assumem canto superior livre) brigam com "Entrar"/tema no cabeçalho. */
   controlsAtBottom?: boolean
+  onActiveAdChange?: (id: string | null) => void
 }) {
   const scrollerRef = useRef<HTMLDivElement>(null)
   const targetIndexRef = useRef(0)
@@ -119,6 +121,25 @@ export function BannerCarousel({
         { key: `clone-${realSlides[0].id}`, node: realSlides[0].node },
       ]
     : realSlides.map((s) => ({ key: s.id, node: s.node }))
+
+  // A vitrine Premium ancora o selo no card de busca, fora do carrossel.
+  // Informa o slide visível também durante a navegação manual.
+  const slideIds = realSlides.map((slide) => slide.id).join(',')
+  useEffect(() => {
+    const el = scrollerRef.current
+    if (!el || !onActiveAdChange) return
+    const ids = slideIds.split(',')
+    function updateActiveAd() {
+      if (!el) return
+      const step = measureStep(el)
+      const index = loop && step ? (Math.round(el.scrollLeft / step) - 1 + ids.length) % ids.length : 0
+      const id = ids[index]
+      onActiveAdChange?.(id && id !== 'own' ? id : null)
+    }
+    updateActiveAd()
+    el.addEventListener('scroll', updateActiveAd, { passive: true })
+    return () => el.removeEventListener('scroll', updateActiveAd)
+  }, [loop, slideIds, onActiveAdChange])
 
   function goTo(index: number, behavior: ScrollBehavior) {
     const el = scrollerRef.current

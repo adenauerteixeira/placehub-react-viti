@@ -2,6 +2,8 @@
 
 ## Não lançado
 
+- O selo de publicidade na vitrine Premium passa a se posicionar a 3 px da borda superior do card de filtros.
+
 - Reposicionado o selo “Publicidade” acima dos filtros na vitrine Premium e reduzida sua fonte.
 
 - O slide próprio com imagem ajustada usa o painel transparente de logotipo, preservando os botões de contato.

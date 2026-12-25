@@ -2,6 +2,8 @@
 
 ## Selo de publicidade
 
+- Corrigida a referência de posição do selo para a borda real do card de filtros. Medição em Chromium local confirmou 3 px em larguras de 405 e 1280 px.
+
 - O selo na base da vitrine Premium foi elevado acima do card de filtros e passou a usar fonte de 8 px.
 
 ## Slide próprio da CASAH

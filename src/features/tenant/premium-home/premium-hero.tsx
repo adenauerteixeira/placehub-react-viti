@@ -1,3 +1,5 @@
+import { useState } from 'react'
+import { Badge } from '@/components/ui/badge'
 import type { BannerAd } from '@/features/tenant-banner-ads/api'
 import type { Tenant } from '@/features/tenants/api'
 import { BannerCarousel } from '../showcase-home/banner-carousel'
@@ -38,6 +40,8 @@ export function PremiumHero({
   ads: BannerAd[]
   heroEnabled: boolean
 }) {
+  const [activeAdId, setActiveAdId] = useState<string | null>(null)
+  const activeAd = ads.find((ad) => ad.id === activeAdId)
   const searchBar = (
     <PremiumSearchBar
       filters={filters}
@@ -62,7 +66,7 @@ export function PremiumHero({
   return (
     <section className="relative">
       {hasSlides ? (
-        <BannerCarousel tenant={heroTenant} ads={ads} controlsAtBottom />
+        <BannerCarousel tenant={heroTenant} ads={ads} controlsAtBottom onActiveAdChange={setActiveAdId} />
       ) : (
         <div
           className="relative flex min-h-64 w-full items-center justify-center sm:min-h-80"
@@ -75,7 +79,14 @@ export function PremiumHero({
         </div>
       )}
 
-      <div className="relative z-10 mx-auto -mt-8 w-full max-w-5xl px-4 sm:-mt-10 sm:px-6">{searchBar}</div>
+      <div className="relative z-10 mx-auto -mt-8 w-full max-w-5xl px-4 sm:-mt-10 sm:px-6">
+        {activeAd && (
+          <Badge variant="secondary" className="pointer-events-none absolute right-[53px] bottom-full mb-[3px] h-3.5 px-1 py-0 text-[8px] leading-none" style={{ opacity: activeAd.badge_opacity }}>
+            Publicidade
+          </Badge>
+        )}
+        {searchBar}
+      </div>
     </section>
   )
 }
