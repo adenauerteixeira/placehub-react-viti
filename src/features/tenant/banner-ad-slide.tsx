@@ -28,10 +28,10 @@ export function BannerAdSlide(props: Props) {
           {linkUrl && <div><Button asChild size="sm"><a href={linkUrl}>{linkLabel || 'Saiba mais'}</a></Button></div>}
         </div>
         <div className={cn(
-          'flex w-[36%] shrink-0 items-center justify-center bg-[radial-gradient(ellipse_at_center,#f8faed,#dce6c5)] px-2 pt-12 pb-8 sm:w-[34%] sm:max-w-lg sm:px-6 sm:pt-14 sm:pb-10',
-          imageAlign === 'center' && 'sm:w-[38%]',
+          'flex w-[40%] shrink-0 items-center justify-center px-1 pt-8 pb-6 sm:w-[38%] sm:max-w-xl sm:px-3 sm:pt-10 sm:pb-3',
+          imageAlign === 'center' && 'sm:w-[40%]',
         )}>
-          <img src={imageUrl} alt="" className="h-full max-h-40 w-full object-contain sm:max-h-52" />
+          <img src={imageUrl} alt="" className="h-40 w-full object-contain sm:h-48 lg:h-52" />
         </div>
       </div>
       {badge && <div className={cn('absolute', badgePosition === 'bottom' ? 'right-[53px] bottom-[5px]' : 'top-4 right-4')}>{badge}</div>}

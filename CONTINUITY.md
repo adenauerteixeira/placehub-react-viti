@@ -1,5 +1,9 @@
 # Continuidade — onde paramos
 
+## Fundo transparente da publicidade
+
+- O painel de logotipos usa o fundo do anúncio e oferece mais espaço para a imagem. O ajuste aguarda publicação.
+
 ## Publicação v0.1.3
 
 - Deploy autorizado concluído na Vercel. A rotina confirmou a versão pública 0.1.3 em https://casah.imb.br/version.json, igual a VERSION.md.
