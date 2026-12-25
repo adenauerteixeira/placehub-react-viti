@@ -2,7 +2,7 @@
 
 ## Rodapé e cor dos selos
 
-- O selo Premium voltou ao estilo secundário original, com opacidade 1, valor registrado no Reserva do Lago. A mesma apresentação é usada em todos os anúncios.
+- O selo Premium usa opacidade 0,35 no componente inteiro, valor registrado no Parque das Águas e usado como referência visual do print. A mesma apresentação é usada em todos os anúncios.
 
 - O copyright fixo da Premium usa uma linha com fonte responsiva. O selo usa a cor secundária do tema.
 
