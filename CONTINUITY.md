@@ -1,5 +1,9 @@
 # Continuidade — onde paramos
 
+## Publicidade TAFA
+
+- Criado e ativado o anúncio TAFA na CASAH em produção, com o emblema fornecido e ajuste como logotipo. A consulta pública confirmou o anúncio e a imagem respondeu com HTTP 200. Pagamento pendente de registro.
+
 ## Publicidade Reserva do Lago
 
 - Criado e ativado o anúncio Reserva do Lago na CASAH em produção, com PNG transparente e ajuste como logotipo. A consulta pública confirmou o anúncio e o arquivo respondeu com HTTP 200. O pagamento permanece pendente de registro.
