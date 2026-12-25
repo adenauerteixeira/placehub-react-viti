@@ -2,6 +2,8 @@
 
 ## Não lançado
 
+- O rodapé fixo da vitrine Premium mantém o copyright em uma linha. Os selos de publicidade usam a mesma cor e opacidade.
+
 - Ocultados “Faça-nos uma visita” e o botão automático “Fale conosco” no slide próprio da CASAH.
 
 - O selo de publicidade na vitrine Premium passa a se posicionar a 3 px da borda superior do card de filtros.

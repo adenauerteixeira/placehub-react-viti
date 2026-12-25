@@ -1,5 +1,9 @@
 # Continuidade — onde paramos
 
+## Rodapé e cor dos selos
+
+- O copyright fixo da Premium usa uma linha com fonte responsiva. O selo usa a cor secundária do tema com opacidade integral, como no Reserva do Lago.
+
 ## Contato no slide próprio da CASAH
 
 - O texto “Faça-nos uma visita” vem do segundo subtítulo configurável. O botão “Fale conosco” é gerado automaticamente a partir do telefone. Ambos foram ocultados no slide da CASAH, preservando o telefone e os demais tenants.

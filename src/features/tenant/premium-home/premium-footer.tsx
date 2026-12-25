@@ -99,7 +99,10 @@ export function PremiumFooter({ tenant, showBackToTop = false }: { tenant: Tenan
       )}
 
       <div aria-hidden="true" className="h-[calc(3.5rem+env(safe-area-inset-bottom))] sm:h-[calc(2.25rem+env(safe-area-inset-bottom))]" />
-      <div className="bg-background text-muted-foreground fixed inset-x-0 bottom-0 z-30 flex h-[calc(3.5rem+env(safe-area-inset-bottom))] items-center justify-center border-t px-6 text-center text-xs sm:h-[calc(2.25rem+env(safe-area-inset-bottom))]">
+      <div
+        className="bg-background text-muted-foreground fixed inset-x-0 bottom-0 z-30 flex h-[calc(3.5rem+env(safe-area-inset-bottom))] items-center justify-center border-t px-2 text-center whitespace-nowrap sm:h-[calc(2.25rem+env(safe-area-inset-bottom))]"
+        style={{ fontSize: `clamp(6px, ${100 / (copyright.length * 0.56 + 2)}vw, 12px)` }}
+      >
         {copyright}
       </div>
     </footer>
