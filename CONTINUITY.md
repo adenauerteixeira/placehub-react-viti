@@ -2,6 +2,8 @@
 
 ## Slide próprio da CASAH
 
+- O PNG marfim e dourado substituiu a imagem anterior do slide próprio em produção. O arquivo público respondeu com HTTP 200.
+
 - O PNG com brilho azulado sutil substituiu a imagem anterior do slide próprio em produção. A imagem pública respondeu com HTTP 200.
 
 - O PNG em relevo fornecido substituiu a imagem do slide próprio da CASAH em produção. O arquivo respondeu com HTTP 200. O layout compartilhado está validado no build local e aguarda deploy.
