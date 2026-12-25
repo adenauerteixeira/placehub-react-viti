@@ -2,6 +2,8 @@
 
 ## Não lançado
 
+- Ampliada a área do logotipo em publicidades e reservado espaço para o texto acima do card de filtros.
+
 - Corrigida a altura da publicidade no celular para preservar a posição da busca.
 
 - Publicidades com “Ajustar como logotipo” exibem a imagem inteira em painel próprio e adaptam o texto aos temas claro e escuro. A prévia do tenant usa o mesmo layout.

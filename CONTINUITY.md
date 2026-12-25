@@ -2,6 +2,8 @@
 
 ## Apresentação de publicidade
 
+- O painel de logotipos ganhou mais espaço e fundo suave. O texto reserva espaço para a sobreposição dos filtros, mantendo a posição da busca. Build validado. A imagem transparente ainda aguarda a publicação no anúncio da CASAH.
+
 - Corrigido o empilhamento do painel de logotipo no celular, que aumentava a altura do carrossel e deslocava a busca. O build passou.
 - A versão pública 0.1.2 já não contém o botão flutuante “Tenho interesse” no código. As ocorrências restantes são mensagens de WhatsApp nos detalhes de imóveis. Não foi feita verificação visual de todos os dispositivos.
 

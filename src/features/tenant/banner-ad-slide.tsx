@@ -21,17 +21,17 @@ export function BannerAdSlide(props: Props) {
         'flex h-56 flex-row items-stretch sm:h-auto sm:min-h-64',
         imageAlign === 'left' && 'flex-row-reverse',
       )}>
-        <div className="flex min-w-0 flex-1 flex-col justify-end gap-1 px-4 pt-14 pb-5 sm:gap-3 sm:px-10 sm:pt-16 sm:pb-10">
+        <div className="flex min-w-0 flex-1 flex-col justify-center gap-1 px-4 pt-12 pb-10 sm:gap-3 sm:px-10 sm:pt-16 sm:pb-14">
           <h2 className="line-clamp-2 text-lg font-semibold tracking-tight sm:text-3xl">{title}</h2>
           {subtitle && <p className="line-clamp-2 max-w-xl text-sm sm:text-base">{subtitle}</p>}
           {subtitle2 && <p className="line-clamp-2 max-w-xl text-xs text-muted-foreground sm:text-base">{subtitle2}</p>}
           {linkUrl && <div><Button asChild size="sm"><a href={linkUrl}>{linkLabel || 'Saiba mais'}</a></Button></div>}
         </div>
         <div className={cn(
-          'flex w-[32%] shrink-0 items-center justify-center bg-white px-2 pt-12 pb-6 sm:w-[30%] sm:max-w-sm sm:p-7',
-          imageAlign === 'center' && 'sm:w-[36%]',
+          'flex w-[36%] shrink-0 items-center justify-center bg-[radial-gradient(ellipse_at_center,#f8faed,#dce6c5)] px-2 pt-12 pb-8 sm:w-[34%] sm:max-w-lg sm:px-6 sm:pt-14 sm:pb-10',
+          imageAlign === 'center' && 'sm:w-[38%]',
         )}>
-          <img src={imageUrl} alt="" className="h-28 w-full object-contain sm:h-44" />
+          <img src={imageUrl} alt="" className="h-full max-h-40 w-full object-contain sm:max-h-52" />
         </div>
       </div>
       {badge && <div className={cn('absolute', badgePosition === 'bottom' ? 'right-[53px] bottom-[5px]' : 'top-4 right-4')}>{badge}</div>}
