@@ -2,6 +2,8 @@
 
 ## Não lançado
 
+- Centralizados verticalmente os cards de categorias na vitrine CASAH quando há espaço disponível.
+
 ## [0.1.2] - 2026-12-23
 
 - Ajustada a localização dos anúncios nas vitrines para incluir bairro, cidade e UF. A terminologia passa a usar Comodidades e Ágio.

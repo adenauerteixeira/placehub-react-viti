@@ -123,8 +123,8 @@ export function PremiumTenantHomePage({ slug }: { slug: string }) {
 
           <main className={cn('flex flex-1 flex-col gap-12 pb-16', !tenant.public_hero_enabled && 'pt-16')}>
             {/* A primeira dobra reserva espaço para a intro e mantém o catálogo
-                abaixo dela. Na CASAH, os cards ficam junto à busca e o
-                indicador ocupa a base da dobra. */}
+                abaixo dela. A grade centraliza os cards no espaço disponível
+                entre a busca e o indicador de rolagem. */}
             <div className={cn('flex flex-col', showCategoryIntro && (useCasahPalette ? 'min-h-svh pb-[calc(4.25rem+env(safe-area-inset-bottom))] sm:pb-[calc(3rem+env(safe-area-inset-bottom))]' : 'min-h-screen'))}>
               <PremiumHero
                 tenant={tenant}

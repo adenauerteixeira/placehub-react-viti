@@ -23,7 +23,7 @@ import { CategoryCount } from './premium-category-count'
  * especial aqui. */
 export function PremiumCategoryIntro({ sections, compact = false }: { sections: AnnouncementSection[]; compact?: boolean }) {
   return (
-    <section className={cn("flex min-h-0 flex-1 items-center justify-center overflow-y-auto px-6 py-4", compact && "flex-none overflow-visible py-3")}>
+    <section className={cn("flex min-h-0 flex-1 items-center justify-center overflow-y-auto px-6 py-4", compact && "py-3")}>
       <div className={cn("grid w-full max-w-4xl grid-cols-2 gap-4 p-1 sm:grid-cols-4", compact && "justify-center sm:grid-cols-[repeat(auto-fit,minmax(150px,212px))]")}>
         {sections.map((section) => {
           const Icon = PROPERTY_TYPE_ICONS[section.type]

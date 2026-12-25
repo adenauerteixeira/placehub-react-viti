@@ -1,5 +1,9 @@
 # Continuidade — onde paramos
 
+## Centralização das categorias
+
+- A vitrine CASAH centraliza verticalmente os cards no espaço entre a busca e o indicador de rolagem. Grades maiores mantêm rolagem própria.
+
 ## Publicação v0.1.2
 
 - Deploy autorizado concluído na Vercel, projeto placehub. O domínio https://casah.imb.br/version.json confirmou 0.1.2, igual a VERSION.md.
