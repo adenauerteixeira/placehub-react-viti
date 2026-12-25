@@ -2,6 +2,8 @@
 
 ## Não lançado
 
+- Reposicionado o selo “Publicidade” acima dos filtros na vitrine Premium e reduzida sua fonte.
+
 - O slide próprio com imagem ajustada usa o painel transparente de logotipo, preservando os botões de contato.
 
 - Removido o corte por reticências dos textos em publicidades com logotipo. O banner ganha altura quando necessário.

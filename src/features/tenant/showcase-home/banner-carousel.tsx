@@ -40,7 +40,7 @@ function AdSlide({
       borderWidth={ad.border_width}
       badgePosition={badgePosition}
       badge={
-        <Badge variant="secondary" style={{ opacity: ad.badge_opacity }}>
+        <Badge variant="secondary" className="h-3.5 px-1 py-0 text-[8px] leading-none" style={{ opacity: ad.badge_opacity }}>
           Publicidade
         </Badge>
       }

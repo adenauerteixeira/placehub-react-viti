@@ -1,5 +1,9 @@
 # Continuidade — onde paramos
 
+## Selo de publicidade
+
+- O selo na base da vitrine Premium foi elevado acima do card de filtros e passou a usar fonte de 8 px.
+
 ## Slide próprio da CASAH
 
 - O PNG marfim e dourado substituiu a imagem anterior do slide próprio em produção. O arquivo público respondeu com HTTP 200.

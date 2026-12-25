@@ -37,7 +37,7 @@ export function BannerAdSlide(props: Props) {
           <img src={imageUrl} alt="" className="h-40 w-full object-contain sm:h-48 lg:h-52" />
         </div>
       </div>
-      {badge && <div className={cn('absolute', badgePosition === 'bottom' ? 'right-[53px] bottom-[5px]' : 'top-4 right-4')}>{badge}</div>}
+      {badge && <div className={cn('absolute', badgePosition === 'bottom' ? 'right-[53px] bottom-[31px] sm:bottom-[39px]' : 'top-4 right-4')}>{badge}</div>}
     </section>
   )
 }
