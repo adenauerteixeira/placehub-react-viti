@@ -1,5 +1,10 @@
 # Continuidade — onde paramos
 
+## Publicação v0.1.4
+
+- Release autorizado concluído na Vercel. A versão pública em https://casah.imb.br/version.json confirmou 0.1.4, igual a VERSION.md.
+- Build e 60 testes unitários passaram. O release inclui os ajustes pendentes de vitrine, rodapé e selo de publicidade.
+
 ## Rodapé e cor dos selos
 
 - O selo Premium usa opacidade 0,35 no componente inteiro, valor registrado no Parque das Águas e usado como referência visual do print. A mesma apresentação é usada em todos os anúncios.
