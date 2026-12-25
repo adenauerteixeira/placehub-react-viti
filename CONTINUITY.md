@@ -2,6 +2,9 @@
 
 ## Apresentação de publicidade
 
+- Corrigido o empilhamento do painel de logotipo no celular, que aumentava a altura do carrossel e deslocava a busca. O build passou.
+- A versão pública 0.1.2 já não contém o botão flutuante “Tenho interesse” no código. As ocorrências restantes são mensagens de WhatsApp nos detalhes de imóveis. Não foi feita verificação visual de todos os dispositivos.
+
 - O ajuste como logotipo usa painel próprio e cores do tema para o texto. A prévia e o carrossel compartilham o layout. O build passou.
 - Identificado o anúncio Parque das Águas da CASAH em produção. A substituição da imagem e a publicação do código aguardam autorização para seus respectivos destinos.
 

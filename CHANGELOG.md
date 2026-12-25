@@ -2,6 +2,8 @@
 
 ## Não lançado
 
+- Corrigida a altura da publicidade no celular para preservar a posição da busca.
+
 - Publicidades com “Ajustar como logotipo” exibem a imagem inteira em painel próprio e adaptam o texto aos temas claro e escuro. A prévia do tenant usa o mesmo layout.
 
 - Centralizados verticalmente os cards de categorias na vitrine CASAH quando há espaço disponível.
