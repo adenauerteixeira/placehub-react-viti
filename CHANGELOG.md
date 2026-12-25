@@ -2,6 +2,8 @@
 
 ## Não lançado
 
+- O fundo dos selos da vitrine Premium ganhou transparência uniforme de 25%.
+
 - O rodapé fixo da vitrine Premium mantém o copyright em uma linha. Os selos de publicidade usam a mesma cor e opacidade.
 
 - Ocultados “Faça-nos uma visita” e o botão automático “Fale conosco” no slide próprio da CASAH.

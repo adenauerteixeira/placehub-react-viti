@@ -2,7 +2,9 @@
 
 ## Rodapé e cor dos selos
 
-- O copyright fixo da Premium usa uma linha com fonte responsiva. O selo usa a cor secundária do tema com opacidade integral, como no Reserva do Lago.
+- O fundo do selo Premium usa 75% de opacidade para manter o efeito translúcido em todos os anúncios. A cor do texto permanece legível.
+
+- O copyright fixo da Premium usa uma linha com fonte responsiva. O selo usa a cor secundária do tema.
 
 ## Contato no slide próprio da CASAH
 

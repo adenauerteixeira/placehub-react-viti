@@ -81,7 +81,7 @@ export function PremiumHero({
 
       <div className="relative z-10 mx-auto -mt-8 w-full max-w-5xl px-4 sm:-mt-10 sm:px-6">
         {activeAd && (
-          <Badge variant="secondary" className="pointer-events-none absolute right-[53px] bottom-full mb-[3px] h-3.5 px-1 py-0 text-[8px] leading-none">
+          <Badge variant="secondary" className="pointer-events-none absolute right-[53px] bottom-full mb-[3px] h-3.5 bg-secondary/75 px-1 py-0 text-[8px] leading-none">
             Publicidade
           </Badge>
         )}
