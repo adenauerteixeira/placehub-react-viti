@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowDown, ArrowRight, Building2, Heart, MapPin, Menu, Search, SlidersHorizontal } from 'lucide-react'
+import { formatAnnouncementLocation } from '@/lib/announcement-location'
 import { ThemeScopeProvider } from '@/lib/theme-scope'
 import { useTheme } from '@/lib/theme-provider'
 import { ThemeToggle } from '@/components/theme-toggle'
@@ -150,7 +151,7 @@ export function HomePreviewPage({ slug }: { slug: string }) {
                 <Link className="hp-card-body" to={'/anuncios/' + a.slug}>
                   <span className="hp-card-purpose">{TRANSACTION_TYPE_LABELS[a.transaction_type]}</span>
                   <h3>{a.title}</h3>
-                  {(a.neighborhood || a.city) && <p><MapPin size={15} /> {[a.neighborhood, a.city].filter(Boolean).join(' · ')}</p>}
+                  {(a.neighborhood || a.city || a.state) && <p><MapPin size={15} /> {formatAnnouncementLocation(a)}</p>}
                   <div className="hp-card-price">{money(effectivePrice(a))} <ArrowRight size={18} /></div>
                 </Link>
               </article>

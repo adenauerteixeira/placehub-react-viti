@@ -17,7 +17,6 @@ import { usePublicTenant } from '@/features/tenants/api'
 import { PremiumAnnouncementCard } from './premium-announcement-card'
 import { PremiumHeader } from './premium-header'
 import { PremiumFooter } from './premium-footer'
-import { PremiumWhatsappFab } from './premium-whatsapp-fab'
 import { usePremiumFavorites } from './use-premium-favorites'
 
 export function PremiumBrokerDetailPage({ tenantSlug }: { tenantSlug: string }) {
@@ -120,7 +119,6 @@ export function PremiumBrokerDetailPage({ tenantSlug }: { tenantSlug: string }) 
         </main>
 
         <PremiumFooter tenant={tenant} />
-        <PremiumWhatsappFab tenant={tenant} />
       </div>
     </ThemeScopeProvider>
   )

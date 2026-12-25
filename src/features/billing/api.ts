@@ -36,6 +36,27 @@ function read<T>(result: { data: unknown; error: unknown }): T {
   return result.data as T
 }
 
+/** Nomes dos contratos vinculados às imobiliárias no console da plataforma. */
+export function useTenantContractNames() {
+  return useQuery({
+    queryKey: ['billing', 'tenant-contract-names'],
+    queryFn: async (): Promise<Record<string, string>> => {
+      const [subscriptions, plans] = await Promise.all([
+        supabase.from('tenant_billing_subscriptions').select('tenant_id,plan_id'),
+        supabase.from('billing_plans').select('id,name'),
+      ])
+      if (subscriptions.error) throw subscriptions.error
+      if (plans.error) throw plans.error
+      const names = new Map((plans.data as Pick<BillingPlan, 'id' | 'name'>[]).map((plan) => [plan.id, plan.name]))
+      const contracts: Record<string, string> = {}
+      for (const subscription of subscriptions.data as Pick<Subscription, 'tenant_id' | 'plan_id'>[]) {
+        const name = names.get(subscription.plan_id)
+        if (name) contracts[subscription.tenant_id] = name
+      }
+      return contracts
+    },
+  })
+}
 export function useBillingSettings() {
   return useQuery({
     queryKey: ['billing', 'settings'],

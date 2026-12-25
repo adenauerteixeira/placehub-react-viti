@@ -147,21 +147,33 @@ button, a, input, select, textarea {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Todo elemento que dispara uma ação deixa isso explícito para quem navega
-   com mouse. Em interfaces touch esse detalhe é naturalmente ignorado. */
-@media (hover: hover) {
+/* Links, menus e controles interativos usam o cursor de mão em todo o projeto. */
+:is(
   a[href],
-  button:not(:disabled),
-  [role="button"]:not([aria-disabled="true"]),
-  [role="tab"]:not([aria-disabled="true"]),
-  [role="menuitem"]:not([data-disabled]),
-  [role="menuitemcheckbox"]:not([data-disabled]),
-  [role="menuitemradio"]:not([data-disabled]),
-  [role="option"]:not([aria-disabled="true"]) {
-    cursor: pointer;
-  }
+  button,
+  select,
+  summary,
+  input[type="button"],
+  input[type="submit"],
+  input[type="reset"],
+  input[type="checkbox"],
+  input[type="radio"],
+  [role="link"],
+  [role="button"],
+  [role="tab"],
+  [role="menuitem"],
+  [role="menuitemcheckbox"],
+  [role="menuitemradio"],
+  [role="option"],
+  [role="switch"],
+  [role="checkbox"],
+  [role="radio"],
+  [role="combobox"],
+  [role="treeitem"],
+  [data-slot="tooltip-trigger"]
+):not(:disabled):not([aria-disabled="true"]):not([data-disabled]) {
+  cursor: pointer;
 }
-
 /* Fundo em xadrez pra deixar visível se uma imagem tem transparência real
    (mesmo padrão do Figma/Photoshop) — sem isso, um PNG transparente sobre
    um fundo quase branco é indistinguível de um PNG com fundo branco. */

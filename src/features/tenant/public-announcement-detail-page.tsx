@@ -12,7 +12,6 @@ import { useTheme } from '@/lib/theme-provider'
 import { cn } from '@/lib/utils'
 import { normalizeVideoUrl } from '@/lib/video-embed'
 import { whatsappUrl } from '@/lib/whatsapp'
-import { PublicInterestButton } from '@/features/lead-capture/public-interest'
 import { trackWhatsapp } from '@/features/lead-capture/capture'
 import {
   announcementImageUrl,
@@ -164,7 +163,7 @@ export function PublicAnnouncementDetailPage({ tenantSlug }: { tenantSlug: strin
           <div className="flex flex-col gap-1">
             <div className="flex flex-wrap items-center gap-2">
               <Badge variant="outline">{PROPERTY_TYPE_LABELS[announcement.property_type]}</Badge>
-              {announcement.is_assignment && <Badge variant="outline">Cessão</Badge>}
+              {announcement.is_assignment && <Badge variant="outline">Ágio</Badge>}
               <Badge variant="outline">{TRANSACTION_TYPE_LABELS[announcement.transaction_type]}</Badge>
               {announcement.featured && <Badge>Destaque</Badge>}
               {hasPromo && <Badge variant="secondary">Promoção</Badge>}
@@ -194,7 +193,6 @@ export function PublicAnnouncementDetailPage({ tenantSlug }: { tenantSlug: strin
             {announcement.reference_code && (
               <p className="text-muted-foreground text-xs">Ref. {announcement.reference_code}</p>
             )}
-            <PublicInterestButton tenantId={tenant!.id} announcementId={announcement.id} />
             {orderedBrokers.length > 0 && (
               <Popover>
                 <PopoverTrigger asChild>

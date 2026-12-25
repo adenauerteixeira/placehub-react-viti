@@ -31,7 +31,7 @@ const SCOPES: {
     value: 'funnel_and_announcements',
     title: 'Funil comercial + Anúncios',
     description:
-      'Tudo da opção acima, mais todos os imóveis cadastrados (Anúncios) — incluindo fotos e amenidades vinculadas.',
+      'Tudo da opção acima, mais todos os imóveis cadastrados (Anúncios) — incluindo fotos e comodidades vinculadas.',
     risk: 'Além de tudo da opção acima, apaga TODOS os anúncios da imobiliária — inclusive imóveis reais já publicados no site, se houver algum. Use somente se a imobiliária ainda não tiver anúncios de verdade cadastrados.',
     riskLevel: 'high',
   },

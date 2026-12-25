@@ -1,5 +1,11 @@
 # Continuidade — onde paramos
 
+## Ajustes de vitrines e operação
+
+- Localização dos anúncios inclui UF nas vitrines. A terminologia usa Comodidades e Ágio.
+- Botões de interesse foram removidos das vitrines e dos planos comerciais. O diretório de imobiliárias exibe o contrato.
+- Build e 60 testes unitários passaram. O lint terminou com avisos de React.
+
 ## Verificação operacional em produção
 
 - Consulta somente leitura confirmou um contrato ativo de Cortesia Premium com preço zero, evento de concessão registrado e nenhuma fatura criada após a concessão.

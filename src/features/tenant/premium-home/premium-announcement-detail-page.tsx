@@ -23,7 +23,6 @@ import { ThemeScopeProvider } from '@/lib/theme-scope'
 import { cn } from '@/lib/utils'
 import { normalizeVideoUrl } from '@/lib/video-embed'
 import { whatsappUrl } from '@/lib/whatsapp'
-import { PublicInterestButton } from '@/features/lead-capture/public-interest'
 import { trackWhatsapp } from '@/features/lead-capture/capture'
 import {
   announcementImageUrl,
@@ -40,7 +39,6 @@ import { useTenantTitle } from '@/features/tenant-branding/use-tenant-title'
 import { usePublicTenant } from '@/features/tenants/api'
 import { PremiumHeader } from './premium-header'
 import { PremiumFooter } from './premium-footer'
-import { PremiumWhatsappFab } from './premium-whatsapp-fab'
 
 function formatPrice(value: number) {
   return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
@@ -197,7 +195,7 @@ export function PremiumAnnouncementDetailPage({ tenantSlug }: { tenantSlug: stri
                 <div className="flex flex-col gap-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <Badge variant="outline">{PROPERTY_TYPE_LABELS[announcement.property_type]}</Badge>
-                    {announcement.is_assignment && <Badge variant="outline">Cessão</Badge>}
+                    {announcement.is_assignment && <Badge variant="outline">Ágio</Badge>}
                     <Badge variant="outline">{TRANSACTION_TYPE_LABELS[announcement.transaction_type]}</Badge>
                     {announcement.featured && (
                       <Badge className="border-0 bg-gradient-to-r from-amber-500 to-orange-500 text-white">
@@ -233,7 +231,6 @@ export function PremiumAnnouncementDetailPage({ tenantSlug }: { tenantSlug: stri
                   {announcement.reference_code && (
                     <p className="text-muted-foreground text-xs">Ref. {announcement.reference_code}</p>
                   )}
-                  <PublicInterestButton tenantId={tenant!.id} announcementId={announcement.id} />
                   {orderedBrokers.length > 0 && (
                     <Popover>
                       <PopoverTrigger asChild>
@@ -376,7 +373,6 @@ export function PremiumAnnouncementDetailPage({ tenantSlug }: { tenantSlug: stri
         </main>
 
         <PremiumFooter tenant={tenant} />
-        <PremiumWhatsappFab tenant={tenant} />
 
         {viewerOpen && galleryImages.length > 0 && (
           <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center bg-black/90">

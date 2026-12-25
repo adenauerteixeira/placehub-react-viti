@@ -10,11 +10,8 @@ import './placehub-motion.css'
 
 const salesWhatsApp = '5562982107150'
 
-function salesContactUrl(plan?: string) {
-  const message = plan
-    ? 'Olá! Tenho interesse no plano ' + plan + ' do PlaceHub. Gostaria de saber como aderir.'
-    : 'Olá! Conheci o PlaceHub e gostaria de saber mais sobre a plataforma.'
-  return whatsappUrl(salesWhatsApp, message)
+function salesContactUrl() {
+  return whatsappUrl(salesWhatsApp, 'Olá! Conheci o PlaceHub e gostaria de saber mais sobre a plataforma.')
 }
 
 const navigation = [
@@ -239,10 +236,6 @@ export function PlaceHubLandingPage() {
                 <summary aria-label={'Ver limites do plano ' + plan.name}>Ver limites do plano <ArrowRight size={15} aria-hidden="true" /></summary>
                 <ul className="ph-plan-limits">{plan.excluded.map(item => <li key={item}>{item}</li>)}</ul>
               </details>
-              <a className="ph-plan-contact" href={salesContactUrl(plan.name)} target="_blank" rel="noopener noreferrer"
-                aria-label={'Tenho interesse no plano ' + plan.name + ' pelo WhatsApp'}>
-                <MessageCircle size={17} aria-hidden="true" /> Tenho interesse
-              </a>
             </article>)}
           </div>
           <p className="ph-pricing-note">As cotas e os recursos comerciais previstos dependem de habilitação operacional.</p>

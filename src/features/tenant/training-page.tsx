@@ -354,7 +354,7 @@ export function TrainingPage() {
             <Shot src="/training/23-anuncio-caracteristicas.png" caption="Aba Características — quartos, banheiros, áreas." />
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
-            <Shot src="/training/24-anuncio-amenidades.png" caption="Aba Amenidades — salva sozinha ao marcar." />
+            <Shot src="/training/24-anuncio-amenidades.png" caption="Aba Comodidades — salva sozinha ao marcar." />
             <Shot src="/training/25-anuncio-midia.png" caption="Aba Mídia — upload de fotos." />
           </div>
           <Callout label="Dica" tone="tip">

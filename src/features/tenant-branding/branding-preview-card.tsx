@@ -4,14 +4,12 @@ export function BrandingPreviewCard({
   border,
   text,
   mutedText,
-  accent,
 }: {
   background: string
   surface: string
   border: string
   text: string
   mutedText: string
-  accent: string
 }) {
   return (
     <div
@@ -24,13 +22,6 @@ export function BrandingPreviewCard({
         <p className="mt-2 text-sm" style={{ color: mutedText }}>
           3 quartos · 2 vagas · Goiânia/GO
         </p>
-        <button
-          type="button"
-          className="mt-5 rounded-lg px-4 py-2 text-sm text-white"
-          style={{ background: accent }}
-        >
-          Tenho interesse
-        </button>
       </div>
     </div>
   )

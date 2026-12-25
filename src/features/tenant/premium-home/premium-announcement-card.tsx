@@ -1,3 +1,4 @@
+import { formatAnnouncementLocation } from '@/lib/announcement-location'
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'motion/react'
 import { Bath, BedDouble, Heart, Ruler, Sparkles, Tag } from 'lucide-react'
@@ -104,11 +105,11 @@ export function PremiumAnnouncementCard({
           <div className="flex flex-col gap-1.5 p-4">
             <p className="text-muted-foreground text-xs">
               {PROPERTY_TYPE_LABELS[announcement.property_type]}
-              {announcement.is_assignment && ' · Cessão'}
+              {announcement.is_assignment && ' · Ágio'}
             </p>
             <h3 className="line-clamp-2 leading-snug font-medium">{announcement.title}</h3>
             <p className="text-muted-foreground text-sm">
-              {[announcement.neighborhood, announcement.city].filter(Boolean).join(' · ') || '—'}
+              {formatAnnouncementLocation(announcement)}
             </p>
 
             {details.length > 0 && (

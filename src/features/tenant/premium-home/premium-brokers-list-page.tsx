@@ -11,7 +11,6 @@ import { useTenantTitle } from '@/features/tenant-branding/use-tenant-title'
 import { usePublicTenant } from '@/features/tenants/api'
 import { PremiumHeader } from './premium-header'
 import { PremiumFooter } from './premium-footer'
-import { PremiumWhatsappFab } from './premium-whatsapp-fab'
 
 export function PremiumBrokersListPage({ tenantSlug }: { tenantSlug: string }) {
   const { data: tenant, isLoading } = usePublicTenant(tenantSlug)
@@ -83,7 +82,6 @@ export function PremiumBrokersListPage({ tenantSlug }: { tenantSlug: string }) {
         </main>
 
         <PremiumFooter tenant={tenant} />
-        <PremiumWhatsappFab tenant={tenant} />
       </div>
     </ThemeScopeProvider>
   )

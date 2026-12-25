@@ -977,7 +977,6 @@ export function TenantBrandingPage() {
                 border={colors.light_border_color}
                 text={colors.light_text_color}
                 mutedText={colors.light_muted_text_color}
-                accent={colors.accent_color}
               />
             }
           />
@@ -995,7 +994,6 @@ export function TenantBrandingPage() {
                 border={colors.dark_border_color}
                 text={colors.dark_text_color}
                 mutedText={colors.dark_muted_text_color}
-                accent={colors.dark_accent_color}
               />
             }
           />

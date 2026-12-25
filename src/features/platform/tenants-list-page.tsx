@@ -14,6 +14,7 @@ import { TableSkeleton } from '@/components/table-skeleton'
 import { LinkAdminDialog } from '@/features/tenants/link-admin-dialog'
 import { TenantFormDialog } from '@/features/tenants/tenant-form-dialog'
 import { useTenantAdmins, useTenants, useToggleTenantActive, type Tenant } from '@/features/tenants/api'
+import { useTenantContractNames } from '@/features/billing/api'
 import { useConfirm } from '@/hooks/use-confirm'
 import { DeleteTenantDialog } from '@/features/tenants/delete-tenant-dialog'
 import './tenants-list-page.css'
@@ -21,6 +22,7 @@ import './tenants-list-page.css'
 export function TenantsListPage() {
   const { data: tenants, isLoading, isError, refetch } = useTenants()
   const { data: tenantAdmins } = useTenantAdmins()
+  const { data: contractNames, isError: contractsError } = useTenantContractNames()
   const toggleActive = useToggleTenantActive()
   const { confirm } = useConfirm()
 
@@ -145,6 +147,28 @@ export function TenantsListPage() {
       ),
     },
     {
+      id: 'contract',
+      header: 'Contrato',
+      enableSorting: false,
+      enableGlobalFilter: false,
+      cell: ({ row }) => {
+        const name = contractNames?.[row.original.id]?.trim()
+        if (!name) {
+          return <span className="text-muted-foreground" title={contractsError ? 'Não foi possível carregar os contratos.' : 'Sem contrato vinculado'}>—</span>
+        }
+        return (
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <span tabIndex={0} aria-label={'Contrato: ' + name} className="inline-flex min-w-7 items-center justify-center rounded-md border px-2 py-1 text-sm font-semibold">
+                {Array.from(name)[0].toLocaleUpperCase('pt-BR')}
+              </span>
+            </TooltipTrigger>
+            <TooltipContent sideOffset={6}>{name}</TooltipContent>
+          </Tooltip>
+        )
+      },
+    },
+    {
       id: 'actions',
       header: 'Ação',
       enableSorting: false,
@@ -210,7 +234,7 @@ export function TenantsListPage() {
               <h2>Diretório de imobiliárias</h2>
             </div>
           </div>
-          {isLoading && <TableSkeleton columns={8} />}
+          {isLoading && <TableSkeleton columns={9} />}
 
           {isError && (
             <ErrorState title="Não foi possível carregar as imobiliárias." onRetry={() => refetch()} />

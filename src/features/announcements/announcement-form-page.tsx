@@ -402,12 +402,18 @@ export function AnnouncementFormPage() {
             <TabsTrigger value="address">Endereço</TabsTrigger>
             <TabsTrigger value="features">Características</TabsTrigger>
             <TabsTrigger value="amenities" disabled={!isEdit}>
-              Amenidades
+              Comodidades
             </TabsTrigger>
             <TabsTrigger value="media" disabled={!isEdit}>
               Mídia
             </TabsTrigger>
           </TabsList>
+
+          {!isEdit && (
+            <p className="text-muted-foreground text-sm">
+              Crie o anúncio como rascunho. Depois, abra a edição para liberar as abas Comodidades e Mídia, adicionar fotos e publicar.
+            </p>
+          )}
 
           <TabsContent value="basic">
             <Card>
@@ -861,7 +867,7 @@ export function AnnouncementFormPage() {
           <TabsContent value="amenities">
             <Card>
               <CardHeader>
-                <CardTitle className="text-base">Amenidades</CardTitle>
+                <CardTitle className="text-base">Comodidades</CardTitle>
               </CardHeader>
               <CardContent>
                 <AmenityCheckboxes

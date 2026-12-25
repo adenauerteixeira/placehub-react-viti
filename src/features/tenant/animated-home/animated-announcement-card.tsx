@@ -1,3 +1,4 @@
+import { formatAnnouncementLocation } from '@/lib/announcement-location'
 import { Link } from 'react-router-dom'
 import { motion } from 'motion/react'
 import type { Announcement } from '@/features/announcements/api'
@@ -73,7 +74,7 @@ export function AnimatedAnnouncementCard({
             )}
           </div>
           <p className="text-muted-foreground text-sm">
-            {[announcement.neighborhood, announcement.city].filter(Boolean).join(' · ') || '—'}
+            {formatAnnouncementLocation(announcement)}
             {specs.length > 0 ? ` · ${specs.join(' · ')}` : ''}
           </p>
           {announcement.description && (

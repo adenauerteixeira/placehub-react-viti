@@ -2,6 +2,10 @@
 
 ## Não lançado
 
+- Ajustada a localização dos anúncios nas vitrines para incluir bairro, cidade e UF. A terminologia passa a usar Comodidades e Ágio.
+- Removidos botões de interesse das vitrines e dos planos comerciais. O diretório de imobiliárias exibe o contrato vinculado.
+- Ajustados os controles visuais, a prévia de identidade e as orientações de criação de anúncios.
+
 - Verificados em produção os registros de isenção da Cortesia Premium e os estados dos jobs de expiração, cobrança e backup. Adicionado teste SQL local para expiração e republicação. O backup agendado ainda depende de um agendamento ativo para validação operacional.
 
 ## [0.1.1] - 2026-12-22

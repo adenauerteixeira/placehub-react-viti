@@ -8,10 +8,8 @@ const source = await readFile('src/features/marketing/placehub-commercial-catalo
 const compiled = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.ESNext } }).outputText
 const { commercialPlans } = await import('data:text/javascript;base64,' + Buffer.from(compiled).toString('base64'))
 const logo = 'data:image/webp;base64,' + (await readFile('public/placehub-horizontal.webp')).toString('base64')
-const phone = '5562982107150'
 const escapeHtml = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
 const slug = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
-const contact = plan => 'https://wa.me/' + phone + '?text=' + encodeURIComponent('Olá! Tenho interesse no plano ' + plan.name + ' do PlaceHub. Gostaria de saber como aderir.')
 const pdfDirectory = resolve('output/pdf')
 const textDirectory = resolve('output/commercial')
 await mkdir(pdfDirectory, { recursive: true })
@@ -50,7 +48,7 @@ function planHtml(plan) {
   <h2>O que está no plano</h2>
   <ul class="benefits">${plan.included.map(item => '<li><span class="check">✓</span>' + escapeHtml(item) + '</li>').join('')}</ul>
   <p class="note">As cotas e os recursos comerciais previstos dependem de habilitação operacional. Consulte a equipe para confirmar a disponibilidade e as condições de adesão.</p>
-  <section class="contact"><div><strong>Fale com o PlaceHub</strong><span>WhatsApp comercial · +55 62 98210-7150</span></div><a href="${escapeHtml(contact(plan))}">Tenho interesse</a></section>
+  <section class="contact"><div><strong>Fale com o PlaceHub</strong><span>WhatsApp comercial · +55 62 98210-7150</span></div></section>
   <footer><span>PlaceHub · Central tecnológica imobiliária</span><span>Plano ${escapeHtml(plan.name)}</span></footer>
   </main></body></html>`
 }

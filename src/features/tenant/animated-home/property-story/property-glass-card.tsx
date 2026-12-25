@@ -1,3 +1,4 @@
+import { formatAnnouncementLocation } from '@/lib/announcement-location'
 import { forwardRef } from 'react'
 import { Link } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
@@ -30,7 +31,7 @@ export const PropertyGlassCard = forwardRef<HTMLDivElement, { announcement: Anno
           {announcement.title}
         </h3>
         <p className="mt-1 text-sm text-white/85">
-          {[announcement.neighborhood, announcement.city].filter(Boolean).join(' · ') || '—'}
+          {formatAnnouncementLocation(announcement)}
           {specs.length > 0 ? ` · ${specs.join(' · ')}` : ''}
         </p>
         {announcement.description && (
