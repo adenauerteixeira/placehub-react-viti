@@ -1,5 +1,11 @@
 # Continuidade — onde paramos
 
+## Publicação v0.1.3
+
+- Deploy autorizado concluído na Vercel. A rotina confirmou a versão pública 0.1.3 em https://casah.imb.br/version.json, igual a VERSION.md.
+- O PNG transparente substituiu a imagem do anúncio Parque das Águas da CASAH no Supabase. O arquivo público respondeu com HTTP 200. O arquivo anterior foi preservado.
+- O build passou. A aparência em dispositivos reais ainda não foi verificada visualmente. Sem push ao GitHub.
+
 ## Apresentação de publicidade
 
 - O painel de logotipos ganhou mais espaço e fundo suave. O texto reserva espaço para a sobreposição dos filtros, mantendo a posição da busca. Build validado. O PNG transparente foi associado ao anúncio Parque das Águas da CASAH no Supabase de produção e o arquivo público respondeu com HTTP 200.

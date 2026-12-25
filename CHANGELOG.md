@@ -2,6 +2,8 @@
 
 ## Não lançado
 
+## [0.1.3] - 2026-12-25
+
 - Ampliada a área do logotipo em publicidades e reservado espaço para o texto acima do card de filtros.
 
 - Corrigida a altura da publicidade no celular para preservar a posição da busca.
