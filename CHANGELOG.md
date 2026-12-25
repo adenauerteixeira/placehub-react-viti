@@ -2,7 +2,7 @@
 
 ## Não lançado
 
-- O fundo dos selos da vitrine Premium ganhou transparência uniforme de 25%.
+- Os selos da vitrine Premium usam o estilo original do Reserva do Lago em todos os anúncios.
 
 - O rodapé fixo da vitrine Premium mantém o copyright em uma linha. Os selos de publicidade usam a mesma cor e opacidade.
 
