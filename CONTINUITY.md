@@ -1,5 +1,10 @@
 # Continuidade — onde paramos
 
+## Publicação v0.1.2
+
+- Deploy autorizado concluído na Vercel, projeto placehub. O domínio https://casah.imb.br/version.json confirmou 0.1.2, igual a VERSION.md.
+- Build e 60 testes unitários passaram. Lint concluído com avisos de React. Sem push ao GitHub.
+
 ## Ajustes de vitrines e operação
 
 - Localização dos anúncios inclui UF nas vitrines. A terminologia usa Comodidades e Ágio.
