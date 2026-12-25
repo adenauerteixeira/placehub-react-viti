@@ -2,6 +2,8 @@
 
 ## Não lançado
 
+- Removido o corte por reticências dos textos em publicidades com logotipo. O banner ganha altura quando necessário.
+
 - Removido o fundo próprio do painel de logotipos e ampliada a imagem sobre o fundo do anúncio.
 
 ## [0.1.3] - 2026-12-25

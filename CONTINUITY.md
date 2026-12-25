@@ -1,5 +1,9 @@
 # Continuidade — onde paramos
 
+## Textos completos na publicidade
+
+- Os textos dos banners com logotipo exibem todas as linhas. A altura mínima é preservada e o banner pode crescer conforme o conteúdo.
+
 ## Fundo transparente da publicidade
 
 - O painel de logotipos usa o fundo do anúncio e oferece mais espaço para a imagem. O ajuste aguarda publicação.

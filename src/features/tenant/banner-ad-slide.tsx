@@ -18,13 +18,13 @@ export function BannerAdSlide(props: Props) {
       style={showBorder ? { borderStyle: 'solid', borderWidth, borderColor } : undefined}
     >
       <div className={cn(
-        'flex h-56 flex-row items-stretch sm:h-auto sm:min-h-64',
+        'flex min-h-56 flex-row items-stretch sm:min-h-64',
         imageAlign === 'left' && 'flex-row-reverse',
       )}>
         <div className="flex min-w-0 flex-1 flex-col justify-center gap-1 px-4 pt-12 pb-10 sm:gap-3 sm:px-10 sm:pt-16 sm:pb-14">
-          <h2 className="line-clamp-2 text-lg font-semibold tracking-tight sm:text-3xl">{title}</h2>
-          {subtitle && <p className="line-clamp-2 max-w-xl text-sm sm:text-base">{subtitle}</p>}
-          {subtitle2 && <p className="line-clamp-2 max-w-xl text-xs text-muted-foreground sm:text-base">{subtitle2}</p>}
+          <h2 className="text-lg font-semibold tracking-tight sm:text-3xl">{title}</h2>
+          {subtitle && <p className="max-w-xl text-sm sm:text-base">{subtitle}</p>}
+          {subtitle2 && <p className="max-w-xl text-xs text-muted-foreground sm:text-base">{subtitle2}</p>}
           {linkUrl && <div><Button asChild size="sm"><a href={linkUrl}>{linkLabel || 'Saiba mais'}</a></Button></div>}
         </div>
         <div className={cn(
